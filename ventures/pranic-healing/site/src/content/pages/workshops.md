@@ -22,7 +22,7 @@ blocks:
     heading: "How it works"
     items:
       - { title: "Tell us about your team", body: "Use the form below. Share your group size, time zone and what you'd like to focus on." }
-      - { title: "Get a proposal", body: "We reply with a short outline, suggested length and price within two working days." }
+      - { title: "Get a proposal", body: "We usually reply with a short outline, suggested length and price within two working days." }
       - { title: "Run the workshop", body: "We send a Google Meet link and a one-page practice sheet for every attendee." }
   - type: offers
     heading: "Workshop details"

@@ -3,7 +3,7 @@
 import Icon, { type IconName } from './Icon.astro';
 import { rh, type TokenCtx } from '../../lib/tokens';
 export type TrustItem = { icon: IconName; title: string };
-const SETS: Record<'default' | 'diaspora' | 'programme', TrustItem[]> = {
+const SETS: Record<'default' | 'diaspora' | 'programme' | 'membership' | 'workshop', TrustItem[]> = {
   default: [
     { icon: 'sofa', title: 'No touch, from home' },
     { icon: 'currency', title: 'Prices in USD or GBP' },
@@ -17,6 +17,20 @@ const SETS: Record<'default' | 'diaspora' | 'programme', TrustItem[]> = {
     { icon: 'globe', title: 'Slots shown in your time zone' },
     { icon: 'currency', title: 'Prices in USD or GBP' },
     { icon: 'shield', title: 'Alongside your medical care' },
+  ],
+  membership: [
+    { icon: 'user', title: 'Same healer every week' },
+    { icon: 'calendar', title: 'No minimum term' },
+    { icon: 'repeat', title: 'Cancel any time from PayPal' },
+    { icon: 'lock', title: 'Pay by card or PayPal' },
+    { icon: 'shield', title: 'Alongside your medical care' },
+  ],
+  workshop: [
+    { icon: 'globe', title: "Online, in your team's time zone" },
+    { icon: 'sparkle', title: 'No belief needed' },
+    { icon: 'leaf', title: 'Non-clinical wellbeing session' },
+    { icon: 'mail', title: 'Invoice by PayPal' },
+    { icon: 'video', title: 'Cameras optional' },
   ],
   programme: [
     { icon: 'user', title: 'Same healer every week' },

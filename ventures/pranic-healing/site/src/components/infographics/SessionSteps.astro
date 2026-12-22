@@ -15,7 +15,7 @@ const { items = DEFAULT, ctx = {}, label = 'How a session works, step by step', 
 const icons: IconName[] = ['video', 'sofa', 'hands', 'notebook', 'sparkle'];
 ---
 <figure class:list={['ig-session', { compact }]} aria-label={label}>
-  {durations && <p class="dur" style="display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem"><span>Intro session · 30 min</span><span>Standard session · 60 min</span></p>}
+  {durations && <p class="dur-cap">Intro session 30 min · Standard session 60 min</p>}
   <ol style={`--n:${items.length}`}>
     {items.map((it, i) => (
       <li class="reveal">
@@ -28,6 +28,7 @@ const icons: IconName[] = ['video', 'sofa', 'hands', 'notebook', 'sparkle'];
 </figure>
 <style>
   .ig-session { margin: 0; position: relative; }
+  .dur-cap { text-align: center; font-size: .9375rem; color: var(--text-muted); margin: -1rem 0 2rem; }
   .dur { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: 2rem; }
   .dur span { font-size: .8125rem; font-weight: 650; padding: .35rem .75rem; border-radius: 999px; background: var(--surface-tint); color: var(--indigo-700); }
   .compact .node { width: 3.25rem; height: 3.25rem; }

@@ -105,7 +105,7 @@ const head = (eyebrow: string | undefined, heading: string, intro?: string, cent
           </>
         ) : (
           <>
-            <div class="section-head center"><p class="eyebrow">{b.variant === 'grid4' ? 'Why us' : EYEBROW.outcomes}</p><h2 set:html={rh(b.heading, ctx)} /></div>
+            <div class="section-head center"><p class="eyebrow">{page === 'about' ? 'My approach' : b.variant === 'grid4' ? 'Why us' : EYEBROW.outcomes}</p><h2 set:html={rh(b.heading, ctx)} /></div>
             <div class:list={['grid-cards', b.items.length === 4 ? 'four' : 'three', 'trust-grid']}>
               {b.items.map((i) => (
                 <div class="card reveal">
@@ -166,7 +166,7 @@ const head = (eyebrow: string | undefined, heading: string, intro?: string, cent
           <>
             <div class="section-head center"><p class="eyebrow">{EYEBROW.offers}</p><h2 set:html={rh(b.heading, ctx)} />{b.intro && <p set:html={rh(b.intro, ctx)} />}</div>
             <div class:list={['grid-cards', offersFor(b.offer_ids).length === 3 && 'three', offersFor(b.offer_ids).length === 4 && 'four', offersFor(b.offer_ids).length === 1 && 'single']} style="padding-top:.75rem">
-              {offersFor(b.offer_ids).map((o, _i, arr) => <OfferCard offer={o} ctx={ctx} cta={ctaFor(b, o.id)}
+              {offersFor(b.offer_ids).map((o, _i, arr) => <OfferCard offer={o} ctx={ctx} cta={ctaFor(b, o.id)} badge={arr.length > 1}
                 featured={arr.length === 1 ? true : arr.find((x) => x.data.featured) === o} />)}
             </div>
             {b.link && <div class="cta-row" style="justify-content:center"><CtaLink cta={b.link} location="block" variant="link" ctx={ctx} /></div>}

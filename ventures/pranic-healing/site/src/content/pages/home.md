@@ -36,10 +36,6 @@ blocks:
     body: Build a steady meditation habit and a quieter, more connected inner life.
     icon: spirit
   variant: four
-- type: infographic
-  key: offer-ladder
-  heading: Ways to work together
-  caption: Start small, then choose the support that suits you.
 - type: offers
   heading: Start with one of these
   offer_ids:

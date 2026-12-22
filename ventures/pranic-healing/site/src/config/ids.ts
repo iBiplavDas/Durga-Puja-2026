@@ -14,7 +14,7 @@ export const IMAGE_KEYS = ['healer-portrait','hero-calm','meditation-group','wor
   'lp-stress-hero','diaspora-call','session-setup'] as const;   // design-02: last three added (CRO blueprint G1)
 // design-02: infographic block keys (CRO blueprint §2)
 export const INFOGRAPHIC_KEYS = ['session-steps','programme-journey','four-outcomes','time-zones','after-you-book','offer-ladder','programme-value'] as const;
-export const TRUST_VARIANTS = ['default','diaspora','programme'] as const;
+export const TRUST_VARIANTS = ['default','diaspora','programme','membership','workshop'] as const;
 export const FAQ_CATEGORIES = ['general','sessions','booking-payment','programmes','membership','safety','workshops'] as const;
 
 export type PageId = (typeof PAGE_IDS)[number];

@@ -60,7 +60,7 @@ Each session lasts 60 minutes on Google Meet. After a short video check-in you c
 
 ## Price and booking
 
-The programme is {{PRICE:programme-relationships}} for all six sessions, or {{PRICE:programme-relationships:per_session}} a session. Book a free 15-minute call first to ask questions and make sure it feels right. You then pick session times in your own time zone.
+The programme is {{PRICE:programme-relationships}} for all six sessions, which costs less per session than booking single sessions. Book a free 15-minute call first to ask questions and make sure it feels right. You then pick session times in your own time zone.
 
 ## Important
 

@@ -15,7 +15,7 @@ hero:
     cta_id: join_membership
     offer_id: membership
   trust_line: Same healer every week · No minimum term · Cancel from PayPal
-  risk_line: "{{PRICE:membership}} a month · Cancel any time"
+  risk_line: "{{PRICE:membership}} · Cancel any time"
   secondary_link:
     label: Try the free monthly meditation first
     href: /free-meditation/

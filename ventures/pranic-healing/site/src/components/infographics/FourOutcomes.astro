@@ -32,8 +32,7 @@ const iconPos = [[150, 42], [258, 150], [150, 258], [42, 150]];
           stroke-dasharray={`${seg - gap} ${C - seg + gap}`} stroke-dashoffset={-(i * seg) + seg / 2 - gap / 2} transform="rotate(-90 150 150)" />
       ))}
       <circle cx="150" cy="150" r="58" fill="#fff" />
-      <text x="150" y="146" text-anchor="middle" font-family="var(--font-display)" font-size="30" font-weight="600" fill="#1A2138">6</text>
-      <text x="150" y="168" text-anchor="middle" font-family="var(--font-text)" font-size="12" font-weight="700" letter-spacing="1.5" fill="#545C74">WEEKS</text>
+      <g transform="translate(126 122) scale(1.5)"><path d="M8.5 21a7.5 7.5 0 0115 0z" fill="#F4B23E"/><path d="M6.5 23.5h19" stroke="#141B34" stroke-width="2" stroke-linecap="round"/></g>
       {tracks.map((t, i) => (
         <g transform={`translate(${iconPos[i][0] - 17} ${iconPos[i][1] - 17})`}><circle cx="17" cy="17" r="17" fill="#fff" stroke={t.color} stroke-width="2" /></g>
       ))}

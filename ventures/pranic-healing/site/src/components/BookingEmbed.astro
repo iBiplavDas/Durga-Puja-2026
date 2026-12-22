@@ -68,3 +68,12 @@ const group = `bk-${tabs.join('-')}`;
     </aside>
   )}
 </div>
+{tabs.length > 1 && allReady && (
+  <script is:inline set:html={`(function(){
+    /* design-03: preselect a booking tab from ?offer=<id> or #book-<id>, and from "#book" links carrying data-offer-id. JS off → first tab. */
+    function pick(o){var r=document.querySelector('#booking input[data-tab="'+o+'"]');if(r){r.checked=true;return true;}return false;}
+    var q=new URLSearchParams(location.search).get('offer'),h=(location.hash.match(/^#book-(.+)$/)||[])[1];
+    if(q)pick(q);else if(h&&pick(h))document.getElementById('booking').scrollIntoView();
+    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$="#book"][data-offer-id]');if(a)pick(a.getAttribute('data-offer-id'));});
+  })();`} />
+)}

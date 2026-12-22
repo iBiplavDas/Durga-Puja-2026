@@ -8,7 +8,7 @@ export const CURRENCIES: readonly Currency[] = ['USD', 'GBP'];
 export const CURRENCY_SYMBOL: Record<Currency, string> = { USD: '$', GBP: '£' };
 
 export type Price = { amount?: number; from?: number; to?: number; period?: 'month'; per_session?: number };
-const PROGRAMME: Partial<Record<Currency, Price>> = { USD: { amount: 450, per_session: 75 }, GBP: { amount: 350, per_session: 58 } };
+const PROGRAMME: Partial<Record<Currency, Price>> = { USD: { amount: 450, per_session: 75 }, GBP: { amount: 350, per_session: 58.33 } };
 
 export const PRICES: Record<OfferId, Partial<Record<Currency, Price>>> = {
   'discovery-call':          { USD: { amount: 0 },   GBP: { amount: 0 } },

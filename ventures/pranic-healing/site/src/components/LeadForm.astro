@@ -30,6 +30,7 @@ const countries: [string, string][] = [['US', 'United States'], ['GB', 'United K
     {PREVIEW && (bare || !heading) && <p class="notice notice-warn" role="note" id={p('preview-note')}><strong>Preview — opening soon.</strong> Sign-ups and bookings are not open yet, so this form is switched off.</p>}
     {/* Preview (static GitHub Pages, no /api/lead): submit disabled; action points at a real static page so nothing can 404/405. */}
     <form class="form" method={PREVIEW ? 'get' : 'post'} action={PREVIEW ? '/book/' : '/api/lead'} data-lead-form={formId} data-preview={PREVIEW ? '1' : undefined} novalidate>
+      <div class="error-summary" data-error-summary tabindex="-1" role="alert" hidden></div>
       <input type="hidden" name="form_id" value={formId} />
       {eventId && <input type="hidden" name="event_id" value={eventId} />}
       {hidden.map((h) => <input type="hidden" name={h} value="" />)}
@@ -62,9 +63,9 @@ const countries: [string, string][] = [['US', 'United States'], ['GB', 'United K
           </div>
         </details>
       )}
-      {!bare && <label class="check" for={p('marketing_optin')}><input id={p('marketing_optin')} type="checkbox" name="marketing_optin" value="true" /> <span>Email me occasional news and meditation invitations (optional — you can unsubscribe at any time).</span></label>}
+      {!bare && <label class="check" for={p('marketing_optin')}><input id={p('marketing_optin')} type="checkbox" name="marketing_optin" value="true" /> <span>Email me calm practices, meditation invitations and news about sessions and programmes (optional; unsubscribe any time).</span></label>}
       <div><button type="submit" class:list={['btn btn-lg btn-block btn-arrow', { 'btn-ghost': secondary }]} data-cta-id={ctaId} data-cta-location="block" disabled={PREVIEW} aria-describedby={PREVIEW ? p('preview-note') : undefined} set:html={rh(submitLabel, ctx)} /></div>
-      <p class="small" style="display:flex;gap:.5rem;align-items:flex-start"><Icon name="lock" size={16} class="flex-none" /><span>We use your details only to send what you asked for. See our <a href="/privacy/">privacy policy</a>. Please do not share medical details here.</span></p>
+      <p class="small" style="display:flex;gap:.5rem;align-items:flex-start"><Icon name="lock" size={16} class="flex-none" /><span>We use your details to send what you asked for and to see which channels bring visitors. See our <a href="/privacy/">privacy policy</a>. Please do not share medical details here.</span></p>
       <p class="small" data-form-status role="status" aria-live="polite"></p>
     </form>
   </div>

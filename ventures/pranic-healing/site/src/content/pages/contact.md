@@ -6,7 +6,7 @@ seo:
 hero:
   eyebrow: "Contact"
   h1: "Get in touch"
-  subhead: "Questions about sessions, programmes, the membership or workshops? Send a message and we'll reply within one working day."
+  subhead: "Questions about sessions, programmes, the membership or workshops? Send a message and we'll usually reply within one working day."
 blocks:
   - type: lead_form
     form_id: contact

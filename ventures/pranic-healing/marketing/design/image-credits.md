@@ -6,10 +6,9 @@ All photos: **Unsplash Licence** (free for commercial use, no attribution requir
 
 | File (`site/src/assets/photos/`) | Unsplash page | Photographer | Licence | Where used |
 |---|---|---|---|---|
-| sofa-meditation.jpg | https://unsplash.com/photos/kf_P2_M61WU | Vitaly Gariev | Unsplash | Home hero (`hero-calm`) |
+| sofa-meditation.jpg | https://unsplash.com/photos/kf_P2_M61WU | Vitaly Gariev | Unsplash | Home hero (`hero-calm`), membership hero |
 | sofa-rest.jpg | https://unsplash.com/photos/0j2sFmCGhY4 | Vitaly Gariev | Unsplash | LP stress hero (`lp-stress-hero`) |
-| session-setup.jpg | https://unsplash.com/photos/MCqZOgLkZVk | Jakub Żerdzicki | Unsplash | Sessions hero, home + LP stress splits (`session-setup`) |
-| diaspora-care.jpg | https://unsplash.com/photos/20IUbCzvoSY | Yogendra Singh | Unsplash | LP pranic hero + split (`diaspora-call`) |
+| session-setup.jpg | https://unsplash.com/photos/MCqZOgLkZVk | Jakub Żerdzicki | Unsplash | Sessions + LP pranic heroes, home + LP stress splits (`session-setup`) |
 | team-standing.jpg | https://unsplash.com/photos/q1jHh0MWTFk | Vitaly Gariev | Unsplash | Workshops hero (`workshop-team`) |
 | meditation-light-room.jpg | https://unsplash.com/photos/4C3ehiXiOVI | Kira Severinova | Unsplash | Free meditation split, membership hero (`meditation-group`) |
 | meditation-marigold.jpg | https://unsplash.com/photos/zD5QUPToIhA | Anil Sharma | Unsplash | Meditation programme (`programme-meditation`), membership split, programmes mosaic |
@@ -17,8 +16,8 @@ All photos: **Unsplash Licence** (free for commercial use, no attribution requir
 | sleep-morning.jpg | https://unsplash.com/photos/6qxUg4jTWdE | Slaapwijsheid.nl | Unsplash | Stress-relief landing page hero and bento |
 | couple-warmth.jpg | https://unsplash.com/photos/41hB_fxqLP4 | Shaantanu Bhatt | Unsplash | Relationships programme (hero, card, four-tracks) |
 | couple-walk.jpg | https://unsplash.com/photos/Hv9Ez0CBpUE | Ratul Pal | Unsplash | In library for step 2 (relationships / family sections) |
-| family-grandmother.jpg | https://unsplash.com/photos/m2wHjaS4j0Y | Rohit Dey | Unsplash | In library for step 2 (family / diaspora section) |
-| journaling-hands.jpg | https://unsplash.com/photos/tcyW6Im5Uug | Marcos Paulo Prado | Unsplash | In library for step 2 (daily practice, blog) |
+| family-grandmother.jpg | https://unsplash.com/photos/m2wHjaS4j0Y | Rohit Dey | Unsplash | LP pranic split (`diaspora-call`) |
+| journaling-hands.jpg | https://unsplash.com/photos/tcyW6Im5Uug | Marcos Paulo Prado | Unsplash | About hero |
 | journaling-window.jpg | https://unsplash.com/photos/NXiIVnzBwZ8 | Hannah Olinger | Unsplash | Programmes hero; clarity programme (hero, card, four-tracks) |
 | hands-open.jpg | https://unsplash.com/photos/olmY3NkTY_M | Andrew Moca | Unsplash | What is pranic healing hero |
 | window-light.jpg | https://unsplash.com/photos/2vKgG0pSKkM | Zach Reiner | Unsplash | About hero; background of every CTA band |
@@ -27,3 +26,7 @@ All photos: **Unsplash Licence** (free for commercial use, no attribution requir
 **design-02 review (logos/text/symbols on clothing or devices):** removed `home-meditation.jpg` (eye-symbol graphic T-shirt), `workplace-team.jpg` and `online-meditation-laptop.jpg` (visible Apple logos), `laptop-patio.jpg` (Microsoft-branded upload, keyboard logo). Remaining photos checked: no readable logos, text or symbols.
 
 Optional courtesy credit (not required): "Photos from Unsplash" on the privacy page or footer.
+
+## Licence proof (compliance-02 N-9)
+
+Every file above was downloaded on **2026-12-22** from `images.unsplash.com` (the CDN behind the listed photo page), via an unsplash.com search filtered with `license=free`. The listing showed each photo as **"Free to use under the Unsplash License"**, not Unsplash+. Licence text: https://unsplash.com/license ("Unsplash grants you an irrevocable, nonexclusive, worldwide copyright license to download, copy, modify, distribute, perform, and use photos from Unsplash for free, including for commercial purposes, without permission from or attributing the photographer"). Unsplash photo pages return a bot challenge to automated fetches, so no page screenshots could be saved. **Action for the founder/PM:** open each photo page URL above in a browser, save a screenshot or PDF of the licence line into `marketing/design/licences/<file>.png`, and keep this table as the download record. Removed in design-03: `diaspora-care.jpg` (implied hands-on session, compliance-02 N-2).

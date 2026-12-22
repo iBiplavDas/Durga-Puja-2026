@@ -157,30 +157,45 @@ function initForms(attr: Attr) {
       set('lead_market', leadMarket());
       const status = form.querySelector<HTMLElement>('[data-form-status]');
       form.querySelectorAll<HTMLElement>('[data-error-for]').forEach((el) => { el.textContent = ''; });
+      form.querySelectorAll('[aria-invalid="true"]').forEach((el) => el.removeAttribute('aria-invalid'));
+      // design-03: client-side check + accessible error summary (labels in the summary link to each field).
+      const summary = form.querySelector<HTMLElement>('[data-error-summary]');
+      const showErrors = (errs: Record<string, string>) => {
+        const items: string[] = [];
+        for (const [field, msg] of Object.entries(errs)) {
+          const slot = form.querySelector<HTMLElement>(`[data-error-for="${field}"]`);
+          if (slot) slot.textContent = msg;
+          const input = form.elements.namedItem(field);
+          if (input instanceof HTMLElement) { input.setAttribute('aria-invalid', 'true'); items.push(`<li><a href="#${input.id}">${msg}</a></li>`); }
+        }
+        if (summary) { summary.innerHTML = `<p><strong>Please check ${items.length === 1 ? 'this field' : 'these fields'}:</strong></p><ul>${items.join('')}</ul>`; summary.hidden = false; summary.focus(); }
+        if (status) status.textContent = 'Please check the highlighted fields.';
+      };
+      if (summary) summary.hidden = true;
+      const local: Record<string, string> = {};
+      form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input[required], select[required], textarea[required]').forEach((el) => {
+        if (!el.name || el.type === 'checkbox' || el.closest('.hp')) return;
+        if (!el.value.trim()) local[el.name] = `Please enter your ${(form.querySelector(`label[for="${el.id}"]`)?.textContent ?? el.name).replace(/\(optional\)/, '').trim().toLowerCase()}.`;
+        else if (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value)) local[el.name] = 'Please enter a valid email address.';
+      });
+      if (Object.keys(local).length) { showErrors(local); return; }
       const data: Record<string, string | boolean> = {};
       new FormData(form).forEach((v, k) => { data[k] = typeof v === 'string' ? v : ''; });
       form.querySelectorAll<HTMLInputElement>('input[type="checkbox"]').forEach((c) => { data[c.name] = c.checked; });
       const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-      if (btn) btn.disabled = true;
+      if (btn) { btn.disabled = true; btn.classList.add('is-loading'); btn.setAttribute('aria-busy', 'true'); }
+      if (status) status.textContent = 'Sending…';
       try {
         const res = await fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(data) });
         const json = (await res.json().catch(() => ({}))) as { ok?: boolean; redirect?: string; errors?: Record<string, string> };
         if (res.ok && json.ok && json.redirect) { location.assign(json.redirect); return; }
         if (res.status === 422 && json.errors) {
-          let firstField: HTMLElement | null = null;
-          for (const [field, msg] of Object.entries(json.errors)) {
-            const slot = form.querySelector<HTMLElement>(`[data-error-for="${field}"]`);
-            if (slot) slot.textContent = msg;
-            const input = form.elements.namedItem(field);
-            if (!firstField && input instanceof HTMLElement) firstField = input;
-          }
-          if (status) status.textContent = 'Please check the highlighted fields.';
-          firstField?.focus();
+          showErrors(json.errors);
         } else if (status) status.textContent = 'Sorry, something went wrong on our side. Please try again in a moment.';
       } catch {
         form.submit(); // network/JS problem: fall back to the no-JS form post
         return;
-      } finally { if (btn) btn.disabled = false; }
+      } finally { if (btn) { btn.disabled = false; btn.classList.remove('is-loading'); btn.removeAttribute('aria-busy'); } }
     });
   });
 }

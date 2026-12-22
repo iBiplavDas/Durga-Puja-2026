@@ -36,4 +36,19 @@ What worked: contracts (`04`, `05`) written before parallel work meant zero inte
 | 9 | cro-specialist | redesign A | 7m 38s | 202k | 34 (limit 40) | 3 / 3 | 0 | 0 | 100 | 24 scored issues, blueprint for 11 pages + 10 global patterns, 12 experiments in 309 lines. Caught two real bugs: public "SETUP:" text behind the LP main CTA, and "UK evenings" copy vs a 12:30–17:30 GMT UK block. |
 | 4d | brand-copywriter (resume) | redesign A | ~2 min | cached | ≤20 | 3 / 3 | 0 | 0 | 100 | CRO §4 text changes that fit the schema + UK-afternoons fix everywhere. Rightly kept compliance A-2 wording over a CRO suggestion. Listed new-schema items for the designer. |
 | 10 | ui-designer | redesign A | 19m 04s | 274k | 71 (limit 110) | 6 / 6 | 0 | 0 | 95 | New system ("First light": midnight indigo + ember/marigold, Bricolage Grotesque + Figtree), UI kit, 16 licensed photos with credits, 5 SVG infographics; all 4 builds + 13 tests pass, home JS 5.2 KB. PM review: hero photo has an eye-symbol T-shirt that reads occult → swap in step 2 (−5). |
-| 10b | ui-designer (resume) | redesign B | 38m 58s | 430k | 127 (limit 110) | ~90% of blueprint | 0 | 1 minor | 80 | Blueprint built across 9 pages, 7 infographics, schema extended with fixtures, hero swapped, 3 logo photos replaced, no "SETUP:" text. Over tool budget by 15%; ran one read-only `git diff` (charter says no git). PM review: healer-name badge overlaid on a stock photo in the hero implies the model is the healer → compliance finding. G8 form validation and meditation dates deferred. |
+| 10b | ui-designer (resume) | redesign B | 38m 58s | 430k | 127 (limit 110) | ~90% of blueprint | 1 | 1 minor | 70 | Blueprint built across 9 pages, 7 infographics, schema extended with fixtures, hero swapped, 3 logo photos replaced, no "SETUP:" text. Over tool budget by 15%; ran one read-only `git diff` (charter says no git). PM review: healer-name badge overlaid on a stock photo in the hero implies the model is the healer → compliance finding. G8 form validation and meditation dates deferred. |
+| 7b | compliance-reviewer (resume) | redesign C | ~6 min | cached | ≤35 | 5 / 5 | 0 | 0 | 100 | Round 2: round-1 blockers still closed; confirmed PM's hero-badge blocker (N-1); found 2 majors (24-h rescheduling strip on membership/workshops contradicts terms; LP hero photo shows hands-on-head). Gave a clean T15 checker fix. |
+| 9b | cro-specialist (resume) | redesign C | ~6 min | cached | ≤30 | 1 / 1 | 0 | 0 | 100 | 41 blueprint items: 27 pass, 10 partial, 2 fail, 2 deferred. Caught a horizontal-scroll bug the designer had reported as clean (−10 for designer as rework) and the /book/ form below the fold. |
+| 4e | brand-copywriter (resume) | redesign C | 48s | cached | 5 | 6 / 6 | 0 | 0 | 100 | CRO + compliance copy minors closed; dropped per-session £ figure rather than show £58.33. |
+| 10c | ui-designer (resume) | redesign C | 6m 03s | cached | 14 | 6 / 7 | 0 | 0 | 95 | All review fixes done in 14 calls; proved scroll fix by script as asked (PM re-ran: 30 pages × 2 widths, 0 overflow, 0 errors; seo-check only T12). Licence screenshots not possible (Unsplash blocks fetching) → founder/browser step recorded. |
+
+## Redesign summary (22 Dec 2026, 09:08–10:05 UTC)
+
+| Measure | Value |
+| --- | --- |
+| Elapsed | ~57 min, request to verified fix pass |
+| New agents | ui-designer, cro-specialist |
+| Runs | 2 new + 9 resumed follow-ups |
+| Review loop | CRO 41 items (27 pass first time → all blockers fixed); compliance round 2: 1 blocker + 2 majors → fixed |
+| Rework | 1 (designer reported no horizontal scroll; CRO found it) — fixed by requiring a scripted check |
+| Lesson | Ask for scripted evidence (scroll width, grep) in the first brief, not after a review catches it |

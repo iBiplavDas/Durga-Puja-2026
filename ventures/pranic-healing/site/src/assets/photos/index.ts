@@ -7,7 +7,6 @@ import { IMAGES } from '../../config/images';
 import sofaMeditation from './sofa-meditation.jpg';
 import sofaRest from './sofa-rest.jpg';
 import sessionSetup from './session-setup.jpg';
-import diasporaCare from './diaspora-care.jpg';
 import teamStanding from './team-standing.jpg';
 import meditationLightRoom from './meditation-light-room.jpg';
 import meditationMarigold from './meditation-marigold.jpg';
@@ -28,7 +27,6 @@ export const PHOTOS = {
   'sofa-meditation': { src: sofaMeditation, alt: 'A woman sitting cross-legged on her sofa at home, eyes closed, wearing headphones', position: '50% 35%' },
   'sofa-rest': { src: sofaRest, alt: 'A person lying back on a sofa with headphones on and a knitted blanket', position: '60% 50%' },
   'session-setup': { src: sessionSetup, alt: 'A laptop, phone, pen and open notebook on a wooden desk, seen from above', position: '40% 50%' },
-  'diaspora-care': { src: diasporaCare, alt: 'An older woman laughing as she gently brushes a younger woman\'s hair', position: '70% 40%' },
   'team-standing': { src: teamStanding, alt: 'Four colleagues standing together and smiling in a bright office', position: '50% 35%' },
   'meditation-light-room': { src: meditationLightRoom, alt: 'A woman sitting in quiet meditation in a bright, airy room', position: '40% 50%' },
   'meditation-marigold': { src: meditationMarigold, alt: 'A young woman meditating outdoors on a carpet of yellow blossom', position: '50% 45%' },
@@ -51,7 +49,7 @@ const KEY_TO_PHOTO: Partial<Record<ImageKey, PhotoKey>> = {
   'meditation-group': 'meditation-light-room',
   'workshop-team': 'team-standing',
   'lp-stress-hero': 'sofa-rest',
-  'diaspora-call': 'diaspora-care',
+  'diaspora-call': 'family-grandmother',   // compliance-02 N-2: no hands-on-head image
   'session-setup': 'session-setup',
   'programme-calm-sleep': 'sleep-rest',
   'programme-relationships': 'couple-warmth',
@@ -70,12 +68,11 @@ export const PROGRAMME_MOSAIC: PhotoKey[] = ['sleep-rest', 'couple-warmth', 'jou
 export const PAGE_HERO: Partial<Record<string, PhotoKey>> = {
   home: 'sofa-meditation',
   sessions: 'session-setup',
-  membership: 'meditation-light-room',
+  membership: 'sofa-meditation',
   workshops: 'team-standing',
   'what-is-pranic-healing': 'hands-open',
-  about: 'window-light',
-  book: 'morning-mug',
+  about: 'journaling-hands',
   contact: 'morning-mug',
-  'lp-pranic-healing-online': 'diaspora-care',
+  'lp-pranic-healing-online': 'session-setup',
   'lp-stress-relief': 'sofa-rest',
 };

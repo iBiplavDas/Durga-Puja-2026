@@ -80,7 +80,7 @@ def block(f,b,i):
     elif t=='testimonials': S(f,b,'heading',70,path=p)
     elif t=='cta': S(f,b,'heading',70,path=p); S(f,b,'body',300,req=False,path=p); cta(f,b.get('cta'),p+'cta')
     elif t=='disclaimer_note': pass
-    elif t=='trust_strip': enum(f,b,'variant',['default','diaspora','programme'],False,p)
+    elif t=='trust_strip': enum(f,b,'variant',['default','diaspora','programme','membership','workshop'],False,p)
     elif t=='infographic':
         enum(f,b,'key',['session-steps','programme-journey','four-outcomes','time-zones','after-you-book','offer-ladder','programme-value'],path=p)
         S(f,b,'heading',70,path=p); S(f,b,'caption',240,req=False,path=p); enum(f,b,'variant',['full','compact','programme'],False,p)

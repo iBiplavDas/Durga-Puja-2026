@@ -18,7 +18,7 @@ outcomes:
 who_for: "Anyone who wants regular, low-cost support: past clients, programme graduates, and people who enjoyed the free meditation."
 cta_label: "Join the membership"
 order: 20
-featured: true
+featured: false
 founder_confirm:
   - "Uses {{TWIN_HEARTS_NAME}} — confirm IIS-approved naming"
   - "Confirm weekly session length (30 min) and whether recordings are offered"

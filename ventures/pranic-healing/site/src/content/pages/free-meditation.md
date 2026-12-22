@@ -7,7 +7,7 @@ seo:
 hero:
   eyebrow: Free · monthly · online
   h1: Free online group meditation
-  subhead: "A relaxed 45-minute guided meditation for calm and kindness, led by {{HEALER_NAME}} on Google Meet. Next session: {{NEXT_MEDITATION}}."
+  subhead: "A relaxed 45-minute guided meditation for calm and kindness, led by {{HEALER_NAME}} on Google Meet."
   image: meditation-group
   primary_cta:
     label: Save my free place

@@ -22,4 +22,4 @@ founder_confirm: []
 ---
 A standard session costs {{PRICE:standard-session}}. You can stay on video the whole time, or check in by video and then rest offline while {{HEALER_FIRST_NAME}} works at a distance, with a short message when the session ends.
 
-If you think you'll want several sessions, a six-week programme gives you six sessions at {{PRICE:programme-calm-sleep:per_session}} each, plus a daily practice.
+If you think you'll want several sessions, a six-week programme gives you six sessions for less per session than booking them one at a time, plus a daily practice.

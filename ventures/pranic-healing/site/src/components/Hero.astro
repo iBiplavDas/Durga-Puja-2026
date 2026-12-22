@@ -19,6 +19,8 @@ interface Props {
   aside?: boolean;
 }
 const { hero, ctx, photo, mosaic, healerCard = false, compact = false } = Astro.props;
+import founderFacts from '../config/founder.json';
+const portraitReady = !!(founderFacts as Record<string, string>).HEALER_PHOTO;
 const img = photo ?? (hero.image ? photoForKey(hero.image) : undefined);
 const hasAside = !!Astro.props.aside && Astro.slots.has('aside');
 const media = hasAside || !!img || !!mosaic?.length;
@@ -49,7 +51,8 @@ const media = hasAside || !!img || !!mosaic?.length;
       <div class="hero-media">
         <Image src={img.src} alt={img.alt} widths={[480, 800, 1200, 1600]} sizes="(min-width: 960px) 46vw, 100vw" loading="eager" fetchpriority="high"
           class="hero-img" style={'position' in img && img.position ? `object-position:${img.position}` : undefined} />
-        {healerCard && (
+        {/* compliance-02 N-1: only on the founder's own portrait, never on stock photography */}
+        {healerCard && hero.image === 'healer-portrait' && !photo && portraitReady && (
           <div class="hero-chip healer-chip"><Monogram size="sm" /><span><strong set:html={rh('{{HEALER_NAME}}', ctx)} /><small set:html={rh('{{CERT_LEVEL}}', ctx)} /></span></div>
         )}
       </div>

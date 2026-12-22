@@ -63,7 +63,7 @@ Between sessions you'll get a short email check-in and your practice for the wee
 
 ## Price and booking
 
-The full programme is {{PRICE:programme-calm-sleep}} for all six sessions, which works out at {{PRICE:programme-calm-sleep:per_session}} a session. Start with a free 15-minute call so you can ask questions and check the programme is right for you. After you sign up, you choose your session times in your own time zone.
+The full programme is {{PRICE:programme-calm-sleep}} for all six sessions, which costs less per session than booking single sessions. Start with a free 15-minute call so you can ask questions and check the programme is right for you. After you sign up, you choose your session times in your own time zone.
 
 ## Important
 

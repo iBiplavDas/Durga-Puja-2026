@@ -9,7 +9,7 @@ import CheckoutLink from './CheckoutLink.astro';
 import Badge from './ui/Badge.astro';
 import Icon from './ui/Icon.astro';
 import CtaLink, { type Cta } from './CtaLink.astro';
-interface Props { offer: Offer; ctx: TokenCtx; featured?: boolean; cta?: Cta; image?: boolean }
+interface Props { offer: Offer; ctx: TokenCtx; featured?: boolean; cta?: Cta; image?: boolean; badge?: boolean }
 const { offer, ctx } = Astro.props;
 const d = offer.data;
 // Only one highlighted card per grid: the caller passes `featured` (first featured offer in the group).
@@ -23,7 +23,7 @@ const ctaFor: Partial<Record<OfferId, CtaId>> = { 'discovery-call': 'book_discov
 const btn = featured ? 'btn btn-block btn-arrow' : 'btn btn-block btn-ghost btn-arrow';
 ---
 <article class:list={['card offer', { featured }]}>
-  {(tag || featured) && <span class="ribbon"><Badge tone="accent" icon="sparkle">{tag ?? 'Recommended start'}</Badge></span>}
+  {(tag || featured) && Astro.props.badge !== false && <span class="ribbon"><Badge tone="accent" icon="sparkle">{tag ?? 'Recommended start'}</Badge></span>}
   <div class="offer-head">
     <h3 set:html={rh(d.name, ctx)} />
     <div class="offer-meta">

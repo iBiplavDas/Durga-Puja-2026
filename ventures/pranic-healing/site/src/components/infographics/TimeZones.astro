@@ -3,11 +3,11 @@
 // WINDOWS are EXAMPLES in UTC (UK winter time) — founder to confirm the real schedule (see design-system.md HAND-OFFS).
 // The table below the ribbons is the text equivalent; the ribbons are aria-hidden.
 interface Props { note?: string; compact?: boolean }
-const { note = 'Exact slots show in your own time zone when you book.', compact = false } = Astro.props;
+const { note = 'Example times in winter (GMT / EST), confirmed when you book. Exact slots show in your own time zone.', compact = false } = Astro.props;
 // Blueprint §2 windows (founder_confirm against Cal.com availability). UTC, winter time.
 const WINDOWS = [
-  { label: 'Session block 1', startUtc: 12.5, endUtc: 17.5 },
-  { label: 'Session block 2', startUtc: 0, endUtc: 3 },
+  { label: 'Evening in India', startUtc: 12.5, endUtc: 17.5 },
+  { label: 'Morning in India', startUtc: 0, endUtc: 3 },
 ];
 const ZONES = [
   { name: 'United Kingdom', sub: 'GMT', offset: 0, skip: [1] },
@@ -41,14 +41,17 @@ const segs = (s: number, e: number) => {
         </div>
       </div>
     ))}
-    {compact && <p class="cap">{note}</p>}
     <div class="legend">{WINDOWS.map((w, wi) => <span><i class:list={['sw', `w${wi}`]}></i>{w.label}</span>)}<span><i class="sw night-sw"></i>Night</span></div>
   </div>
-  <table class:list={['tz-table', { 'sr-only': compact }]}>
+  {compact && <p class="cap">{note}</p>}
+  <details class="tz-details" open={!compact}>
+  <summary>Times as a table</summary>
+  <table class="tz-table">
     <caption>{note}</caption>
     <thead><tr><th scope="col">Where you are</th>{WINDOWS.map((w) => <th scope="col">{w.label}</th>)}</tr></thead>
     <tbody>{ZONES.map((z) => <tr><th scope="row">{z.name} <span>({z.sub})</span></th>{WINDOWS.map((w, wi) => <td class="tnum">{z.skip.includes(wi) ? '—' : `${fmt(w.startUtc + z.offset)} – ${fmt(w.endUtc + z.offset)}`}</td>)}</tr>)}</tbody>
   </table>
+  </details>
 </figure>
 <style>
   .ig-tz { margin: 0; display: grid; gap: 2rem; }
@@ -80,6 +83,9 @@ const segs = (s: number, e: number) => {
     .legend { padding-left: 0; }
     .ribbons { padding: 1.1rem; }
   }
+  .tz-details summary { cursor: pointer; font-weight: 650; font-size: .875rem; color: var(--text-link); min-height: 44px; display: inline-flex; align-items: center; }
+  .tz-details:not([open]) summary { margin-top: -1rem; }
+  .ig-tz { min-width: 0; }
   .tz-table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
   .tz-table caption { caption-side: bottom; text-align: left; font-size: .8125rem; color: var(--text-muted); padding-top: .75rem; }
   .tz-table th, .tz-table td { text-align: left; padding: .7rem .5rem; border-bottom: 1px solid var(--border-subtle); }

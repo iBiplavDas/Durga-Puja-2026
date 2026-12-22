@@ -27,6 +27,7 @@ class Page(HTMLParser):
         super().__init__(); self.title = []; self.in_title = False; self.metas = {}; self.links = []
         self.canon = []; self.h1 = 0; self.imgs = []; self.ld = []; self.in_ld = False; self.buf = ''
         self.hreflang = 0; self.lang = None; self.text = []; self.skip = 0
+        self.safety = 0  # depth inside <details data-faq-category="safety"> (compliance-02 N-11: exempt negations)
 
     def handle_starttag(self, tag, a):
         a = dict(a)
@@ -43,16 +44,18 @@ class Page(HTMLParser):
         if tag == 'img': self.imgs.append(a)
         if tag == 'script' and a.get('type') == 'application/ld+json': self.in_ld = True; self.buf = ''
         if tag in ('script', 'style'): self.skip += 1
+        if tag == 'details' and (self.safety or a.get('data-faq-category') == 'safety'): self.safety += 1
 
     def handle_endtag(self, tag):
         if tag == 'title': self.in_title = False
         if tag == 'script' and self.in_ld: self.ld.append(self.buf); self.in_ld = False
         if tag in ('script', 'style'): self.skip = max(0, self.skip - 1)
+        if tag == 'details' and self.safety: self.safety -= 1
 
     def handle_data(self, d):
         if self.in_title: self.title.append(d)
         if self.in_ld: self.buf += d
-        elif not self.skip: self.text.append(d)
+        elif not self.skip and not self.safety: self.text.append(d)
 
 
 def url_of(path):

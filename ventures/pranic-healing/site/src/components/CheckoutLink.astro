@@ -27,6 +27,7 @@ const EARLY_START = 'I ask for my session to take place within the 14-day cancel
     <noscript><p class="small">By continuing to payment you confirm the statement above.</p></noscript>
   </div>
 )}
+{gated && <p class="small gate-hint" aria-live="polite">Tick the box above to continue.</p>}
 {same ? (
   <a href={links[0].href} class={cls} data-cta-id={ctaId} data-cta-location={location} data-offer-id={offer} data-checkout={links[0].checkout} data-early-start-gated={gated ? boxId : undefined}
     rel={links[0].href.startsWith('https://') ? 'noopener' : undefined} set:html={rh(label)} />

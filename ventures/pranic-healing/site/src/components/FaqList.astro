@@ -6,7 +6,7 @@ const { faqs, ctx } = Astro.props;
 ---
 <div class="faq">
   {faqs.map((f) => (
-    <details data-faq-id={f.id}>
+    <details data-faq-id={f.id} data-faq-category={f.data.category}>
       <summary>{f.data.question}</summary>
       <div class="answer prose" set:html={rhHtml(f.rendered?.html ?? '', ctx)} />
     </details>
