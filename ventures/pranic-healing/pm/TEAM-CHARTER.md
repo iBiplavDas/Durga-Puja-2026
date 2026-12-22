@@ -42,6 +42,8 @@ about $55 (US) and $25 (UK). The site must convert ad clicks at 4% or better to 
 | seo-specialist | `site/src/content/blog/**`, `marketing/seo/**` |
 | paid-growth-analyst | `marketing/paid/**`, `marketing/analytics/**` |
 | crm-automation-specialist | `marketing/crm/**`, `marketing/email/**`, `marketing/whatsapp/**`, `marketing/referral/**` |
+| ui-designer | `site/src/{styles,components,layouts,assets}/**`, `site/public/fonts/**`, `site/package.json` (font deps only), `marketing/design/**` |
+| cro-specialist | `marketing/cro/**` (recommends; implementation by ui-designer and copywriter) |
 | compliance-reviewer | `pm/reviews/compliance-*.md` (reads everything, edits nothing else) |
 | qa-integrator | may fix any file to make the build pass; logs every cross-area edit in `pm/reviews/qa-*.md` |
 | project-manager | `pm/**` |
