@@ -1,0 +1,11 @@
+---
+// Card: default · interactive (hover lift, optional media) · tinted. Use OfferCard for prices.
+import { Image } from 'astro:assets';
+import type { Photo } from '../../assets/photos';
+interface Props { variant?: 'default' | 'interactive' | 'tinted'; media?: Photo; as?: 'div' | 'article' | 'li'; class?: string }
+const { variant = 'default', media, as: Tag = 'div', class: extra } = Astro.props;
+---
+<Tag class:list={['card', variant === 'interactive' && 'interactive', variant === 'tinted' && 'panel tinted', extra]}>
+  {media && <div class="card-media"><Image src={media.src} alt={media.alt} widths={[400, 700]} sizes="(min-width: 1040px) 33vw, (min-width: 720px) 50vw, 100vw" style={media.position ? `object-position:${media.position}` : undefined} /></div>}
+  <slot />
+</Tag>

@@ -1,0 +1,61 @@
+---
+// P1 split hero: copy + CTA left, photo right (photo below the CTA on mobile, 4:3).
+// risk_line under the CTA, optional secondary text link. `aside` slot replaces the photo (free-meditation form variant).
+import { Image } from 'astro:assets';
+import type { ImageKey } from '../config/ids';
+import { photoForKey, type Photo } from '../assets/photos';
+import { rh, type TokenCtx } from '../lib/tokens';
+import CtaLink, { type Cta } from './CtaLink.astro';
+import Icon from './ui/Icon.astro';
+import Monogram from './ui/Monogram.astro';
+interface Props {
+  hero: { eyebrow?: string; h1: string; subhead: string; image?: ImageKey; primary_cta?: Cta; secondary_cta?: Cta; trust_line?: string;
+    risk_line?: string; secondary_link?: Cta };
+  ctx: TokenCtx;
+  photo?: Photo;
+  mosaic?: Photo[];
+  healerCard?: boolean;
+  compact?: boolean;
+  aside?: boolean;
+}
+const { hero, ctx, photo, mosaic, healerCard = false, compact = false } = Astro.props;
+import founderFacts from '../config/founder.json';
+const portraitReady = !!(founderFacts as Record<string, string>).HEALER_PHOTO;
+const img = photo ?? (hero.image ? photoForKey(hero.image) : undefined);
+const hasAside = !!Astro.props.aside && Astro.slots.has('aside');
+const media = hasAside || !!img || !!mosaic?.length;
+---
+<section class:list={['hero', { 'hero--compact': compact }]}>
+  <div class:list={['wrap hero-grid', { 'has-image': media }]}>
+    <div>
+      {hero.eyebrow && <p class="eyebrow" set:html={rh(hero.eyebrow, ctx)} />}
+      <h1 set:html={rh(hero.h1, ctx)} />
+      <p class="subhead" set:html={rh(hero.subhead, ctx)} />
+      {(hero.primary_cta || hero.secondary_cta) && (
+        <div class="cta-row" data-hero-cta>
+          {hero.primary_cta && <CtaLink cta={hero.primary_cta} location="hero" size="lg" arrow ctx={ctx} />}
+          {hero.secondary_cta && <CtaLink cta={hero.secondary_cta} location="hero" variant="ghost" size="lg" ctx={ctx} />}
+        </div>
+      )}
+      {hero.risk_line && <p class="risk-line"><Icon name="check-circle" size={18} /><span set:html={rh(hero.risk_line, ctx)} /></p>}
+      {hero.secondary_link && <p class="hero-link"><CtaLink cta={hero.secondary_link} location="hero" variant="link" ctx={ctx} /></p>}
+      {hero.trust_line && <p class="trust"><span class="trust-check"><Icon name="check-circle" /><span set:html={rh(hero.trust_line, ctx)} /></span></p>}
+      <slot />
+    </div>
+    {hasAside ? <div class="hero-aside"><slot name="aside" /></div> : mosaic?.length ? (
+      <div class="hero-mosaic">{mosaic.slice(0, 4).map((m, i) => (
+        <Image src={m.src} alt={i === 0 ? 'Four programme themes: rest, relationships, clarity and meditation' : ''} widths={[300, 600]} sizes="(min-width: 960px) 23vw, 50vw"
+          loading="eager" style={m.position ? `object-position:${m.position}` : undefined} />
+      ))}</div>
+    ) : img && (
+      <div class="hero-media">
+        <Image src={img.src} alt={img.alt} widths={[480, 800, 1200, 1600]} sizes="(min-width: 960px) 46vw, 100vw" loading="eager" fetchpriority="high"
+          class="hero-img" style={'position' in img && img.position ? `object-position:${img.position}` : undefined} />
+        {/* compliance-02 N-1: only on the founder's own portrait, never on stock photography */}
+        {healerCard && hero.image === 'healer-portrait' && !photo && portraitReady && (
+          <div class="hero-chip healer-chip"><Monogram size="sm" /><span><strong set:html={rh('{{HEALER_NAME}}', ctx)} /><small set:html={rh('{{CERT_LEVEL}}', ctx)} /></span></div>
+        )}
+      </div>
+    )}
+  </div>
+</section>

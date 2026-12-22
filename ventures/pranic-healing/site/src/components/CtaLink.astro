@@ -1,0 +1,15 @@
+---
+import type { CtaId, OfferId } from '../config/ids';
+import { rh, rt, type TokenCtx } from '../lib/tokens';
+
+export type Cta = { label: string; href: string; cta_id: CtaId; offer_id?: OfferId };
+interface Props { cta: Cta; location: 'hero' | 'block' | 'header' | 'footer' | 'sticky'; variant?: 'primary' | 'secondary' | 'ghost' | 'link' | 'inverse'; size?: 'sm' | 'lg'; arrow?: boolean; block?: boolean; ctx?: TokenCtx }
+const { cta, location, variant = 'primary', size, arrow = false, block = false, ctx = {} } = Astro.props;
+// wa.me needs the number as digits only (no '+', spaces or brackets).
+const href = rt(cta.href, ctx).replace(/^(https:\/\/wa\.me\/)([^?#]*)/, (_m, base: string, num: string) => base + num.replace(/\D/g, ''));
+const external = href.startsWith('https://');
+const checkout = /^https:\/\/(app\.)?cal\.com\//.test(href) ? 'cal' : /paypal\.com\//.test(href) ? 'paypal' : undefined;
+const cls = ['btn', variant !== 'primary' && `btn-${variant}`, size && `btn-${size}`, arrow && 'btn-arrow', block && 'btn-block'].filter(Boolean).join(' ');
+---
+<a href={href} class={cls} data-cta-id={cta.cta_id} data-cta-location={location} data-offer-id={cta.offer_id} data-checkout={checkout}
+  rel={external ? 'noopener' : undefined} set:html={rh(cta.label, ctx)} />

@@ -1,0 +1,73 @@
+---
+// Lead form → POST /api/lead. Works without JS (native post, 303 redirect); JS adds attribution, timing and inline errors.
+// Field names follow docs/05 §4–5 exactly.
+import type { FormId } from '../config/ids';
+import { rh, type TokenCtx } from '../lib/tokens';
+import { PREVIEW } from '../lib/site';
+import Field from './ui/Field.astro';
+import Icon from './ui/Icon.astro';
+interface Props { formId: FormId; heading: string; body?: string; submitLabel: string; eventId?: string; ctx: TokenCtx; bare?: boolean; messageLabel?: string; secondary?: boolean; bareTitle?: string }
+const { formId, heading, body, submitLabel, eventId, ctx, bare = false, messageLabel, secondary = false, bareTitle } = Astro.props;
+// bare = form only (booking fallback, hero card); minimal fields (no WhatsApp / marketing opt-in) when used as the 3-field request form.
+const anchor: Record<FormId, string> = { meditation_signup: 'register', audio_download: 'audio', contact: 'contact-form', workshop_enquiry: 'enquiry' };
+const ctaId = { meditation_signup: 'join_meditation', audio_download: 'get_audio', contact: 'contact_submit', workshop_enquiry: 'workshop_enquiry' }[formId];
+const needsCountry = formId === 'meditation_signup' || formId === 'audio_download';
+const needsMessage = formId === 'contact' || formId === 'workshop_enquiry';
+const p = (name: string) => `${formId}-${name}`;
+const hidden = ['timezone', 't', 'lead_market', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'landing_page', 'referrer'];
+const countries: [string, string][] = [['US', 'United States'], ['GB', 'United Kingdom'], ['CA', 'Canada'], ['AU', 'Australia'], ['IE', 'Ireland'],
+  ['NZ', 'New Zealand'], ['IN', 'India'], ['AE', 'United Arab Emirates'], ['SG', 'Singapore'], ['ZA', 'South Africa'], ['DE', 'Germany'],
+  ['FR', 'France'], ['NL', 'Netherlands'], ['KE', 'Kenya'], ['ZZ', 'Other']];
+---
+<div class:list={[!bare && 'panel', 'lead-form']} id={anchor[formId]}>
+  <div class:list={['form-card', { 'has-aside': !bare && !!heading }]}>
+    {(!bare && heading) && <div>
+      <h2 set:html={rh(heading, ctx)} />
+      {body && <p class="lead-in" set:html={rh(body, ctx)} />}
+      {PREVIEW && <p class="notice notice-warn" role="note" id={p('preview-note')} style="margin-top:1.5rem"><strong>Preview — opening soon.</strong> Sign-ups and bookings are not open yet, so this form is switched off.</p>}
+    </div>}
+    {bareTitle && <div style="margin-bottom:1.25rem"><h2 style="font-size:1.5rem" set:html={rh(bareTitle, ctx)} />{body && <p class="small" style="margin-top:.4rem" set:html={rh(body, ctx)} />}</div>}
+    {PREVIEW && (bare || !heading) && <p class="notice notice-warn" role="note" id={p('preview-note')}><strong>Preview — opening soon.</strong> Sign-ups and bookings are not open yet, so this form is switched off.</p>}
+    {/* Preview (static GitHub Pages, no /api/lead): submit disabled; action points at a real static page so nothing can 404/405. */}
+    <form class="form" method={PREVIEW ? 'get' : 'post'} action={PREVIEW ? '/book/' : '/api/lead'} data-lead-form={formId} data-preview={PREVIEW ? '1' : undefined} novalidate>
+      <div class="error-summary" data-error-summary tabindex="-1" role="alert" hidden></div>
+      <input type="hidden" name="form_id" value={formId} />
+      {eventId && <input type="hidden" name="event_id" value={eventId} />}
+      {hidden.map((h) => <input type="hidden" name={h} value="" />)}
+      <div class="hp" aria-hidden="true">
+        <label for={p('website')}>Leave this empty</label>
+        <input id={p('website')} type="text" name="website" tabindex="-1" autocomplete="off" />
+      </div>
+      <div class="form-grid-2">
+        <Field id={p('first_name')} name="first_name" label="First name" autocomplete="given-name" required maxlength="60" />
+        <Field id={p('email')} name="email" label="Email" type="email" autocomplete="email" required maxlength="254" />
+      </div>
+      {needsCountry && (
+        <Field id={p('country')} name="country" label="Country" kind="select" required autocomplete="country" placeholder="Choose your country" options={countries} />
+      )}
+      {formId === 'workshop_enquiry' && (
+        <div class="form-grid-2">
+          <Field id={p('organisation')} name="organisation" label="Organisation" autocomplete="organization" required maxlength="100" />
+          <Field id={p('team_size')} name="team_size" label="Team size (approximate)" type="number" min="1" step="1" inputmode="numeric" />
+        </div>
+      )}
+      {needsMessage && (
+        <Field id={p('message')} name="message" kind="textarea" label={messageLabel ?? (formId === 'workshop_enquiry' ? 'What would you like the workshop to cover?' : 'Your message')} required maxlength="1000" />
+      )}
+      {formId !== 'workshop_enquiry' && !bare && (
+        <details class="wa-more">
+          <summary>+ Add a WhatsApp reminder (optional)</summary>
+          <div class="form" style="margin-top:1rem">
+            <Field id={p('whatsapp')} name="whatsapp" label="WhatsApp number" optional type="tel" autocomplete="tel" placeholder="+44 7700 900123" maxlength="20" />
+            <label class="check" for={p('whatsapp_optin')}><input id={p('whatsapp_optin')} type="checkbox" name="whatsapp_optin" value="true" /> <span>Send me reminders and monthly meditation invitations on WhatsApp (optional, at most 4 a month; reply STOP any time).</span></label>
+          </div>
+        </details>
+      )}
+      {!bare && <label class="check" for={p('marketing_optin')}><input id={p('marketing_optin')} type="checkbox" name="marketing_optin" value="true" /> <span>Email me calm practices, meditation invitations and news about sessions and programmes (optional; unsubscribe any time).</span></label>}
+      <div><button type="submit" class:list={['btn btn-lg btn-block btn-arrow', { 'btn-ghost': secondary }]} data-cta-id={ctaId} data-cta-location="block" disabled={PREVIEW} aria-describedby={PREVIEW ? p('preview-note') : undefined} set:html={rh(submitLabel, ctx)} /></div>
+      <p class="small" style="display:flex;gap:.5rem;align-items:flex-start"><Icon name="lock" size={16} class="flex-none" /><span>We use your details to send what you asked for and to see which channels bring visitors. See our <a href="/privacy/">privacy policy</a>. Please do not share medical details here.</span></p>
+      <p class="small" data-form-status role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+{needsCountry && <script is:inline set:html={`(function(){try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'',m={'Europe/London':'GB','Europe/Dublin':'IE','Asia/Kolkata':'IN','Asia/Calcutta':'IN','Asia/Dubai':'AE','Asia/Singapore':'SG','Africa/Johannesburg':'ZA','Africa/Nairobi':'KE','Europe/Berlin':'DE','Europe/Paris':'FR','Europe/Amsterdam':'NL','Pacific/Auckland':'NZ'},c=m[tz]||(/^America\\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns)/.test(tz)?'CA':/^America\\//.test(tz)?'US':/^Australia\\//.test(tz)?'AU':'');if(!c)return;var s=document.getElementById(${JSON.stringify(p('country'))});if(s&&!s.value)s.value=c;}catch(e){}})();`} />}

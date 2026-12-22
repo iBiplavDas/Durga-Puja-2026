@@ -1,0 +1,9 @@
+---
+// Numbered steps with a dashed connector on desktop; vertical list on mobile.
+import { rh, type TokenCtx } from '../../lib/tokens';
+interface Props { items: { title: string; body: string }[]; ctx?: TokenCtx }
+const { items, ctx = {} } = Astro.props;
+---
+<ol class="steps" style={`--n:${Math.min(items.length, 5)}`}>
+  {items.map((i) => <li><h3 set:html={rh(i.title, ctx)} /><p class="meta" set:html={rh(i.body, ctx)} /></li>)}
+</ol>

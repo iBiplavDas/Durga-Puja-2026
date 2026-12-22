@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+// Form field: label + control + helper + error, wired with aria-describedby. kind: input | select | textarea | checkbox.
+// Errors are written into [data-error-for] by the lead-form script; set `error` for server-rendered errors.
+interface Props {
+  id: string; name: string; label: string; kind?: 'input' | 'select' | 'textarea' | 'checkbox'; type?: HTMLAttributes<'input'>['type']; required?: boolean; optional?: boolean;
+  help?: string; error?: string; options?: [string, string][]; placeholder?: string; [key: string]: unknown;
+}
+const { id, name, label, kind = 'input', type = 'text', required = false, optional = false, help, error, options = [], placeholder, ...rest } = Astro.props;
+const helpId = help ? `${id}-help` : undefined;
+const errId = `${id}-err`;
+const describedby = [helpId, errId].filter(Boolean).join(' ');
+---
+{kind === 'checkbox' ? (
+  <label class="check" for={id}><input id={id} type="checkbox" name={name} value="true" required={required} aria-describedby={helpId} {...rest} /> <span>{label}<slot /></span></label>
+) : (
+  <div class="field">
+    <label for={id}>{label}{optional && <span class="optional"> (optional)</span>}</label>
+    {kind === 'select' ? (
+      <select id={id} name={name} required={required} aria-describedby={describedby} aria-invalid={error ? 'true' : undefined} {...rest}>
+        {placeholder && <option value="">{placeholder}</option>}
+        {options.map(([v, t]) => <option value={v}>{t}</option>)}
+      </select>
+    ) : kind === 'textarea' ? (
+      <textarea id={id} name={name} rows="5" required={required} placeholder={placeholder} aria-describedby={describedby} aria-invalid={error ? 'true' : undefined} {...rest}></textarea>
+    ) : (
+      <input id={id} name={name} type={type} required={required} placeholder={placeholder} aria-describedby={describedby} aria-invalid={error ? 'true' : undefined} {...rest} />
+    )}
+    {help && <span class="help" id={helpId}>{help}</span>}
+    <span class="err" id={errId} data-error-for={name} aria-live="polite">{error}</span>
+  </div>
+)}

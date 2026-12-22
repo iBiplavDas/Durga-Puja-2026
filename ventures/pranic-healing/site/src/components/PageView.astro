@@ -1,0 +1,83 @@
+---
+// Renders one `pages` entry with its template (standard | landing | legal | thank-you).
+import Layout from '../layouts/Layout.astro';
+import Hero from './Hero.astro';
+import Blocks from './Blocks.astro';
+import TrustStrip from './ui/TrustStrip.astro';
+import { PHOTOS, PAGE_HERO, PROGRAMME_MOSAIC } from '../assets/photos';
+import LeadForm from './LeadForm.astro';
+import { getSiteContent, type Page } from '../lib/content';
+import type { OfferId, PageId } from '../config/ids';
+import { rt, rhHtml, eventLabel } from '../lib/tokens';
+import { pageRoute, isForcedNoindex } from '../lib/routes';
+import { person, service, faqPage, breadcrumbs } from '../lib/jsonld';
+
+interface Props { page: Page; path?: string }
+const { page } = Astro.props;
+const id = page.id as PageId;
+const path = Astro.props.path ?? pageRoute(id);
+const site = await getSiteContent();
+const ctx = site.ctx;
+const d = page.data;
+const tpl = d.template;
+const noindex = d.seo.noindex || tpl === 'landing' || tpl === 'thank-you' || id === 'not-found' || isForcedNoindex(path);
+
+const jsonld: Record<string, unknown>[] = [];
+if (id === 'about') jsonld.push(person());
+if (id === 'faq') jsonld.push(faqPage(site.faqs.map((f) => ({ q: f.data.question, a: (f.rendered?.html ?? '').replace(/<[^>]+>/g, '').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim() }))));
+const offerIds = d.blocks.flatMap((b) => (b.type === 'offers' ? b.offer_ids : [])) as OfferId[];
+for (const oid of [...new Set(offerIds)]) {
+  const o = site.offers.get(oid);
+  if (o && o.data.visible) jsonld.push(service({ id: oid, name: o.data.name, summary: o.data.summary, url: path }));
+}
+if (path !== '/' && tpl !== 'landing' && tpl !== 'thank-you' && id !== 'not-found') {
+  jsonld.push(breadcrumbs([{ name: 'Home', url: '/' }, { name: d.hero.h1, url: path }]));
+}
+const body = page.rendered?.html ? rhHtml(page.rendered.html, ctx) : '';
+const sticky = tpl === 'landing' ? d.hero.primary_cta : undefined;
+// Visual layer: per-page hero photo (legal/thank-you pages stay text-only), hero chip and trust strip on key pages.
+const heroKey = tpl === 'standard' || tpl === 'landing' ? PAGE_HERO[id] : undefined;
+const heroPhoto = heroKey ? PHOTOS[heroKey] : undefined;
+// G4: trust strip under every hero (variant per page) unless the page places its own trust_strip block.
+const TRUST: Record<string, 'default' | 'diaspora' | 'programme' | 'membership' | 'workshop'> = { home: 'default', sessions: 'default', membership: 'membership', 'lp-stress-relief': 'default',
+  'what-is-pranic-healing': 'default', workshops: 'workshop', 'lp-pranic-healing-online': 'diaspora', about: 'diaspora', programmes: 'programme' };
+const trustVariant = d.blocks.some((b) => b.type === 'trust_strip') ? undefined : TRUST[id];
+// Free meditation: P1 form variant — the first meditation_signup form moves into the hero (blueprint §3).
+const heroFormIdx = id === 'free-meditation' ? d.blocks.findIndex((b) => b.type === 'lead_form' && b.form_id === 'meditation_signup') : -1;
+const heroForm = heroFormIdx >= 0 ? d.blocks[heroFormIdx] as Extract<(typeof d.blocks)[number], { type: 'lead_form' }> : undefined;
+const restBlocks = heroFormIdx >= 0 ? d.blocks.filter((_, i) => i !== heroFormIdx) : d.blocks;
+// CRO review-1 #3: markdown body renders before the final CTA band (not after it).
+const lastCta = restBlocks.map((b) => b.type).lastIndexOf('cta');
+const before = lastCta >= 0 ? restBlocks.slice(0, lastCta) : restBlocks;
+const after = lastCta >= 0 ? restBlocks.slice(lastCta) : [];
+const tailNotes = lastCta < 0 && restBlocks.at(-1)?.type === 'disclaimer_note' ? 1 : 0;
+const mosaic = id === 'programmes' ? PROGRAMME_MOSAIC.map((k) => PHOTOS[k]) : undefined;
+const next = ctx.nextMeditation;
+const updated = d.updated ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d.updated) : '';
+---
+<Layout title={rt(d.seo.title, ctx)} description={rt(d.seo.description, ctx)} path={path} pageType={id} template={tpl}
+  noindex={noindex} ogImage={d.seo.og_image} jsonld={jsonld} sticky={sticky}>
+  <Hero hero={d.hero} ctx={ctx} photo={mosaic || heroForm ? undefined : heroPhoto} mosaic={mosaic} healerCard={false} compact={id === 'book'} aside={!!heroForm}>
+    {tpl === 'legal' && updated && <p class="trust">Last updated: <time datetime={d.updated?.toISOString().slice(0, 10)}>{updated}</time></p>}
+    {heroForm && (
+      <div class="event-mini">
+        {next && <div class="date-tile" aria-hidden="true"><span class="m">{new Date(next.start).toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' })}</span><span class="d">{new Date(next.start).getUTCDate()}</span></div>}
+        <div><p><strong>{next ? next.title : 'Next date coming soon'}</strong></p>{next && <p class="small"><time datetime={next.start} data-local-time>{eventLabel(next.start)}</time> (your time zone) · 45 min · Google Meet</p>}
+          <p class="small" style="margin-top:.35rem">Free · No experience needed · Cameras optional</p></div>
+      </div>
+    )}
+    {heroForm && <div slot="aside"><LeadForm formId={heroForm.form_id} heading="" body={heroForm.body} submitLabel={heroForm.submit_label} eventId={next?.id} ctx={ctx} bareTitle={heroForm.heading} /></div>}
+  </Hero>
+  {id === 'thank-you-download' && (
+    <section class="section"><div class="wrap"><div class="panel">
+      <h2>Your guided audio</h2>
+      <p class="lead-in">Press download to save the MP3 to your phone or computer. We have also emailed you the link.</p>
+      <a class="btn btn-lg btn-arrow" href="/downloads/guided-meditation.mp3" download data-audio-download data-cta-id="get_audio" data-cta-location="block">Download the guided audio (MP3)</a>
+    </div></div></section>
+  )}
+  {trustVariant && <TrustStrip variant={trustVariant} ctx={ctx} />}
+  <Blocks blocks={tailNotes ? before.slice(0, -1) : before} ctx={ctx} page={id} />
+  {body && <section class="section"><div class="wrap"><div class="prose" set:html={body} /></div></section>}
+  {(after.length > 0 || tailNotes > 0) && <Blocks blocks={tailNotes ? before.slice(-1) : after} ctx={ctx} page={id} />}
+  <slot />
+</Layout>

@@ -1,0 +1,22 @@
+---
+import PageView from '../../components/PageView.astro';
+import { getPage, getSiteContent } from '../../lib/content';
+import { blogRoute } from '../../lib/routes';
+import { rh } from '../../lib/tokens';
+const page = await getPage('blog');
+const { posts, ctx } = await getSiteContent();
+const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<PageView page={page}>
+  <section class="section"><div class="wrap post-list">
+    {posts.length === 0 && <p>New articles are on their way.</p>}
+    {posts.map((p) => (
+      <article class="card">
+        <h2 style="font-size:1.4rem"><a href={blogRoute(p.id)} set:html={rh(p.data.title, ctx)} /></h2>
+        <p class="meta"><time datetime={p.data.published.toISOString().slice(0, 10)}>{fmt.format(p.data.published)}</time></p>
+        <p set:html={rh(p.data.description, ctx)} />
+        <p><a href={blogRoute(p.id)} data-cta-id="read_more" data-cta-location="block">Read the article<span class="sr-only">: {p.data.title}</span></a></p>
+      </article>
+    ))}
+  </div></section>
+</PageView>

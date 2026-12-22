@@ -1,0 +1,14 @@
+---
+import type { Faq } from '../lib/content';
+import { rhHtml, type TokenCtx } from '../lib/tokens';
+interface Props { faqs: Faq[]; ctx: TokenCtx }
+const { faqs, ctx } = Astro.props;
+---
+<div class="faq">
+  {faqs.map((f) => (
+    <details data-faq-id={f.id} data-faq-category={f.data.category}>
+      <summary>{f.data.question}</summary>
+      <div class="answer prose" set:html={rhHtml(f.rendered?.html ?? '', ctx)} />
+    </details>
+  ))}
+</div>

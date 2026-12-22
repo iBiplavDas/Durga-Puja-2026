@@ -1,0 +1,105 @@
+/* Design tokens — "First light". Source of truth: marketing/design/design-system.md
+   Primitive scales first, then semantic roles. Components use semantic roles only. */
+
+@theme {
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-text: "Figtree Variable", "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-text);
+
+  /* Primitive palette */
+  --color-midnight-950: #0D1226;
+  --color-midnight-900: #141B34;
+  --color-midnight-800: #1F2848;
+  --color-midnight-700: #2D3760;
+  --color-midnight-300: #A9B0C6;
+  --color-midnight-200: #C9CEDF;
+  --color-indigo-700: #2A3586;
+  --color-indigo-600: #3442A0;
+  --color-indigo-100: #DDE1F5;
+  --color-mist-100: #EEF0F7;
+  --color-mist-50: #F6F7FB;
+  --color-ember-700: #85300F;
+  --color-ember-600: #9A3412;
+  --color-ember-500: #B8461B;
+  --color-marigold-500: #E39A1E;
+  --color-marigold-400: #F4B23E;
+  --color-marigold-300: #F8C76E;
+  --color-marigold-200: #FBDDA6;
+  --color-dawn-100: #FBEBD8;
+  --color-dawn-50: #FDF6EE;
+  --color-ink: #1A2138;
+  --color-slate: #545C74;
+}
+
+:root {
+  /* Primitive aliases (plain custom properties for component CSS) */
+  --midnight-950: #0D1226; --midnight-900: #141B34; --midnight-800: #1F2848; --midnight-700: #2D3760; --midnight-300: #A9B0C6; --midnight-200: #C9CEDF;
+  --indigo-700: #2A3586; --indigo-600: #3442A0; --indigo-100: #DDE1F5;
+  --mist-100: #EEF0F7; --mist-50: #F6F7FB;
+  --ember-700: #85300F; --ember-600: #9A3412; --ember-500: #B8461B;
+  --marigold-500: #E39A1E; --marigold-400: #F4B23E; --marigold-300: #F8C76E; --marigold-200: #FBDDA6;
+  --dawn-100: #FBEBD8; --dawn-50: #FDF6EE;
+
+  /* Semantic roles */
+  --surface-page: #FFFFFF;
+  --surface-card: #FFFFFF;
+  --surface-tint: var(--mist-100);      /* cool section band */
+  --surface-dawn: var(--dawn-50);       /* warm section band */
+  --surface-dark: var(--midnight-900);  /* dark band, CTA panel */
+  --text-strong: #1A2138;               /* 15.9:1 on white */
+  --text-body: #343B52;                 /* 11.0:1 on white */
+  --text-muted: #545C74;                /* 6.6:1 on white, 5.8:1 on mist */
+  --text-placeholder: #747B90;          /* 4.5:1 on white */
+  --text-on-dark: var(--midnight-200);  /* 10.8:1 on midnight */
+  --text-link: var(--indigo-600);       /* 8.6:1 */
+  --text-link-hover: var(--indigo-700);
+  --text-on-action: #FFFFFF;
+  --accent-text: var(--ember-500);      /* eyebrows, icon strokes: 5.3:1 */
+  --action-primary: var(--ember-500);   /* CTA — white label 5.3:1 */
+  --action-primary-hover: var(--ember-600); /* 7.3:1 */
+  --action-secondary: var(--midnight-900);
+  --action-secondary-hover: var(--midnight-700);
+  --border-subtle: #E3E5EC;
+  --border-strong: #C3C8D6;
+  --border-input: #A3A9BB;              /* 3:1 non-text contrast on white */
+  --focus-ring: var(--marigold-500);
+  --success: #1F7A4D; --success-soft: #E3F3EA;
+  --danger: #B42318; --danger-soft: #FBE4E1;
+
+  /* Type scale (fluid) */
+  --text-xs: .8125rem;
+  --text-body: 1.0625rem;
+  --text-lead: clamp(1.125rem, 1.4vw, 1.25rem);
+  --text-h3: 1.3125rem;
+  --text-h2: clamp(1.875rem, 3.4vw, 2.75rem);
+  --text-h1: clamp(2.375rem, 5.2vw, 4rem);
+  --leading-body: 1.65;
+  --tracking-tight: -0.022em;
+
+  /* Space, layout */
+  --container: 76rem;
+  --gutter: clamp(1.25rem, 3vw, 2rem);
+  --section-y: clamp(4rem, 8vw, 6.5rem);
+
+  /* Radius */
+  --radius-xs: 6px; --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-xl: 26px;
+  --radius-btn: 10px; --radius-input: 10px;
+
+  /* Elevation (midnight-tinted) */
+  --shadow-sm: 0 1px 2px rgb(20 27 52 / .06), 0 1px 1px rgb(20 27 52 / .04);
+  --shadow-md: 0 10px 24px -12px rgb(20 27 52 / .22), 0 2px 6px rgb(20 27 52 / .05);
+  --shadow-lg: 0 28px 56px -28px rgb(20 27 52 / .38), 0 6px 16px -6px rgb(20 27 52 / .08);
+  --shadow-xl: 0 32px 64px -24px rgb(20 27 52 / .45);
+  --shadow-btn: 0 1px 2px rgb(20 27 52 / .12), inset 0 1px 0 rgb(255 255 255 / .12);
+  --shadow-btn-hover: 0 8px 18px -8px rgb(154 52 18 / .55);
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-fast: 150ms; --dur-base: 250ms; --dur-slow: 500ms;
+
+  /* Icon masks */
+  --icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+  --icon-check-green: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F7A4D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  --icon-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A2138' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+  --icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23545C74' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}

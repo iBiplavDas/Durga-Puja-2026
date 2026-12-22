@@ -1,0 +1,62 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Image, getImage } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import { getSiteContent, type Post } from '../../lib/content';
+import { photoForKey } from '../../assets/photos';
+import { blogRoute } from '../../lib/routes';
+import { rh, rt, rhHtml } from '../../lib/tokens';
+import { absolute } from '../../lib/site';
+import { blogPosting, breadcrumbs } from '../../lib/jsonld';
+
+export const getStaticPaths = (async () => {
+  const { posts } = await getSiteContent();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props as { post: Post };
+const { ctx } = await getSiteContent();
+const d = post.data;
+const path = blogRoute(post.id);
+const img = d.image ? photoForKey(d.image) : undefined;
+const imgUrl = img ? absolute((await getImage({ src: img.src, width: 1200, format: 'jpg' })).src) : undefined;
+const CTAS = {
+  book_discovery: { label: 'Book a free discovery call', href: '/book/', text: 'A relaxed 15-minute call to talk through what you would like support with.' },
+  book_intro: { label: 'Book an intro session', href: '/sessions/', text: 'Try a full session online, booked in your own time zone.' },
+  join_meditation: { label: 'Join the free meditation', href: '/free-meditation/#register', text: 'A monthly guided group meditation online. Free, cameras optional.' },
+  get_audio: { label: 'Get the free guided audio', href: '/free-meditation/#audio', text: 'A short guided practice you can use any evening to wind down.' },
+} as const;
+const cta = CTAS[d.cta];
+const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const jsonld = [
+  blogPosting({ title: d.title, description: d.description, url: path, published: d.published, updated: d.updated, author: d.author, image: imgUrl }),
+  breadcrumbs([{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blog/' }, { name: d.title, url: path }]),
+];
+const body = post.rendered?.html ? rhHtml(post.rendered.html, ctx) : '';
+---
+<Layout title={rt(d.seo_title, ctx)} description={rt(d.description, ctx)} path={path} pageType="blog_post" ogType="article" ogImage={d.image} jsonld={jsonld}>
+  <article>
+    <header class="hero"><div class="wrap narrow">
+      <nav aria-label="Breadcrumb" class="small"><a href="/">Home</a> › <a href="/blog/">Blog</a></nav>
+      <h1 style="margin-top:.75rem" set:html={rh(d.title, ctx)} />
+      <p class="trust">By <span set:html={rh(d.author, ctx)} /> · <time datetime={d.published.toISOString().slice(0, 10)}>{fmt.format(d.published)}</time>
+        {d.updated && <> · Updated <time datetime={d.updated.toISOString().slice(0, 10)}>{fmt.format(d.updated)}</time></>}</p>
+    </div></header>
+    {img && <div class="wrap narrow" style="margin-top:2rem"><Image src={img.src} alt={d.image_alt ?? img.alt} widths={[480, 800, 1200]} sizes="(min-width: 760px) 736px, 100vw" class="hero-img" /></div>}
+    <section class="section"><div class="wrap narrow"><div class="prose" set:html={body} /></div></section>
+    {d.faq.length > 0 && (
+      <section class="section"><div class="wrap narrow faq">
+        <h2>Questions people ask</h2>
+        {d.faq.map((f, i) => <details data-faq-id={`${post.id}-${i + 1}`}><summary set:html={rh(f.q, ctx)} /><div class="answer" set:html={rh(f.a, ctx)} /></details>)}
+      </div></section>
+    )}
+    <section class="section"><div class="wrap narrow"><div class="cta-panel">
+      <h2>{cta.label}</h2>
+      <p style="margin-top:.5rem">{cta.text}</p>
+      <div class="cta-row" style="justify-content:center"><a class="btn" href={cta.href} data-cta-id={d.cta} data-cta-location="block">{cta.label}</a></div>
+    </div></div></section>
+    <section class="section"><div class="wrap narrow">
+      <p class="notice" role="note"><strong>Please note:</strong> pranic healing is a complementary wellbeing practice and does not replace care from your doctor. <a href="/disclaimer/">Read the full disclaimer</a>.</p>
+    </div></section>
+  </article>
+</Layout>

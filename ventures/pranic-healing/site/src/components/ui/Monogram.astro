@@ -1,0 +1,8 @@
+---
+// Interim healer mark (blueprint G1): brand tile, never a stock face. Replaced by the founder's portrait when supplied.
+interface Props { size?: 'sm' | 'md' | 'lg'; class?: string }
+const { size = 'md', class: extra } = Astro.props;
+---
+<span class:list={['monogram', `monogram--${size}`, extra]} aria-hidden="true">
+  <svg viewBox="0 0 32 32"><path d="M8.5 21a7.5 7.5 0 0115 0z" fill="#F4B23E"/><path d="M6.5 23.5h19" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M16 7v2.6M10 9.8l1.7 1.7M22 9.8l-1.7 1.7" stroke="#F4B23E" stroke-width="1.6" stroke-linecap="round"/></svg>
+</span>

@@ -1,0 +1,419 @@
+Campaign,Campaign Type,Networks,Budget,Budget type,Bid Strategy Type,Maximum CPC bid limit,Languages,Targeting method,Exclusion method,Ad Schedule,Campaign Status,Location,Ad Group,Ad Group Status,Keyword,Criterion Type,Ad type,Final URL,Path 1,Path 2,Headline 1,Headline 2,Headline 3,Headline 4,Headline 5,Headline 6,Headline 7,Headline 8,Headline 9,Headline 10,Headline 11,Headline 12,Headline 13,Headline 14,Headline 15,Description 1,Description 2,Description 3,Description 4,Link Text,Description Line 1,Description Line 2,Callout text,Status
+US-Pranic,Search,Google search,6.50,Daily,Maximize clicks,3.00,en,Location of presence,Location of presence,(Tuesday[03:30-09:00]);(Wednesday[03:30-09:00]);(Thursday[03:30-09:00]);(Friday[03:30-09:00]),Paused,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,United States,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,course,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,courses,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,training,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,certification,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,certificate,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,class,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,classes,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,workshop,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,level 1,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,level 2,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,instructor,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,teacher,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,attunement,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,diploma,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,jobs,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,job,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,career,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,salary,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,free,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,pdf,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,ebook,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,book pdf,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,amazon,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,wikipedia,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,meaning,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,definition,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,youtube,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,music,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,mp3,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,frequency,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,hz,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,reddit,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,quora,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,scam,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,fake,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,side effects,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,dangerous,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,research,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,study,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,pseudoscience,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,cure,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,cures,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,cancer,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,diabetes,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,disease,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,illness,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,treatment,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,depression,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,anxiety,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,pain,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,infertility,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,covid,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,hospital,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,nhs,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,insurance,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,medicare,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,crystal,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,arhatic,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,choa kok sui,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,mcks,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,institute for inner studies,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,twin hearts,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,pet,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,dog,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,cat,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,horse,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,tarot,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,psychic,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,astrology,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,spell,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,,,reiki,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,Pranic Healing,Enabled,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,Pranic Healing,,pranic healing,Exact,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Pranic,,,,,,,,,,,,,Pranic Healing,,pranic healing,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Pranic,,,,,,,,,,,,,Pranic Healing,,pranic healer,Exact,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Pranic,,,,,,,,,,,,,Pranic Healing,,pranic healer,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Pranic,,,,,,,,,,,,,Pranic Healing,,pranic healing session,Exact,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Pranic,,,,,,,,,,,,,Pranic Healing,,pranic healing session,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Pranic,,,,,,,,,,,,,Pranic Healing,,pranic healing sessions,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Pranic,,,,,,,,,,,,,Pranic Healing,,book pranic healing,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Pranic,,,,,,,,,,,,,Pranic Healing,,,,Responsive search ad,https://{{DOMAIN}}/lp/pranic-healing-online/?cur=usd,pranic-healing,online,Online pranic healing,Book a pranic healing session,Free 15-Min Discovery Call,"Intro Session $45, 30 Min","Sessions by Video, From Home",Book in Your Time Zone,For Calm & Emotional Wellbeing,Same Healer Every Session,6-Week Programs from $450,"No-Touch, Distance Sessions",Support Alongside Medical Care,Pay in USD by Card or PayPal,Gentle pranic healing sessions,Healer Based in India,Make Space for Calm,"Online pranic healing for stress, calm and emotional wellbeing. Book a free call.","Try a 30-min intro session for $45 or a 60-min session for $85, by video.","A gentle, no-touch practice that supports wellbeing alongside medical care.","Six-week programs for calm, relationships, clarity and spiritual practice.",,,,,Enabled
+US-Pranic,,,,,,,,,,,,,Distance Pranic,Enabled,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Pranic,,,,,,,,,,,,,Distance Pranic,,distance pranic healing,Exact,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Pranic,,,,,,,,,,,,,Distance Pranic,,distance pranic healing,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Pranic,,,,,,,,,,,,,Distance Pranic,,remote pranic healing,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Pranic,,,,,,,,,,,,,Distance Pranic,,pranic healing online,Exact,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Pranic,,,,,,,,,,,,,Distance Pranic,,pranic healing online,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Pranic,,,,,,,,,,,,,Distance Pranic,,online pranic healer,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Pranic,,,,,,,,,,,,,Distance Pranic,,pranic healing over zoom,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Pranic,,,,,,,,,,,,,Distance Pranic,,pranic healing by video,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Pranic,,,,,,,,,,,,,Distance Pranic,,,,Responsive search ad,https://{{DOMAIN}}/lp/pranic-healing-online/?cur=usd,distance,sessions,Distance pranic healing,Remote Sessions by Video,"Pranic healer, online",Free 15-Min Discovery Call,"Intro Session $45, 30 Min",Book Online in Minutes,Times for US Evenings,Same Healer Every Session,6-Week Programs from $450,Calm & Emotional Wellbeing,Support Alongside Medical Care,Pay in USD by Card or PayPal,Healer Based in India,Group Healing $25 a Month,Sessions From Your Own Home,"Distance pranic healing by video, booked in your time zone. Start with a free call.","Begin with a 30-min intro session for $45. No travel, just a quiet room and a call.","The same healer every time, with notes kept between sessions. Wellbeing focus only.","A supportive practice that sits alongside medical care, never instead of it.",,,,,Enabled
+US-Pranic,,,,,,,,,,,,,,,,,,https://{{DOMAIN}}/lp/pranic-healing-online/?cur=usd#book,,,,,,,,,,,,,,,,,,,,,,Book a Discovery Call,Free 15-minute video call,Find the right fit for you,,Enabled
+US-Pranic,,,,,,,,,,,,,,,,,,https://{{DOMAIN}}/lp/pranic-healing-online/?cur=usd#prices,,,,,,,,,,,,,,,,,,,,,,Prices and Sessions,"Intro $45, session $85",Pay by card or PayPal,,Enabled
+US-Pranic,,,,,,,,,,,,,,,,,,https://{{DOMAIN}}/lp/pranic-healing-online/?cur=usd#how-it-works,,,,,,,,,,,,,,,,,,,,,,How a Session Works,"Gentle, no-touch, by video",Sessions from your own home,,Enabled
+US-Pranic,,,,,,,,,,,,,,,,,,https://{{DOMAIN}}/lp/pranic-healing-online/?cur=usd#faq,,,,,,,,,,,,,,,,,,,,,,Questions Answered,"Safety, timing and payment",Read before you book,,Enabled
+US-Pranic,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Free Discovery Call,Enabled
+US-Pranic,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Sessions by Video,Enabled
+US-Pranic,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Same Healer Each Time,Enabled
+US-Pranic,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Book in Your Time Zone,Enabled
+US-Pranic,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Card or PayPal,Enabled
+US-Pranic,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,No-Touch Practice,Enabled
+US-Pranic,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Wellbeing Focus,Enabled
+US-Energy,Search,Google search,5.00,Daily,Maximize clicks,3.00,en,Location of presence,Location of presence,(Tuesday[03:30-09:00]);(Wednesday[03:30-09:00]);(Thursday[03:30-09:00]);(Friday[03:30-09:00]),Paused,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,United States,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,course,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,courses,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,training,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,certification,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,certificate,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,class,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,classes,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,workshop,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,level 1,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,level 2,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,instructor,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,teacher,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,attunement,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,diploma,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,jobs,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,job,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,career,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,salary,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,free,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,pdf,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,ebook,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,book pdf,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,amazon,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,wikipedia,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,meaning,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,definition,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,youtube,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,music,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,mp3,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,frequency,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,hz,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,reddit,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,quora,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,scam,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,fake,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,side effects,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,dangerous,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,research,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,study,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,pseudoscience,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,cure,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,cures,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,cancer,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,diabetes,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,disease,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,illness,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,treatment,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,depression,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,anxiety,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,pain,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,infertility,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,covid,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,hospital,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,nhs,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,insurance,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,medicare,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,crystal,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,arhatic,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,choa kok sui,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,mcks,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,institute for inner studies,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,twin hearts,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,pet,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,dog,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,cat,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,horse,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,tarot,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,psychic,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,astrology,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,spell,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,reiki,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,,,pranic,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,Energy Healing,Enabled,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,Energy Healing,,energy healing,Exact,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Energy,,,,,,,,,,,,,Energy Healing,,energy healing session,Exact,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Energy,,,,,,,,,,,,,Energy Healing,,energy healing session,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Energy,,,,,,,,,,,,,Energy Healing,,energy healing for stress,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Energy,,,,,,,,,,,,,Energy Healing,,online energy healing,Exact,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Energy,,,,,,,,,,,,,Energy Healing,,online energy healing,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Energy,,,,,,,,,,,,,Energy Healing,,energy healer online,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Energy,,,,,,,,,,,,,Energy Healing,,energy healing for calm,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Energy,,,,,,,,,,,,,Energy Healing,,,,Responsive search ad,https://{{DOMAIN}}/lp/stress-relief/?cur=usd,energy-healing,stress,Energy Healing for Stress,Online Energy Healing Session,"Gentle, No-Touch Energy Work",Book a $45 Intro Session,Free 15-Min Discovery Call,Make Space for Calm,"Sessions by Video, From Home","Rest, Calm & Emotional Ease",6-Week Calm & Sleep Program,Same Healer Every Session,Support Alongside Medical Care,Book in Your Time Zone,Pay in USD by Card or PayPal,"A Calm, Guided Experience",Sessions From $45,"Gentle energy healing by video for stress, calm and emotional wellbeing. Book a call.",Try a 30-min intro session for $45. Pick a time that suits your evening.,"A supportive practice that works alongside medical care, never instead of it.","Choose a 6-week program for calm and sleep, relationships, clarity or meditation.",,,,,Enabled
+US-Energy,,,,,,,,,,,,,Distance Healing,Enabled,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+US-Energy,,,,,,,,,,,,,Distance Healing,,distance healing,Exact,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Energy,,,,,,,,,,,,,Distance Healing,,distance healing,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Energy,,,,,,,,,,,,,Distance Healing,,distance healing session,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Energy,,,,,,,,,,,,,Distance Healing,,distance energy healing,Exact,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Energy,,,,,,,,,,,,,Distance Healing,,distance energy healing,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Energy,,,,,,,,,,,,,Distance Healing,,remote energy healing,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Energy,,,,,,,,,,,,,Distance Healing,,remote healing session,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Energy,,,,,,,,,,,,,Distance Healing,,energy healing over zoom,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+US-Energy,,,,,,,,,,,,,Distance Healing,,,,Responsive search ad,https://{{DOMAIN}}/lp/stress-relief/?cur=usd,distance,healing,Distance Healing Sessions,Remote Energy Healing,Distance Energy Healing,Book a $45 Intro Session,Free 15-Min Discovery Call,"No Travel, Just a Video Call",Sessions From Your Own Home,For Calm & Emotional Wellbeing,Same Healer Every Session,Book in Your Time Zone,6-Week Programs from $450,Support Alongside Medical Care,Pay in USD by Card or PayPal,Group Healing $25 a Month,Make Space for Calm,Distance energy healing by video for stress and calm. Start with a free 15-min call.,A 30-min intro session costs $45. Book online at a time that suits you.,"Gentle and no-touch, focused on rest and emotional wellbeing alongside medical care.","The same healer each time, with weekly group healing if you want ongoing support.",,,,,Enabled
+US-Energy,,,,,,,,,,,,,,,,,,https://{{DOMAIN}}/lp/stress-relief/?cur=usd#book,,,,,,,,,,,,,,,,,,,,,,Book a Discovery Call,Free 15-minute video call,Find the right fit for you,,Enabled
+US-Energy,,,,,,,,,,,,,,,,,,https://{{DOMAIN}}/lp/stress-relief/?cur=usd#prices,,,,,,,,,,,,,,,,,,,,,,Prices and Sessions,"Intro $45, session $85",Pay by card or PayPal,,Enabled
+US-Energy,,,,,,,,,,,,,,,,,,https://{{DOMAIN}}/lp/stress-relief/?cur=usd#how-it-works,,,,,,,,,,,,,,,,,,,,,,How a Session Works,"Gentle, no-touch, by video",Sessions from your own home,,Enabled
+US-Energy,,,,,,,,,,,,,,,,,,https://{{DOMAIN}}/lp/stress-relief/?cur=usd#faq,,,,,,,,,,,,,,,,,,,,,,Questions Answered,"Safety, timing and payment",Read before you book,,Enabled
+US-Energy,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Free Discovery Call,Enabled
+US-Energy,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Sessions by Video,Enabled
+US-Energy,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Same Healer Each Time,Enabled
+US-Energy,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Book in Your Time Zone,Enabled
+US-Energy,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Card or PayPal,Enabled
+US-Energy,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,No-Touch Practice,Enabled
+US-Energy,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Wellbeing Focus,Enabled
+UK-Pranic,Search,Google search,3.70,Daily,Maximize clicks,1.40,en,Location of presence,Location of presence,(Monday[16:00-23:00]);(Tuesday[16:00-23:00]);(Wednesday[16:00-23:00]);(Thursday[16:00-23:00]);(Friday[16:00-23:00]);(Saturday[16:00-23:00]),Paused,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,United Kingdom,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,course,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,courses,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,training,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,certification,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,certificate,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,class,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,classes,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,workshop,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,level 1,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,level 2,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,instructor,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,teacher,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,attunement,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,diploma,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,jobs,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,job,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,career,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,salary,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,free,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,pdf,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,ebook,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,book pdf,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,amazon,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,wikipedia,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,meaning,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,definition,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,youtube,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,music,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,mp3,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,frequency,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,hz,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,reddit,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,quora,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,scam,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,fake,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,side effects,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,dangerous,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,research,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,study,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,pseudoscience,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,cure,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,cures,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,cancer,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,diabetes,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,disease,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,illness,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,treatment,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,depression,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,anxiety,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,pain,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,infertility,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,covid,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,hospital,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,nhs,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,insurance,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,medicare,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,crystal,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,arhatic,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,choa kok sui,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,mcks,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,institute for inner studies,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,twin hearts,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,pet,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,dog,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,cat,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,horse,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,tarot,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,psychic,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,astrology,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,spell,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,,,reiki,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,Pranic Healing,Enabled,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,Pranic Healing,,pranic healing,Exact,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Pranic,,,,,,,,,,,,,Pranic Healing,,pranic healing,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Pranic,,,,,,,,,,,,,Pranic Healing,,pranic healer,Exact,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Pranic,,,,,,,,,,,,,Pranic Healing,,pranic healer,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Pranic,,,,,,,,,,,,,Pranic Healing,,pranic healing session,Exact,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Pranic,,,,,,,,,,,,,Pranic Healing,,pranic healing session,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Pranic,,,,,,,,,,,,,Pranic Healing,,pranic healing sessions,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Pranic,,,,,,,,,,,,,Pranic Healing,,book pranic healing,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Pranic,,,,,,,,,,,,,Pranic Healing,,,,Responsive search ad,https://{{DOMAIN}}/lp/pranic-healing-online/?cur=gbp,pranic-healing,online,Online pranic healing,Book a pranic healing session,Free 15-Min Discovery Call,"Intro Session £35, 30 Min","Sessions by Video, From Home",Book in Your Time Zone,For Calm & Emotional Wellbeing,Same Healer Every Session,6-Week Programmes from £350,"No-Touch, Distance Sessions",Support Alongside Medical Care,Pay in GBP by Card or PayPal,Gentle pranic healing sessions,Healer Based in India,Make Space for Calm,"Online pranic healing for stress, calm and emotional wellbeing. Book a free call.","Try a 30-min intro session for £35 or a 60-min session for £65, by video.","A gentle, no-touch practice that supports wellbeing alongside medical care.","Six-week programmes for calm, relationships, clarity and spiritual practice.",,,,,Enabled
+UK-Pranic,,,,,,,,,,,,,Distance Pranic,Enabled,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Pranic,,,,,,,,,,,,,Distance Pranic,,distance pranic healing,Exact,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Pranic,,,,,,,,,,,,,Distance Pranic,,distance pranic healing,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Pranic,,,,,,,,,,,,,Distance Pranic,,remote pranic healing,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Pranic,,,,,,,,,,,,,Distance Pranic,,pranic healing online,Exact,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Pranic,,,,,,,,,,,,,Distance Pranic,,pranic healing online,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Pranic,,,,,,,,,,,,,Distance Pranic,,online pranic healer,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Pranic,,,,,,,,,,,,,Distance Pranic,,pranic healing over zoom,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Pranic,,,,,,,,,,,,,Distance Pranic,,pranic healing by video,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Pranic,,,,,,,,,,,,,Distance Pranic,,,,Responsive search ad,https://{{DOMAIN}}/lp/pranic-healing-online/?cur=gbp,distance,sessions,Distance pranic healing,Remote Sessions by Video,"Pranic healer, online",Free 15-Min Discovery Call,"Intro Session £35, 30 Min",Book Online in Minutes,Times for UK Afternoons,Same Healer Every Session,6-Week Programmes from £350,Calm & Emotional Wellbeing,Support Alongside Medical Care,Pay in GBP by Card or PayPal,Healer Based in India,Group Healing £20 a Month,Sessions From Your Own Home,"Distance pranic healing by video, booked in your time zone. Start with a free call.","Begin with a 30-min intro session for £35. No travel, just a quiet room and a call.","The same healer every time, with notes kept between sessions. Wellbeing focus only.","A supportive practice that sits alongside medical care, never instead of it.",,,,,Enabled
+UK-Pranic,,,,,,,,,,,,,,,,,,https://{{DOMAIN}}/lp/pranic-healing-online/?cur=gbp#book,,,,,,,,,,,,,,,,,,,,,,Book a Discovery Call,Free 15-minute video call,Find the right fit for you,,Enabled
+UK-Pranic,,,,,,,,,,,,,,,,,,https://{{DOMAIN}}/lp/pranic-healing-online/?cur=gbp#prices,,,,,,,,,,,,,,,,,,,,,,Prices and Sessions,"Intro £35, session £65",Pay by card or PayPal,,Enabled
+UK-Pranic,,,,,,,,,,,,,,,,,,https://{{DOMAIN}}/lp/pranic-healing-online/?cur=gbp#how-it-works,,,,,,,,,,,,,,,,,,,,,,How a Session Works,"Gentle, no-touch, by video",Sessions from your own home,,Enabled
+UK-Pranic,,,,,,,,,,,,,,,,,,https://{{DOMAIN}}/lp/pranic-healing-online/?cur=gbp#faq,,,,,,,,,,,,,,,,,,,,,,Questions Answered,"Safety, timing and payment",Read before you book,,Enabled
+UK-Pranic,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Free Discovery Call,Enabled
+UK-Pranic,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Sessions by Video,Enabled
+UK-Pranic,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Same Healer Each Time,Enabled
+UK-Pranic,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Book in Your Time Zone,Enabled
+UK-Pranic,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Card or PayPal,Enabled
+UK-Pranic,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,No-Touch Practice,Enabled
+UK-Pranic,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Wellbeing Focus,Enabled
+UK-Energy,Search,Google search,4.50,Daily,Maximize clicks,1.50,en,Location of presence,Location of presence,(Monday[16:00-23:00]);(Tuesday[16:00-23:00]);(Wednesday[16:00-23:00]);(Thursday[16:00-23:00]);(Friday[16:00-23:00]);(Saturday[16:00-23:00]),Paused,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,United Kingdom,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,course,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,courses,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,training,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,certification,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,certificate,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,class,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,classes,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,workshop,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,level 1,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,level 2,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,instructor,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,teacher,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,attunement,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,diploma,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,jobs,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,job,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,career,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,salary,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,free,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,pdf,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,ebook,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,book pdf,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,amazon,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,wikipedia,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,meaning,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,definition,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,youtube,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,music,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,mp3,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,frequency,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,hz,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,reddit,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,quora,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,scam,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,fake,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,side effects,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,dangerous,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,research,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,study,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,pseudoscience,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,cure,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,cures,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,cancer,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,diabetes,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,disease,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,illness,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,treatment,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,depression,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,anxiety,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,pain,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,infertility,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,covid,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,hospital,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,nhs,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,insurance,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,medicare,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,crystal,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,arhatic,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,choa kok sui,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,mcks,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,institute for inner studies,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,twin hearts,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,pet,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,dog,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,cat,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,horse,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,tarot,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,psychic,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,astrology,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,spell,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,reiki,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,,,pranic,Campaign Negative Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,Energy Healing,Enabled,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,Energy Healing,,energy healing,Exact,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Energy,,,,,,,,,,,,,Energy Healing,,energy healing session,Exact,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Energy,,,,,,,,,,,,,Energy Healing,,energy healing session,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Energy,,,,,,,,,,,,,Energy Healing,,energy healing for stress,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Energy,,,,,,,,,,,,,Energy Healing,,online energy healing,Exact,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Energy,,,,,,,,,,,,,Energy Healing,,online energy healing,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Energy,,,,,,,,,,,,,Energy Healing,,energy healer online,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Energy,,,,,,,,,,,,,Energy Healing,,energy healing for calm,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Energy,,,,,,,,,,,,,Energy Healing,,,,Responsive search ad,https://{{DOMAIN}}/lp/stress-relief/?cur=gbp,energy-healing,stress,Energy Healing for Stress,Online Energy Healing Session,"Gentle, No-Touch Energy Work",Book a £35 Intro Session,Free 15-Min Discovery Call,Make Space for Calm,"Sessions by Video, From Home","Rest, Calm & Emotional Ease",6-Week Calm & Sleep Programme,Same Healer Every Session,Support Alongside Medical Care,Book in Your Time Zone,Pay in GBP by Card or PayPal,"A Calm, Guided Experience",Sessions From £35,"Gentle energy healing by video for stress, calm and emotional wellbeing. Book a call.",Try a 30-min intro session for £35. Pick a time that suits your afternoon.,"A supportive practice that works alongside medical care, never instead of it.","Choose a 6-week programme for calm and sleep, relationships, clarity or meditation.",,,,,Enabled
+UK-Energy,,,,,,,,,,,,,Distance Healing,Enabled,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+UK-Energy,,,,,,,,,,,,,Distance Healing,,distance healing,Exact,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Energy,,,,,,,,,,,,,Distance Healing,,distance healing,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Energy,,,,,,,,,,,,,Distance Healing,,distance healing session,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Energy,,,,,,,,,,,,,Distance Healing,,distance energy healing,Exact,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Energy,,,,,,,,,,,,,Distance Healing,,distance energy healing,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Energy,,,,,,,,,,,,,Distance Healing,,remote energy healing,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Energy,,,,,,,,,,,,,Distance Healing,,remote healing session,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Energy,,,,,,,,,,,,,Distance Healing,,energy healing over zoom,Phrase,,,,,,,,,,,,,,,,,,,,,,,,,,,,Enabled
+UK-Energy,,,,,,,,,,,,,Distance Healing,,,,Responsive search ad,https://{{DOMAIN}}/lp/stress-relief/?cur=gbp,distance,healing,Distance Healing Sessions,Remote Energy Healing,Distance Energy Healing,Book a £35 Intro Session,Free 15-Min Discovery Call,"No Travel, Just a Video Call",Sessions From Your Own Home,For Calm & Emotional Wellbeing,Same Healer Every Session,Book in Your Time Zone,6-Week Programmes from £350,Support Alongside Medical Care,Pay in GBP by Card or PayPal,Group Healing £20 a Month,Make Space for Calm,Distance energy healing by video for stress and calm. Start with a free 15-min call.,A 30-min intro session costs £35. Book online at a time that suits you.,"Gentle and no-touch, focused on rest and emotional wellbeing alongside medical care.","The same healer each time, with weekly group healing if you want ongoing support.",,,,,Enabled
+UK-Energy,,,,,,,,,,,,,,,,,,https://{{DOMAIN}}/lp/stress-relief/?cur=gbp#book,,,,,,,,,,,,,,,,,,,,,,Book a Discovery Call,Free 15-minute video call,Find the right fit for you,,Enabled
+UK-Energy,,,,,,,,,,,,,,,,,,https://{{DOMAIN}}/lp/stress-relief/?cur=gbp#prices,,,,,,,,,,,,,,,,,,,,,,Prices and Sessions,"Intro £35, session £65",Pay by card or PayPal,,Enabled
+UK-Energy,,,,,,,,,,,,,,,,,,https://{{DOMAIN}}/lp/stress-relief/?cur=gbp#how-it-works,,,,,,,,,,,,,,,,,,,,,,How a Session Works,"Gentle, no-touch, by video",Sessions from your own home,,Enabled
+UK-Energy,,,,,,,,,,,,,,,,,,https://{{DOMAIN}}/lp/stress-relief/?cur=gbp#faq,,,,,,,,,,,,,,,,,,,,,,Questions Answered,"Safety, timing and payment",Read before you book,,Enabled
+UK-Energy,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Free Discovery Call,Enabled
+UK-Energy,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Sessions by Video,Enabled
+UK-Energy,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Same Healer Each Time,Enabled
+UK-Energy,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Book in Your Time Zone,Enabled
+UK-Energy,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Card or PayPal,Enabled
+UK-Energy,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,No-Touch Practice,Enabled
+UK-Energy,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Wellbeing Focus,Enabled

@@ -1,0 +1,24 @@
+---
+// Section wrapper with background variants and an optional standard header (eyebrow + h2 + intro).
+import { Image } from 'astro:assets';
+import type { Photo } from '../../assets/photos';
+import { rh, type TokenCtx } from '../../lib/tokens';
+interface Props {
+  bg?: 'plain' | 'tint' | 'dawn' | 'dark' | 'photo'; photo?: Photo; id?: string; eyebrow?: string; heading?: string; intro?: string;
+  center?: boolean; tight?: boolean; narrow?: boolean; ctx?: TokenCtx; class?: string;
+}
+const { bg = 'plain', photo, id, eyebrow, heading, intro, center = false, tight = false, narrow = false, ctx = {}, class: extra } = Astro.props;
+---
+<section id={id} class:list={['section', bg !== 'plain' && `section--${bg}`, tight && 'section--tight', extra]}>
+  {bg === 'photo' && photo && <Image src={photo.src} alt="" widths={[800, 1400, 2000]} sizes="100vw" class="section-bg" style={photo.position ? `object-position:${photo.position}` : undefined} loading="lazy" />}
+  <div class:list={['wrap', narrow && 'narrow']}>
+    {(eyebrow || heading) && (
+      <div class:list={['section-head', center && 'center']}>
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        {heading && <h2 set:html={rh(heading, ctx)} />}
+        {intro && <p set:html={rh(intro, ctx)} />}
+      </div>
+    )}
+    <slot />
+  </div>
+</section>

@@ -1,0 +1,6 @@
+---
+import { CURRENCIES } from '../config/commerce';
+---
+<div class="currency js-only" role="group" aria-label="Show prices in">
+  {CURRENCIES.map((c) => <button type="button" data-currency-set={c} aria-pressed={c === 'USD' ? 'true' : 'false'} aria-label={c === 'USD' ? 'US dollars' : 'UK pounds'}>{c === 'USD' ? '$' : '£'}<span class="hidden sm:inline">&nbsp;{c}</span></button>)}
+</div>

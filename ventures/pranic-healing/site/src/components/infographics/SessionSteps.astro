@@ -1,0 +1,55 @@
+---
+// Infographic: how a distance session works. Text is the list itself (screen readers read it as an ordered list);
+// the track, glow and icons are decorative. Default copy paraphrases the FAQ "What happens in a session?".
+import Icon, { type IconName } from '../ui/Icon.astro';
+import { rh, type TokenCtx } from '../../lib/tokens';
+type Item = { title: string; body: string; icon?: IconName };
+interface Props { items?: Item[]; ctx?: TokenCtx; label?: string; compact?: boolean; durations?: boolean }
+const DEFAULT: Item[] = [
+  { icon: 'video', title: 'Short video check-in', body: 'About 5 minutes on Google Meet: how you feel and what you would like support with.' },
+  { icon: 'sofa', title: 'Rest while {{HEALER_FIRST_NAME}} works', body: 'Stay on video or rest offline while {{HEALER_FIRST_NAME}} works at a distance. No touch.' },
+  { icon: 'hands', title: 'Gentle close', body: 'A few minutes to talk about how you feel.' },
+  { icon: 'notebook', title: 'A practice to take home', body: 'A simple practice to use between sessions.' },
+];
+const { items = DEFAULT, ctx = {}, label = 'How a session works, step by step', compact = false, durations = true } = Astro.props;
+const icons: IconName[] = ['video', 'sofa', 'hands', 'notebook', 'sparkle'];
+---
+<figure class:list={['ig-session', { compact }]} aria-label={label}>
+  {durations && <p class="dur-cap">Intro session 30 min · Standard session 60 min</p>}
+  <ol style={`--n:${items.length}`}>
+    {items.map((it, i) => (
+      <li class="reveal">
+        <span class="node"><Icon name={it.icon ?? icons[i % icons.length]} size={26} /><span class="num">{i + 1}</span></span>
+        <h3 set:html={rh(it.title, ctx)} />
+        <p set:html={rh(it.body, ctx)} />
+      </li>
+    ))}
+  </ol>
+</figure>
+<style>
+  .ig-session { margin: 0; position: relative; }
+  .dur-cap { text-align: center; font-size: .9375rem; color: var(--text-muted); margin: -1rem 0 2rem; }
+  .dur { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: 2rem; }
+  .dur span { font-size: .8125rem; font-weight: 650; padding: .35rem .75rem; border-radius: 999px; background: var(--surface-tint); color: var(--indigo-700); }
+  .compact .node { width: 3.25rem; height: 3.25rem; }
+  .compact h3 { font-size: 1rem; }
+  ol { display: grid; gap: 1.75rem; position: relative; list-style: none; padding: 0; }
+  ol::before { content: ""; position: absolute; left: 2rem; top: 2rem; bottom: 2rem; width: 3px; border-radius: 3px;
+    background: linear-gradient(180deg, var(--marigold-400), var(--ember-500) 50%, var(--indigo-600)); opacity: .35; }
+  li { display: grid; grid-template-columns: 4rem 1fr; gap: .25rem 1.25rem; align-items: start; position: relative; }
+  .node { grid-row: span 2; position: relative; width: 4rem; height: 4rem; border-radius: 50%; display: grid; place-items: center; background: #fff;
+    color: var(--ember-500); box-shadow: 0 0 0 6px var(--surface-page), var(--shadow-md); border: 1.5px solid var(--dawn-100); }
+  .num { position: absolute; top: -.35rem; right: -.35rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--midnight-900); color: #fff;
+    font: 700 .75rem/1.5rem var(--font-text); text-align: center; }
+  h3 { font-size: 1.125rem; margin-top: .6rem; }
+  p { color: var(--text-muted); font-size: .9375rem; max-width: 34rem; }
+  @media (min-width: 900px) {
+    ol { grid-template-columns: repeat(var(--n, 4), 1fr); gap: 2rem; }
+    ol::before { left: 12.5%; right: 12.5%; top: 2.5rem; bottom: auto; width: auto; height: 3px;
+      background: linear-gradient(90deg, var(--marigold-400), var(--ember-500) 50%, var(--indigo-600)); }
+    li { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: .5rem; }
+    .node { width: 5rem; height: 5rem; grid-row: auto; }
+    p { max-width: 16rem; }
+  }
+  :global(.section--tint) .node { box-shadow: 0 0 0 6px var(--surface-tint), var(--shadow-md); }
+</style>

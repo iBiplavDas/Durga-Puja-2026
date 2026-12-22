@@ -1,0 +1,7 @@
+---
+import { CURRENCIES, formatPrice } from '../config/commerce';
+import type { OfferId } from '../config/ids';
+interface Props { offer: OfferId; variant?: 'per_session' }
+const { offer, variant } = Astro.props;
+---
+<span class="price">{CURRENCIES.map((c) => <span data-cur={c}>{formatPrice(offer, c, variant)}</span>)}</span>

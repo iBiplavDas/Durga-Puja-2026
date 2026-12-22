@@ -1,0 +1,54 @@
+---
+// Offer / price card. `featured` (from content) gets the dark frame and a "Recommended start" badge — never a popularity claim.
+import type { Offer } from '../lib/content';
+import type { CtaId, OfferId } from '../config/ids';
+import { rh, type TokenCtx } from '../lib/tokens';
+import { programmeRoute } from '../lib/routes';
+import Price from './Price.astro';
+import CheckoutLink from './CheckoutLink.astro';
+import Badge from './ui/Badge.astro';
+import Icon from './ui/Icon.astro';
+import CtaLink, { type Cta } from './CtaLink.astro';
+interface Props { offer: Offer; ctx: TokenCtx; featured?: boolean; cta?: Cta; image?: boolean; badge?: boolean }
+const { offer, ctx } = Astro.props;
+const d = offer.data;
+// Only one highlighted card per grid: the caller passes `featured` (first featured offer in the group).
+const featured = Astro.props.featured ?? d.featured;
+const override = Astro.props.cta;   // blueprint per-offer CTA (e.g. home: no checkout/waiver on cards)
+const tag = d.tag;
+const id = offer.id as OfferId;
+const FORMAT: Record<typeof d.format, string> = { video: 'Video call', distance: 'Distance session', 'video-or-distance': 'Video call or distance',
+  'group-online': 'Online group', 'online-workshop': 'Online workshop' };
+const ctaFor: Partial<Record<OfferId, CtaId>> = { 'discovery-call': 'book_discovery', 'intro-session': 'book_intro', 'standard-session': 'book_standard', membership: 'join_membership' };
+const btn = featured ? 'btn btn-block btn-arrow' : 'btn btn-block btn-ghost btn-arrow';
+---
+<article class:list={['card offer', { featured }]}>
+  {(tag || featured) && Astro.props.badge !== false && <span class="ribbon"><Badge tone="accent" icon="sparkle">{tag ?? 'Recommended start'}</Badge></span>}
+  <div class="offer-head">
+    <h3 set:html={rh(d.name, ctx)} />
+    <div class="offer-meta">
+      <Badge icon="clock"><span set:html={rh(d.duration, ctx)} /></Badge>
+      <Badge tone="outline" icon={d.format === 'group-online' || d.format === 'online-workshop' ? 'users' : 'video'}>{FORMAT[d.format]}</Badge>
+    </div>
+  </div>
+  <p class="price-line">{d.kind === 'programme' ? <><Price offer={id} /> <span class="price-unit">for 6 sessions</span></> : <Price offer={id} />}</p>
+  <p class="offer-summary" set:html={rh(d.summary, ctx)} />
+  <hr />
+  <ul class="checklist">{d.includes.slice(0, 4).map((i) => <li set:html={rh(i, ctx)} />)}</ul>
+  <div class="actions">
+    {override ? (
+      <CtaLink cta={override} location="block" variant={featured ? 'primary' : 'ghost'} arrow block ctx={ctx} />
+    ) : d.kind === 'programme' && d.slug ? (
+      <a class={btn} href={programmeRoute(d.slug)} data-cta-id="read_more" data-cta-location="block" data-offer-id={id} set:html={rh(d.cta_label, ctx)} />
+    ) : id === 'discovery-call' ? (
+      <a class={btn} href="/book/" data-cta-id="book_discovery" data-cta-location="block" data-offer-id={id} set:html={rh(d.cta_label, ctx)} />
+    ) : id === 'workshop' ? (
+      <a class={btn} href="/workshops/#enquiry" data-cta-id="workshop_enquiry" data-cta-location="block" data-offer-id={id} set:html={rh(d.cta_label, ctx)} />
+    ) : (
+      <CheckoutLink offer={id} label={d.cta_label} ctaId={ctaFor[id] ?? 'book_discovery'} location="block" block variant={featured ? 'primary' : 'ghost'} />
+    )}
+    {!override && id !== 'discovery-call' && d.kind !== 'programme' && id !== 'workshop' && (
+      <p class="small" style="display:flex;align-items:center;gap:.4rem;justify-content:center"><Icon name="lock" size={16} /> Secure checkout · price in your currency</p>
+    )}
+  </div>
+</article>

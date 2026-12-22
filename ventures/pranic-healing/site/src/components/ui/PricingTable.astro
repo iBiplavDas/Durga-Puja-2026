@@ -1,0 +1,25 @@
+---
+// Compact price comparison (rows = offers). Collapses to stacked rows under 720px. Prices from config/commerce via <Price>.
+import type { Offer } from '../../lib/content';
+import type { OfferId } from '../../config/ids';
+import { rh, type TokenCtx } from '../../lib/tokens';
+import Price from '../Price.astro';
+import Badge from './Badge.astro';
+interface Props { offers: Offer[]; ctx?: TokenCtx; caption?: string }
+const { offers, ctx = {}, caption } = Astro.props;
+const FORMAT: Record<string, string> = { video: 'Video call', distance: 'Distance session', 'video-or-distance': 'Video or distance', 'group-online': 'Online group', 'online-workshop': 'Online workshop' };
+---
+<table class="pricing-table">
+  {caption && <caption class="sr-only">{caption}</caption>}
+  <thead><tr><th scope="col">Option</th><th scope="col">Length</th><th scope="col">Format</th><th scope="col">Price</th></tr></thead>
+  <tbody>
+    {offers.map((o) => (
+      <tr class:list={{ 'is-featured': o.data.featured }}>
+        <th scope="row"><span set:html={rh(o.data.name, ctx)} />{o.data.tag && <> <Badge tone="accent">{o.data.tag}</Badge></>}</th>
+        <td data-label="Length" set:html={rh(o.data.duration, ctx)} />
+        <td data-label="Format">{FORMAT[o.data.format]}</td>
+        <td data-label="Price" class="price"><Price offer={o.id as OfferId} /></td>
+      </tr>
+    ))}
+  </tbody>
+</table>
