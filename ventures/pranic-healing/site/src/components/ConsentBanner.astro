@@ -1,0 +1,21 @@
+---
+// Cookie consent (docs/05 §1): Accept all / Reject all / Settings with equal weight. Shown by JS on first visit.
+---
+<section id="consent-banner" class="consent" role="dialog" aria-modal="false" aria-labelledby="consent-title" hidden>
+  <h2 id="consent-title">Your privacy choices</h2>
+  <p class="small">We use necessary storage to run this site. With your permission we also use analytics and marketing cookies to understand visits and measure our adverts. You can change this at any time from “Cookie settings” in the footer. <a href="/privacy/#cookies">Read the cookie policy</a>.</p>
+  <div data-consent-panel hidden>
+    <fieldset>
+      <legend class="sr-only">Cookie categories</legend>
+      <label class="check"><input type="checkbox" checked disabled /> <span><strong>Necessary</strong> — always on; keeps the site working and remembers your choices.</span></label>
+      <label class="check"><input type="checkbox" name="analytics" /> <span><strong>Analytics</strong> — anonymous visit statistics (Google Analytics).</span></label>
+      <label class="check"><input type="checkbox" name="marketing" /> <span><strong>Marketing</strong> — measures which adverts bring visitors (Google Ads).</span></label>
+      <button type="button" class="btn btn-ghost btn-sm" data-consent-action="save">Save my choices</button>
+    </fieldset>
+  </div>
+  <div class="buttons">
+    <button type="button" class="btn btn-ghost" data-consent-action="accept">Accept all</button>
+    <button type="button" class="btn btn-ghost" data-consent-action="reject">Reject all</button>
+    <button type="button" class="btn btn-ghost" data-consent-action="settings" aria-expanded="false">Settings</button>
+  </div>
+</section>

@@ -1,0 +1,54 @@
+---
+// /programmes/<slug>/ — a programme offer rendered as a track page.
+import Layout from '../layouts/Layout.astro';
+import Hero from './Hero.astro';
+import Price from './Price.astro';
+import CheckoutLink from './CheckoutLink.astro';
+import FaqList from './FaqList.astro';
+import { getSiteContent, type Offer } from '../lib/content';
+import type { OfferId } from '../config/ids';
+import { rh, rt, rhHtml } from '../lib/tokens';
+import { programmeRoute } from '../lib/routes';
+import { service, breadcrumbs } from '../lib/jsonld';
+
+interface Props { offer: Offer }
+const { offer } = Astro.props;
+const site = await getSiteContent();
+const ctx = site.ctx;
+const d = offer.data;
+const id = offer.id as OfferId;
+const path = programmeRoute(d.slug!);
+const seo = d.seo!;
+const jsonld = [service({ id, name: d.name, summary: d.summary, url: path }),
+  breadcrumbs([{ name: 'Home', url: '/' }, { name: 'Programmes', url: '/programmes/' }, { name: d.name, url: path }])];
+const body = offer.rendered?.html ? rhHtml(offer.rendered.html, ctx) : '';
+const disclaimer = site.pages.get('disclaimer')?.data.summary ??
+  'Pranic healing is a complementary wellbeing practice. It does not replace medical care; please keep seeing your doctor and taking any prescribed medication.';
+const faqs = site.faqs.filter((f) => f.data.category === 'programmes');
+---
+<Layout title={rt(seo.title, ctx)} description={rt(seo.description, ctx)} path={path} pageType="programme" jsonld={jsonld} ogImage={d.image}>
+  <Hero ctx={ctx} hero={{ eyebrow: '6-week programme', h1: d.name, subhead: d.summary, image: d.image,
+    primary_cta: { label: d.cta_label, href: '/book/', cta_id: 'book_discovery', offer_id: 'discovery-call' } }}>
+    <p class="trust"><strong><Price offer={id} /></strong> for the programme · <Price offer={id} variant="per_session" /> per session · <span set:html={rh(d.duration, ctx)} /></p>
+  </Hero>
+  <section class="section"><div class="wrap grid-cards">
+    <div class="card"><h2 style="font-size:1.35rem">What's included</h2><ul>{d.includes.map((i) => <li set:html={rh(i, ctx)} />)}</ul></div>
+    <div class="card">
+      <h2 style="font-size:1.35rem">Who it's for</h2><p set:html={rh(d.who_for, ctx)} />
+      {d.outcomes.length > 0 && <><h3>What people hope to feel</h3><ul>{d.outcomes.map((o) => <li set:html={rh(o, ctx)} />)}</ul></>}
+    </div>
+  </div></section>
+  {body && <section class="section"><div class="wrap"><div class="prose" set:html={body} /></div></section>}
+  <section class="section"><div class="wrap"><div class="cta-panel">
+    <h2>Not sure yet? Start with a free call</h2>
+    <p style="margin-top:.5rem">A relaxed 15-minute conversation to see whether this programme suits you. Ready already? You can pay for the programme below.</p>
+    <div class="cta-row" style="justify-content:center">
+      <a class="btn" href="/book/" data-cta-id="book_discovery" data-cta-location="block" data-offer-id="discovery-call">Book a free call</a>
+      <CheckoutLink offer={id} label="Pay for the programme" ctaId="buy_programme" location="block" variant="ghost" />
+    </div>
+  </div></div></section>
+  <section class="section"><div class="wrap">
+    <p class="notice" role="note"><strong>Please note:</strong>{' '}<span set:html={rh(disclaimer, ctx)} />{' '}<a href="/disclaimer/">Read the full disclaimer</a>.</p>
+  </div></section>
+  {faqs.length > 0 && <section class="section"><div class="wrap narrow"><h2>Programme questions</h2><FaqList faqs={faqs} ctx={ctx} /></div></section>}
+</Layout>

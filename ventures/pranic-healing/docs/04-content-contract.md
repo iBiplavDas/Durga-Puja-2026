@@ -301,3 +301,10 @@ summary: "A guided group meditation on Google Meet. Free, cameras optional."
 founder_confirm: ["Date and time placeholder — founder to set monthly schedule"]
 ---
 ```
+
+## Change log
+
+| Date | Change | Raised by |
+| --- | --- | --- |
+| 2026-12-22 | Offers are keyed by filename, not frontmatter `slug` (Astro's glob loader uses `slug` as the entry id). Schema text unchanged. | web-developer |
+| 2026-12-22 | Forms send hidden `lead_market`; thank-you redirects append `form` and `lid` so `generate_lead` dedupes. | web-developer |

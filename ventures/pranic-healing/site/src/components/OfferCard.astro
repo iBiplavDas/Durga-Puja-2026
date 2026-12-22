@@ -1,0 +1,33 @@
+---
+import type { Offer } from '../lib/content';
+import type { CtaId, OfferId } from '../config/ids';
+import { rh, type TokenCtx } from '../lib/tokens';
+import { programmeRoute } from '../lib/routes';
+import Price from './Price.astro';
+import CheckoutLink from './CheckoutLink.astro';
+interface Props { offer: Offer; ctx: TokenCtx }
+const { offer, ctx } = Astro.props;
+const d = offer.data;
+const id = offer.id as OfferId;
+const FORMAT: Record<typeof d.format, string> = { video: 'Video call', distance: 'Distance session', 'video-or-distance': 'Video call or distance',
+  'group-online': 'Online group', 'online-workshop': 'Online workshop' };
+const ctaFor: Partial<Record<OfferId, CtaId>> = { 'discovery-call': 'book_discovery', 'intro-session': 'book_intro', 'standard-session': 'book_standard', membership: 'join_membership' };
+---
+<article class:list={['card', { featured: d.featured }]}>
+  <h3 set:html={rh(d.name, ctx)} />
+  <p class="price-line">{d.kind === 'programme' ? <><Price offer={id} /> <span class="small">for 6 sessions</span></> : <Price offer={id} />}</p>
+  <p class="meta"><span set:html={rh(d.duration, ctx)} /> · {FORMAT[d.format]}</p>
+  <p set:html={rh(d.summary, ctx)} />
+  <ul>{d.includes.slice(0, 4).map((i) => <li set:html={rh(i, ctx)} />)}</ul>
+  <div class="actions">
+    {d.kind === 'programme' && d.slug ? (
+      <a class="btn" href={programmeRoute(d.slug)} data-cta-id="read_more" data-cta-location="block" data-offer-id={id} set:html={rh(d.cta_label, ctx)} />
+    ) : id === 'discovery-call' ? (
+      <a class="btn" href="/book/" data-cta-id="book_discovery" data-cta-location="block" data-offer-id={id} set:html={rh(d.cta_label, ctx)} />
+    ) : id === 'workshop' ? (
+      <a class="btn" href="/workshops/#enquiry" data-cta-id="workshop_enquiry" data-cta-location="block" data-offer-id={id} set:html={rh(d.cta_label, ctx)} />
+    ) : (
+      <CheckoutLink offer={id} label={d.cta_label} ctaId={ctaFor[id] ?? 'book_discovery'} location="block" />
+    )}
+  </div>
+</article>

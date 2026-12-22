@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import { IMAGES } from '../config/images';
+import type { ImageKey } from '../config/ids';
+import { rh, type TokenCtx } from '../lib/tokens';
+import CtaLink, { type Cta } from './CtaLink.astro';
+interface Props {
+  hero: { eyebrow?: string; h1: string; subhead: string; image?: ImageKey; primary_cta?: Cta; secondary_cta?: Cta; trust_line?: string };
+  ctx: TokenCtx;
+}
+const { hero, ctx } = Astro.props;
+const img = hero.image ? IMAGES[hero.image] : undefined;
+---
+<section class="hero">
+  <div class:list={['wrap hero-grid', { 'has-image': !!img }]}>
+    <div>
+      {hero.eyebrow && <p class="eyebrow" set:html={rh(hero.eyebrow, ctx)} />}
+      <h1 set:html={rh(hero.h1, ctx)} />
+      <p class="subhead" set:html={rh(hero.subhead, ctx)} />
+      {(hero.primary_cta || hero.secondary_cta) && (
+        <div class="cta-row">
+          {hero.primary_cta && <CtaLink cta={hero.primary_cta} location="hero" ctx={ctx} />}
+          {hero.secondary_cta && <CtaLink cta={hero.secondary_cta} location="hero" variant="ghost" ctx={ctx} />}
+        </div>
+      )}
+      {hero.trust_line && <p class="trust" set:html={rh(hero.trust_line, ctx)} />}
+      <slot />
+    </div>
+    {img && <Image src={img.src} alt={img.alt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 40vw, 100vw" loading="eager" fetchpriority="high" class="hero-img" />}
+  </div>
+</section>

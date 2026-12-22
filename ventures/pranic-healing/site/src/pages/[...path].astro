@@ -1,0 +1,23 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getSiteContent, type Page, type Offer } from '../lib/content';
+import { PAGE_IDS } from '../config/ids';
+import { pageParam, programmeRoute } from '../lib/routes';
+import PageView from '../components/PageView.astro';
+import ProgrammeView from '../components/ProgrammeView.astro';
+
+export const getStaticPaths = (async () => {
+  const site = await getSiteContent();
+  const pages = PAGE_IDS.filter((id) => id !== 'not-found' && id !== 'blog').map((id) => ({
+    params: { path: pageParam(id) }, props: { kind: 'page' as const, page: site.pages.get(id)! },
+  }));
+  const programmes = site.programmes.map((o) => ({
+    params: { path: programmeRoute(o.data.slug!).replace(/^\/|\/$/g, '') }, props: { kind: 'programme' as const, offer: o },
+  }));
+  return [...pages, ...programmes];
+}) satisfies GetStaticPaths;
+
+type Props = { kind: 'page'; page: Page } | { kind: 'programme'; offer: Offer };
+const props = Astro.props as Props;
+---
+{props.kind === 'page' ? <PageView page={props.page} /> : <ProgrammeView offer={props.offer} />}

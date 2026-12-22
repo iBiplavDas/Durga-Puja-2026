@@ -1,0 +1,52 @@
+---
+// Renders one `pages` entry with its template (standard | landing | legal | thank-you).
+import Layout from '../layouts/Layout.astro';
+import Hero from './Hero.astro';
+import Blocks from './Blocks.astro';
+import { getSiteContent, type Page } from '../lib/content';
+import type { OfferId, PageId } from '../config/ids';
+import { rt, rhHtml } from '../lib/tokens';
+import { pageRoute, isForcedNoindex } from '../lib/routes';
+import { person, service, faqPage, breadcrumbs } from '../lib/jsonld';
+
+interface Props { page: Page; path?: string }
+const { page } = Astro.props;
+const id = page.id as PageId;
+const path = Astro.props.path ?? pageRoute(id);
+const site = await getSiteContent();
+const ctx = site.ctx;
+const d = page.data;
+const tpl = d.template;
+const noindex = d.seo.noindex || tpl === 'landing' || tpl === 'thank-you' || id === 'not-found' || isForcedNoindex(path);
+
+const jsonld: Record<string, unknown>[] = [];
+if (id === 'about') jsonld.push(person());
+if (id === 'faq') jsonld.push(faqPage(site.faqs.map((f) => ({ q: f.data.question, a: (f.rendered?.html ?? '').replace(/<[^>]+>/g, '').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim() }))));
+const offerIds = d.blocks.flatMap((b) => (b.type === 'offers' ? b.offer_ids : [])) as OfferId[];
+for (const oid of [...new Set(offerIds)]) {
+  const o = site.offers.get(oid);
+  if (o && o.data.visible) jsonld.push(service({ id: oid, name: o.data.name, summary: o.data.summary, url: path }));
+}
+if (path !== '/' && tpl !== 'landing' && tpl !== 'thank-you' && id !== 'not-found') {
+  jsonld.push(breadcrumbs([{ name: 'Home', url: '/' }, { name: d.hero.h1, url: path }]));
+}
+const body = page.rendered?.html ? rhHtml(page.rendered.html, ctx) : '';
+const sticky = tpl === 'landing' ? d.hero.primary_cta : undefined;
+const updated = d.updated ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d.updated) : '';
+---
+<Layout title={rt(d.seo.title, ctx)} description={rt(d.seo.description, ctx)} path={path} pageType={id} template={tpl}
+  noindex={noindex} ogImage={d.seo.og_image} jsonld={jsonld} sticky={sticky}>
+  <Hero hero={d.hero} ctx={ctx}>
+    {tpl === 'legal' && updated && <p class="trust">Last updated: <time datetime={d.updated?.toISOString().slice(0, 10)}>{updated}</time></p>}
+  </Hero>
+  {id === 'thank-you-download' && (
+    <section class="section"><div class="wrap"><div class="panel">
+      <h2>Your guided audio</h2>
+      <p class="lead-in">Press download to save the MP3 to your phone or computer. We have also emailed you the link.</p>
+      <a class="btn" href="/downloads/guided-meditation.mp3" download data-audio-download data-cta-id="get_audio" data-cta-location="block">Download the guided audio (MP3)</a>
+    </div></div></section>
+  )}
+  <Blocks blocks={d.blocks} ctx={ctx} />
+  {body && <section class="section"><div class="wrap"><div class="prose" set:html={body} /></div></section>}
+  <slot />
+</Layout>

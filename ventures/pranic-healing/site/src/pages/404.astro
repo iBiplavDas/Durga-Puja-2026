@@ -1,0 +1,6 @@
+---
+import PageView from '../components/PageView.astro';
+import { getPage } from '../lib/content';
+const page = await getPage('not-found');
+---
+<PageView page={page} path="/404/" />

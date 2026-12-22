@@ -1,0 +1,24 @@
+---
+// Offer checkout button: one link per currency when the providers differ (Cal.com/PayPal are single-currency).
+import { CHECKOUT, CURRENCIES, checkoutHref, isConfigured } from '../config/commerce';
+import type { CtaId, OfferId } from '../config/ids';
+import { rh } from '../lib/tokens';
+interface Props { offer: OfferId; label: string; ctaId: CtaId; location: 'hero' | 'block' | 'sticky'; variant?: 'primary' | 'ghost' }
+const { offer, label, ctaId, location, variant = 'primary' } = Astro.props;
+const links = CURRENCIES.map((c) => {
+  const co = CHECKOUT[offer][c];
+  const configured = !!co && isConfigured(co.url);
+  return { c, href: checkoutHref(offer, c), checkout: configured && co.provider !== 'form' ? co.provider : undefined };
+});
+const same = links.every((l) => l.href === links[0].href);
+const cls = variant === 'ghost' ? 'btn btn-ghost' : 'btn';
+---
+{same ? (
+  <a href={links[0].href} class={cls} data-cta-id={ctaId} data-cta-location={location} data-offer-id={offer} data-checkout={links[0].checkout}
+    rel={links[0].href.startsWith('https://') ? 'noopener' : undefined} set:html={rh(label)} />
+) : (
+  links.map((l) => (
+    <a href={l.href} class={cls} data-cur={l.c} data-cta-id={ctaId} data-cta-location={location} data-offer-id={offer} data-checkout={l.checkout}
+      rel={l.href.startsWith('https://') ? 'noopener' : undefined} set:html={rh(label)} />
+  ))
+)}

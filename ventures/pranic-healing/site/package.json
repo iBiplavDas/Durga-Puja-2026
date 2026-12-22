@@ -1,0 +1,27 @@
+{
+  "name": "pranic-healing-site",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "dev": "astro dev",
+    "dev:fixtures": "CONTENT_SOURCE=fixtures astro dev",
+    "build": "astro check && astro build",
+    "build:fixtures": "CONTENT_SOURCE=fixtures astro check && CONTENT_SOURCE=fixtures astro build",
+    "placeholders": "node scripts/placeholders.mjs",
+    "test": "node --test --experimental-strip-types --no-warnings tests/*.test.ts",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.6.0",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "5.18.2",
+    "tailwindcss": "4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
+  }
+}
