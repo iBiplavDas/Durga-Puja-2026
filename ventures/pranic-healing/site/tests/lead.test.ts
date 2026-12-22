@@ -93,3 +93,58 @@ test('workshop enquiry requires organisation and message; whatsapp kept only wit
   const ok = validateLead({ form_id: 'contact', first_name: 'A', email: 'a@b.co', message: 'Hi', whatsapp: '+447700900123' });
   assert.equal(ok.lead?.whatsapp, undefined);
 });
+
+// QA-01: lifecycle protection (docs/05 §6, CRM hand-off) and DOI payload.
+const env: LeadEnv = { BREVO_API_KEY: 'k', BREVO_LIST_MEDITATION: '3', BREVO_LIST_NEWSLETTER: '7', BREVO_DOI_TEMPLATE_ID: '9' };
+function brevoFetch(lookup: 'new' | 'existing' | 'throw') {
+  const calls: { url: string; body?: Record<string, any> }[] = [];
+  const fn = (async (url: string | URL | Request, init?: RequestInit) => {
+    const u = String(url);
+    if (u.includes('/contacts/') && !init?.method) {
+      if (lookup === 'throw') throw new Error('network');
+      return new Response('{}', { status: lookup === 'new' ? 404 : 200 });
+    }
+    calls.push({ url: u, body: init?.body ? JSON.parse(String(init.body)) : undefined });
+    return new Response('{}', { status: 201 });
+  }) as typeof fetch;
+  return { fn, calls };
+}
+const upsert = (calls: { url: string; body?: Record<string, any> }[]) => calls.find((c) => c.url.endsWith('/contacts'))!.body!;
+
+test('new contact: LEAD_SOURCE set, MARKETING_OPTIN false, STAGE never written', async () => {
+  const f = brevoFetch('new');
+  await handleLead(req({ ...base, utm_source: 'google' }), env, { fetch: f.fn, now: () => NOW, log: quiet });
+  const a = upsert(f.calls).attributes;
+  assert.equal(a.LEAD_SOURCE, 'meditation_signup');
+  assert.equal(a.MARKETING_OPTIN, false);
+  assert.equal(a.UTM_SOURCE, 'google');
+  assert.ok(!('STAGE' in a) && !('OFFER_LAST' in a));
+});
+
+test('existing contact: LEAD_SOURCE, MARKETING_OPTIN, first-touch UTMs and STAGE untouched', async () => {
+  const f = brevoFetch('existing');
+  await handleLead(req({ ...base, form_id: 'audio_download', utm_source: 'facebook' }), env, { fetch: f.fn, now: () => NOW, log: quiet });
+  const a = upsert(f.calls).attributes;
+  assert.equal(a.LAST_FORM, 'audio_download');
+  for (const k of ['LEAD_SOURCE', 'MARKETING_OPTIN', 'UTM_SOURCE', 'LANDING_PAGE', 'STAGE', 'OFFER_LAST']) assert.ok(!(k in a), k);
+});
+
+test('lookup failure is treated as existing (never overwrites LEAD_SOURCE)', async () => {
+  const f = brevoFetch('throw');
+  const res = await handleLead(req(base), env, { fetch: f.fn, now: () => NOW, log: quiet });
+  assert.equal(res.status, 200);
+  const a = upsert(f.calls).attributes;
+  assert.ok(!('LEAD_SOURCE' in a) && !('MARKETING_OPTIN' in a));
+});
+
+test('marketing opt-in → DOI with MARKETING_OPTIN:true and absolute /free-meditation/ redirect', async () => {
+  const f = brevoFetch('new');
+  await handleLead(req({ ...base, marketing_optin: 'true' }), env, { fetch: f.fn, now: () => NOW, log: quiet });
+  const doi = f.calls.find((c) => c.url.endsWith('/contacts/doubleOptinConfirmation'))!.body!;
+  assert.deepEqual(doi.attributes, { FIRSTNAME: 'Asha', MARKETING_OPTIN: true });
+  assert.deepEqual(doi.includeListIds, [7]);
+  assert.equal(doi.redirectionUrl, 'https://site.test/free-meditation/');
+  const f2 = brevoFetch('new');
+  await handleLead(req({ ...base, marketing_optin: 'true' }), { ...env, BREVO_DOI_REDIRECT_URL: '/free-meditation/' }, { fetch: f2.fn, now: () => NOW, log: quiet });
+  assert.equal(f2.calls.find((c) => c.url.endsWith('doubleOptinConfirmation'))!.body!.redirectionUrl, 'https://site.test/free-meditation/');
+});

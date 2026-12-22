@@ -11,7 +11,7 @@ Contract: every attribute and list name below that also appears in `docs/05-trac
 | Brevo | Free (unlimited contacts, 300 emails/day, automations, transactional API, Sales CRM deals) | CRM, lists, all email | $0 (Starter about $9/month once you need more than 300 emails on a single day, see §11) |
 | Make.com | Free (1,000 operations/month) | Cal.com + PayPal webhooks → Brevo | $0 (Core about $9–11/month if volume grows past the estimate in `automations.md` §6) |
 | Cal.com | Free | Bookings, booking questions, webhooks | $0 |
-| Tally | Free | Intake form with the medical-care acknowledgement | $0 |
+| Tally | Free (EU storage) | Intake form with health consent, disclaimer and US-disclosure acknowledgements; spec in `intake-form.md`. Not connected to Brevo or Make | $0 |
 | Google Sheets | Included in Workspace | Referral ledger | $0 |
 | WhatsApp Business app | Free | Opt-in reminders and broadcasts | $0 |
 
@@ -209,6 +209,7 @@ Create a deal for each `workshop-leads` contact within 1 working day: name `<ORG
 | 1 | Open `S-hot-leads`. Send each new name a two-line personal note (email reply or WhatsApp if `WHATSAPP_OPTIN` is true) inviting a free discovery call. | Brevo segment | 8 |
 | 2 | Open `S-booked-not-held`. For anyone stuck, check Cal.com; fix `STAGE` by hand if a webhook was missed. | Brevo + Cal.com | 3 |
 | 3 | Make.com → Scenarios → History: any red (failed) runs? Click Re-run. Check "Operations used this month" against 1,000. | Make | 3 |
+| 3b | Tally → Submissions: download new intake responses as CSV into the restricted Drive folder (`intake-form.md` §1); read them before this week's sessions. | Tally + Drive | (within task 2) |
 | 4 | PayPal → Activity: compare last week's programme and membership payments with `clients` / `members` lists. Add anyone missing and set `STAGE` / `OFFER_LAST`. | PayPal + Brevo | 4 |
 | 5 | Referral ledger (Google Sheet): new rows from Make? Mark any referrer who reached 2 qualified referrals and send the reward (see `../referral/programme.md` §5). Update their `REFERRAL_CREDITS`. | Sheet + Brevo | 4 |
 | 6 | Workshop deals: move stages, send any follow-up template due. | Brevo CRM | 3 |

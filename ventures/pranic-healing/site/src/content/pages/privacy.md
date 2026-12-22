@@ -9,12 +9,13 @@ hero:
 updated: 2026-12-22
 founder_confirm:
   - "Retention periods (client records 3 years; financial records 8 years) — confirm with chartered accountant and legal reviewer"
-  - "Confirm whether an EU/UK representative (GDPR Art. 27) is required for an India-based business serving UK/EU clients"
+  - "BLOCKER (compliance H-2): founder must appoint a UK Art. 27 representative and supply {{UK_REP_NAME}}, {{UK_REP_ADDRESS}}, {{UK_REP_EMAIL}}; EU representative to revisit before any EU targeting"
+  - "ph_attr and booking markers recorded as statistical analytics (compliance H-6) — legal reviewer to confirm, or web-developer gates them behind analytics consent"
   - "Update processor list if Zoom, Clarity or Meta Pixel is switched on"
 ---
 ## 1. Who we are
 
-{{PRACTICE_NAME}} is run by {{BUSINESS_LEGAL_NAME}}, {{BUSINESS_ADDRESS}}, India. We are the controller of the personal data described here. Contact us about privacy at {{CONTACT_EMAIL}}.
+{{PRACTICE_NAME}} is run by {{BUSINESS_LEGAL_NAME}}, {{BUSINESS_ADDRESS}}, India. We are the controller of the personal data described here. Contact us about privacy at {{CONTACT_EMAIL}}. Our UK representative under Article 27 UK GDPR is {{UK_REP_NAME}}, {{UK_REP_ADDRESS}}, {{UK_REP_EMAIL}}.
 
 ## 2. What we collect and why
 
@@ -36,6 +37,7 @@ All forms also record hidden details about how you found us: UTM campaign tags, 
 - **Intake form (Tally):** your contact details, information about how you are feeling and the medical care you currently receive, and your acknowledgement of our disclaimer. This includes **health information**, a special category of data.
 - **Session notes:** brief notes the healer keeps so each session builds on the last.
 - **Messages:** emails and WhatsApp messages you send us.
+- **Referrals:** if you give a referral code, we tell the referrer only that a referral has qualified for their thank-you session.
 
 ## 3. Our lawful bases
 
@@ -63,7 +65,7 @@ We use these service providers. Each only processes your data on our instruction
 | Google Workspace (Gmail, Meet, Drive) | Email, video sessions, secure storage of intake records and notes | Email content, session links, intake records | US / global |
 | Make.com | Moves booking and payment updates into Brevo | Name, email, booking or payment status | EU / US |
 | Google Tag Manager, Google Analytics 4, Google Ads | Website analytics and ad measurement, only with your consent (see section 7) | Cookie IDs, pages visited, device data, gclid | US |
-| Microsoft Clarity | Anonymous usage recordings, only if switched on and you accept analytics cookies | Cookie IDs, clicks, scrolls (form fields masked) | US |
+| Microsoft Clarity | Session recordings linked to a pseudonymous cookie ID, only if switched on and you accept analytics cookies | Cookie IDs, clicks, scrolls (form fields masked) | US |
 | WhatsApp Business (Meta) | Messages and reminders, only if you opt in | Phone number, messages | US / global |
 
 We do not use the Meta (Facebook) Pixel at launch. If we add it, we will update this policy and only load it with your marketing consent. We do not sell your personal data, and we do not share it for cross-context behavioural advertising.
@@ -91,8 +93,8 @@ When you first visit, our banner asks for your choice with three equal buttons: 
 | --- | --- | --- | --- | --- |
 | `ph_consent` | Local storage | Necessary | Remembers your cookie choices | 12 months |
 | `ph_currency` | Local storage | Necessary | Remembers whether you see dollars or pounds | Until you clear it |
-| `ph_attr` | Session storage | Necessary | Remembers campaign tags, landing page and referrer so your enquiry is attributed correctly (gclid only with marketing consent) | Until you close the tab |
-| Booking and purchase markers | Session storage | Necessary | Stops a booking or purchase being counted twice | Until you close the tab |
+| `ph_attr` | Session storage | Analytics (statistical, first-party; you can object via Cookie settings) | Remembers campaign tags, landing page and referrer so your enquiry is attributed correctly (gclid only with marketing consent) | Until you close the tab |
+| Booking and purchase markers | Session storage | Analytics (statistical, first-party; you can object via Cookie settings) | Stops a booking or purchase being counted twice | Until you close the tab |
 | `_ga`, `_ga_*` | Cookie | Analytics (`analytics_storage`) | Google Analytics 4: counts visits and how pages are used | Up to 2 years |
 | `_clck`, `_clsk` | Cookie | Analytics (`analytics_storage`) | Microsoft Clarity, only if switched on | 1 year / 1 day |
 | `_gcl_au`, `_gcl_aw` | Cookie | Marketing (`ad_storage`, `ad_user_data`, `ad_personalization`) | Google Ads: measures which ads lead to bookings | 90 days |

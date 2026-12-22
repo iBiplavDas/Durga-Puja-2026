@@ -82,11 +82,11 @@ You sit or lie down somewhere quiet and close your eyes. Headphones help if your
 
 ### At the end
 
-The practitioner gently brings you back and asks what you noticed. You may be given a short practice to try at home — a few minutes of slow breathing, a short meditation, or a reflection prompt — so the session keeps working for you in daily life.
+The practitioner gently brings you back and asks what you noticed. You may be given a short practice to try at home — a few minutes of slow breathing, a short meditation, or a reflection prompt — so you can carry some of that calm into daily life.
 
 ### Fully distance sessions
 
-Once you are comfortable, some sessions can run without a call. You agree a time, rest quietly at home, and receive a short follow-up note afterward. Many regular clients like this format because it fits around a busy evening.
+Once you are comfortable, some sessions can run without a call. You agree a time, rest quietly at home, and receive a short follow-up note afterward. Some people prefer this format because it fits around a busy evening.
 
 ## What people report feeling
 
@@ -98,7 +98,7 @@ Experiences vary widely, and there is no right or wrong response. People commonl
 - deep relaxation, or drifting into light sleep
 - nothing in particular during the session, but feeling calmer later that day
 
-It helps to note how you feel that evening and the next morning. Small shifts — falling asleep a little more easily, reacting a little less sharply — are often more telling than anything you feel in the moment.
+It helps to note how you feel that evening and the next morning. Small shifts, such as feeling a little more settled or reacting a little less sharply, are often more telling than anything you feel in the moment.
 
 ## How to get the most from a distance session
 

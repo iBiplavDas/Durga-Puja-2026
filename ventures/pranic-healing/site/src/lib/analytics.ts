@@ -54,6 +54,8 @@ function loadScript(src: string) {
 }
 function loadGated(c: Consent | null) {
   if (!c) return;
+  // Compliance-01 I-5: withdrawing analytics consent stops a Clarity session that is already running.
+  if (!c.analytics && typeof window.clarity === 'function') (window.clarity as (...a: unknown[]) => void)('consent', false);
   if (FEATURES.clarity && c.analytics && ANALYTICS.CLARITY_ID && !window.clarity) loadScript(`https://www.clarity.ms/tag/${ANALYTICS.CLARITY_ID}`);
   if (FEATURES.metaPixel && c.marketing && ANALYTICS.META_PIXEL_ID && !window.fbq) loadScript('https://connect.facebook.net/en_US/fbevents.js');
 }
@@ -178,6 +180,21 @@ function initForms(attr: Attr) {
   });
 }
 
+/* ---------- early-start request before programme / membership payment (compliance-01 H-4) ---------- */
+function initEarlyStart() {
+  const boxFor = (a: HTMLElement) => document.getElementById(a.dataset.earlyStartGated ?? '') as HTMLInputElement | null;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-early-start-gated]')];
+  const sync = () => links.forEach((a) => a.setAttribute('aria-disabled', String(!boxFor(a)?.checked)));
+  document.querySelectorAll<HTMLInputElement>('[data-early-start-box]').forEach((b) => b.addEventListener('change', sync));
+  sync();
+  // Capture phase: an unticked box blocks navigation and every tracking push for that click.
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-early-start-gated]');
+    const box = a && boxFor(a);
+    if (box && !box.checked) { e.preventDefault(); e.stopPropagation(); box.focus(); box.reportValidity?.(); }
+  }, true);
+}
+
 /* ---------- clicks, FAQ, booking embed ---------- */
 function initClicks() {
   document.addEventListener('click', (e) => {
@@ -262,6 +279,7 @@ export function initSite(): void {
   const attr = captureAttribution();
   syncCurrencyButtons();
   initConsentBanner();
+  initEarlyStart();
   initClicks();
   initForms(attr);
   initLocalTimes();

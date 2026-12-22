@@ -6,7 +6,7 @@ seo:
   og_image: og-default
 hero:
   eyebrow: "Online sessions · your time zone"
-  h1: "Calm, clarity and better sleep — from wherever you are"
+  h1: "Space for calm, clarity and rest — from wherever you are"
   subhead: "Gentle, no-touch energy healing sessions with {{HEALER_NAME}}, {{CERT_LEVEL}}. Join from home, wherever you live. Start with a free 15-minute call."
   image: hero-calm
   primary_cta: { label: "Book a free 15-min call", href: "/book/", cta_id: book_discovery, offer_id: discovery-call }
@@ -19,7 +19,7 @@ blocks:
       - { title: "Feel calmer", body: "Space to slow down when stress and worry have been building for weeks.", icon: calm }
       - { title: "Rest more easily", body: "Wind down at the end of the day and give your mind a chance to switch off.", icon: sleep }
       - { title: "Ease in relationships", body: "Let go of old hurts and bring more patience and warmth to the people you love.", icon: heart }
-      - { title: "A clearer mind", body: "Clear the mental clutter so you can focus and make decisions with confidence.", icon: clarity }
+      - { title: "A clearer mind", body: "Space to clear mental clutter, so focusing and deciding can feel easier.", icon: clarity }
       - { title: "A steady inner practice", body: "Build a meditation habit that sticks, with guidance from the same healer each week.", icon: spirit }
   - type: steps
     heading: "How it works"
@@ -33,9 +33,9 @@ blocks:
     offer_ids: [intro-session, programme-calm-sleep, membership]
   - type: healer
     heading: "Meet {{HEALER_NAME}}"
-    body: "{{HEALER_FIRST_NAME}} is a {{CERT_LEVEL}} with {{YEARS_PRACTICE}} years of practice, based in {{BASE_CITY}}. Clients in the US and UK book online for one simple reason: the same calm, experienced healer every session, at a time that works in their time zone. Sessions are available in {{LANGUAGES}}."
+    body: "{{HEALER_FIRST_NAME}} is a {{CERT_LEVEL}} with {{YEARS_PRACTICE}} years of practice, based in {{BASE_CITY}}. Booking is online and simple: the same calm, experienced healer every session, at a time that works in your time zone. Sessions are available in {{LANGUAGES}}."
   - type: text
-    heading: "Why clients choose us"
+    heading: "Why book with us"
     body: "You see the price before you book, in your own currency. You work with one named, certified healer, not whoever is on shift. Notes are kept between sessions, so each one builds on the last. Programmes give you structure and a simple daily practice, not just a one-off hour. And every booking comes with a clear, written promise: sessions support your wellbeing alongside medical care, never instead of it."
   - type: next_event
     heading: "Next free group meditation: {{NEXT_MEDITATION}}"

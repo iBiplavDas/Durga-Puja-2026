@@ -14,7 +14,7 @@ Google's personalised-advertising policy lists health (physical and mental, incl
 | Leave GA4 "ads personalisation" or Google signals on | GA4 Admin → Data collection: Google signals **off**; ads personalisation **off for all regions**; no GA4 audiences exported to Ads |
 | Use Performance Max, Demand Gen or Display | Search campaigns only |
 
-Consent Mode still sends `ad_personalization` (it is required by Google for EEA/UK), but no audience exists to use it. This also removes the biggest GDPR question for the UK: we never use ad data to profile visitors.
+`ad_personalization` defaults to denied in every region (compliance finding I-4) and no audience exists to use it. GB/EEA/CH visitors send nothing to Google until they consent (basic Consent Mode, `tracking-plan.md` §1). This also removes the biggest GDPR question for the UK: we never use ad data to profile visitors.
 
 ## 2. Google: copy rules for this account
 

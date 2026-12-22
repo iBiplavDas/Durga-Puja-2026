@@ -17,7 +17,7 @@ outcomes:
   - "A clearer, less cluttered mind"
   - "Make decisions with more confidence"
   - "Start your day focused, not scattered"
-  - "Feel more at ease about work and money"
+  - "Feel steadier when facing work and money decisions"
 who_for: "Professionals, founders and anyone at a crossroads who feels foggy, stuck or scattered and wants to move forward with a clearer head."
 cta_label: "Start with a free call"
 order: 12

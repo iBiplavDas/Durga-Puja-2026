@@ -10,7 +10,7 @@ includes:
   - "6 one-to-one 60-minute sessions, weekly"
   - "Guided meditation coaching in every session"
   - "A daily practice that grows from 5 to 20 minutes"
-  - "A place in the monthly free group meditation"
+  - "Reminders for the free monthly group meditation (open to everyone)"
   - "Notes kept between sessions"
   - "Sessions in your time zone"
 outcomes:

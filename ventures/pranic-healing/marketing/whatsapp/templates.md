@@ -12,7 +12,7 @@ Conventions: founder tokens (`{{PRACTICE_NAME}}`, `{{HEALER_FIRST_NAME}}`, `{{DO
 5. **Broadcasts reach only people who saved the number.** That's why W1 asks them to save it. Up to 256 contacts per list.
 6. **Lists by time zone:** `UK`, `US East`, `US West`, `India & other`. Send in the recipient's daytime (09:00–20:00 their time).
 7. **Frequency cap:** at most **4 messages a month** per person in total: the monthly meditation invitation (W4) and the reminder (W2), plus one-to-one booking reminders (W3) and member reminders (W5) only for people who booked or joined.
-8. **No medical advice by message.** Never discuss symptoms, conditions or medication on WhatsApp. If someone raises a health concern, reply with: "Thank you for sharing this. I can't give medical advice by message. For any health concern, please speak to your doctor. If you'd like to talk about how a wellbeing session might support you alongside your medical care, you can book a free 15-minute call here: https://{{DOMAIN}}/book/?utm_source=whatsapp&utm_medium=community&utm_campaign=2027-01-whatsapp" Save this as Quick reply `/medical`.
+8. **No medical advice by message.** Never discuss symptoms, conditions or medication on WhatsApp. If someone raises a health concern, reply with: "Thank you for sharing this. I can't give medical advice by message. For any health concern, please speak to your doctor. " Save this as Quick reply `/medical`. Do not add a booking link to it; send the booking link only if the person then asks about sessions (compliance G-3).
 9. **Wellbeing language only**, as in emails: stress, calm, rest, sleep, emotional wellbeing. No promises of results.
 10. **Languages:** English templates below. If the healer works in `{{LANGUAGES}}`, a Hindi (or other) version may be added for diaspora contacts who ask for it; the same rules apply.
 11. **Business profile:** name `{{PRACTICE_NAME}}`; description "Online pranic healing sessions and group meditation for calm and emotional wellbeing. Complementary to medical care."; website `https://{{DOMAIN}}/`; email `hello@{{DOMAIN}}`.
@@ -85,7 +85,7 @@ Footer: `{{PRACTICE_NAME}} · complementary to medical care`
 | --- | --- |
 | Category | MARKETING |
 | Language | `en_GB` / `en_US` |
-| When | Once a month, about 7 days before the event, to each time-zone broadcast list |
+| When | Once a month, about 7 days before the event, to each time-zone broadcast list. **Interim rule (compliance G-1):** until the website's WhatsApp opt-in label is changed to mention monthly meditation invitations, send W4 **only** to people who opted in by message under rule 2 (they agreed to invitations in the chat). Website opt-ins get only the utility messages W1, W2, W3, W5 until then. Keep a separate broadcast list per zone named `<zone> – invitations` for message opt-ins. |
 | Variables | `{{1}}` first name, `{{2}}` date, `{{3}}` time in that list's zone (e.g. "3:00 pm UK") |
 
 ```

@@ -6,7 +6,11 @@ CTA_IDS=['book_discovery','book_intro','book_standard','join_meditation','get_au
 FORM_IDS=['meditation_signup','audio_download','contact','workshop_enquiry']
 IMAGE_KEYS=['healer-portrait','hero-calm','meditation-group','workshop-team','programme-calm-sleep','programme-relationships','programme-clarity','programme-meditation','og-default']
 FAQ_CATS=['general','sessions','booking-payment','programmes','membership','safety','workshops']
+import json as _j
 TOKENS={'HEALER_NAME','HEALER_FIRST_NAME','PRACTICE_NAME','HEALER_PHOTO','CERT_LEVEL','CERT_BODY','YEARS_PRACTICE','LANGUAGES','BASE_CITY','BUSINESS_LEGAL_NAME','BUSINESS_ADDRESS','CONTACT_EMAIL','WHATSAPP_NUMBER','DOMAIN','MCKS_ATTRIBUTION','TWIN_HEARTS_NAME','AUDIO_TITLE','NEXT_MEDITATION','YEAR'}
+# keep in step with the site's founder.json (QA registers new tokens there)
+try: TOKENS|=set(_j.load(open(pathlib.Path(__file__).resolve().parents[2]/'site'/'src'/'config'/'founder.json')).keys())
+except Exception: pass
 ROUTES={'/', '/what-is-pranic-healing/','/sessions/','/programmes/','/membership/','/workshops/','/about/','/free-meditation/','/book/','/faq/','/contact/','/privacy/','/terms/','/disclaimer/','/blog/','/programmes/calm-and-sleep/','/programmes/relationships-and-forgiveness/','/programmes/clarity-and-prosperity/','/programmes/meditation-and-spiritual-practice/','/downloads/guided-meditation.mp3'}
 errs=[]; info=[]
 def E(f,m): errs.append(f"{os.path.relpath(f,ROOT)}: {m}")

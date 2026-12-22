@@ -11,3 +11,24 @@ Kept by the project manager. One row per agent run. Score = criteria met ÷ crit
 | 5 | crm-automation-specialist | 2 | 13m 57s | 220k | 20 (limit 60) | 9 / 9 | 0 | 0 | 100 | Verified: 7 sequence files (43 emails), WhatsApp, referral with terms block; banned-term grep clean. Longest run of phase 2 but heaviest output. Flagged Brevo 300/day cap and Make ops estimate. |
 | 4b | brand-copywriter (resume) | 2 | 1m 06s | 211k (cached context) | 3 | 2 / 2 | 0 | 0 | 100 | Resumed with context instead of a fresh run: SEO titles on 15 pages + referral terms. Validator 0 errors. Programme offer titles left for a later pass (minor). |
 | 6 | web-developer | 2 | 18m 38s | 250k | 49 (limit 120) | 10 / 10 | 0 | 0 | 100 | Verified by PM: `build:fixtures` 29 pages, `npm test` 9/9 pass, real-content `build` 31 pages. Home JS 4.4 KB gz. Proactively fixed a real-content JSON-LD token bug found by building against the copywriter's files. Longest run, as expected for the build package. |
+| 7 | compliance-reviewer | 3 | 8m 20s | 212k | 35 (limit 50) | 6 / 6 | 0 | 0 | 100 | 40 findings (3 blocker, 9 major, 28 minor), each with file:line and exact rewrite. Overturned the PM's Consent Mode decision for GB/EEA/CH with a sound PECR argument — PM accepted. Fixes routed to 5 owners as resumed follow-ups in parallel. |
+| 2b | seo-specialist (resume) | 3 | 20s | cached | 2 | 6 / 6 findings | 0 | 0 | 100 | B-1 + 5 minors closed in one pass; verified B-1 wording in file. |
+| 3b | paid-growth-analyst (resume) | 3 | ~1 min | cached | 7 | 3 / 3 findings | 0 | 0 | 100 | I-1 blocker + C-1 + I-4 (GTM side) closed; checker PASS re-verified by PM. |
+| 4c | brand-copywriter (resume) | 3 | 1m 16s | cached | 6 | 20 / 20 findings | 0 | 0 | 100 | A-1–A-15, H-2–H-6, G-2 closed. Correctly refused to remove a `#cookies` span it didn't own; flagged validator token gap (PM tool — fixed by PM to read founder.json). |
+| 5b | crm-automation-specialist (resume) | 3 | ~1 min | cached | 6 | 10 / 10 findings | 0 | 0 | 100 | H-1 blocker closed with `crm/intake-form.md`; F-1–F-5, G-1–G-3, H-4 closed. Privacy referral line it asked for was already done by copywriter (verified). |
+| 8 | qa-integrator | 3 | 10m 23s | 144k | 54 (limit 90) | 7 / 7 | 0 | 0 | 100 | Verified by PM: `build` 31 pages 0 errors, `build:fixtures` 29, `npm test` 13/13, validator 0 errors, seo-check 14/15 (T12 = unfilled founder tokens, by design). Fixed 44 broken links/anchors and a real lead-API bug (failed Brevo lookup overwrote `LEAD_SOURCE`). Absorbed 5 mid-run PM messages without restarting. One self-inflicted edit (`#cookies` span) reverted on PM request. |
+
+## Summary (round 1, 22 Dec 2026)
+
+| Measure | Value |
+| --- | --- |
+| Elapsed, brief to verified build | ~39 min (07:26–08:05 UTC) |
+| Sum of agent run time | ~1 h 45 min → parallelism ≈ 2.7× |
+| Agent runs | 8 full + 7 resumed follow-ups |
+| Acceptance criteria | 61 / 61 met on first delivery |
+| Compliance findings | 40 raised (3 blocker, 9 major, 28 minor); all owner-fixable ones closed in one parallel round; 1 blocker open on founder (UK Art. 27 rep) |
+| Rework loops | 0 full reruns; follow-ups were targeted resumes averaging ~1 min and ≤ 7 tool calls |
+| Charter violations | 0 (no git use, no writes outside ownership except QA's logged integration edits) |
+| Tool calls vs budget | 246 used of 590 budgeted (42%) |
+
+What worked: contracts (`04`, `05`) written before parallel work meant zero integration conflicts between copy, code, ads and CRM; resuming agents with context instead of new runs made fixes cheap. What to improve next round: send hand-offs to the copywriter before it starts (the SEO titles arrived mid-run), and give compliance a test GTM container so consent checks 3–4 can run.

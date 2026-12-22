@@ -52,7 +52,7 @@ Runtime environment variables (Pages → Settings → Variables; mark the API ke
 | `BREVO_API_KEY` | Brevo API key. Unset → leads are accepted and logged, not delivered (local/preview) |
 | `BREVO_LIST_MEDITATION`, `BREVO_LIST_AUDIO`, `BREVO_LIST_CONTACT`, `BREVO_LIST_WORKSHOP` | Numeric Brevo list id per form |
 | `BREVO_LIST_NEWSLETTER` | List for marketing opt-ins (double opt-in) |
-| `BREVO_DOI_TEMPLATE_ID`, `BREVO_DOI_REDIRECT_URL` | Double opt-in template and confirmation redirect |
+| `BREVO_DOI_TEMPLATE_ID`, `BREVO_DOI_REDIRECT_URL` | Double opt-in template, and the page Brevo sends people to after they confirm: set `BREVO_DOI_REDIRECT_URL=/free-meditation/` (relative paths are resolved against the site origin; this is also the default). The DOI call writes `MARKETING_OPTIN=true` only on confirmation |
 | `LEAD_NOTIFY_EMAIL` | Receives contact / workshop notifications (must be a verified Brevo sender) |
 | `ALLOWED_ORIGIN` | e.g. `https://<domain>`; requests from other origins get 403 |
 

@@ -151,3 +151,7 @@ html:not(.js) .js-only { display: none !important; }
   mark.ph { background: #fde68a; color: #4a3300; padding: 0 .2em; border-radius: .2em; }
   .post-list { display: grid; gap: 1.25rem; }
 }
+
+/* compliance-01 H-4: payment button disabled until the early-start box is ticked (JS sets aria-disabled) */
+.early-start { margin: .75rem 0; text-align: left; }
+a[data-early-start-gated][aria-disabled="true"] { opacity: .5; cursor: not-allowed; }

@@ -58,6 +58,8 @@ Need to change the time? Use the reschedule link in your Cal.com invite.
 
 ## BK2 · Paid session booked: intake form
 
+Internal note: `[TALLY_INTAKE_URL]` is the form specified in `../crm/intake-form.md`.
+
 | Field | Value |
 | --- | --- |
 | Type | Transactional |
@@ -155,7 +157,7 @@ For a paid session, reply to this email and I'll help you rebook in line with th
 
 | Field | Value |
 | --- | --- |
-| Type | Transactional: information the client asked for on the call (a reply to a specific request is not direct marketing under ICO guidance). No other offers |
+| Type | Transactional: information the client asked for on the call (a reply to a specific request is not direct marketing under ICO guidance). No other offers; carries an unsubscribe line (compliance F-2) |
 | Trigger | Brevo event `discovery_completed` (Cal.com `MEETING_ENDED`) |
 | Delay | 2 hours after the call |
 | Audience filter | Everyone with the event AND `STAGE` is `discovery_booked` or `lead` |
@@ -174,10 +176,9 @@ A practice to start today: each evening, sit for three minutes, breathe slowly, 
 The programme we discussed: [TRACK_NAME]. Six weekly one-to-one sessions by video, plus a short daily practice between sessions, [PRICE_PROGRAMME]. It's built as a steady weekly rhythm rather than a one-off.
 [CTA: See the programme]
 
-Prefer to start smaller? An intro session (30 minutes, {% if contact.MARKET == "UK" %}£35{% else %}$45{% endif %}) is a good first step. Just reply and I'll send the link.
-
 {{HEALER_FIRST_NAME}}
 
+Don't want follow-up emails? Unsubscribe: {{ unsubscribe }}
 [Footer T]
 ```
 
@@ -202,7 +203,7 @@ After discovery calls, people often ask why I recommend six weeks rather than a 
 A single session can leave you feeling lighter for a while. Old patterns of stress or worry tend to return, though, and that's where the rhythm matters:
 • Weeks 1–2: clearing and settling. We work on what feels heaviest.
 • Weeks 3–4: steadying. Your daily practice starts to carry more of the load.
-• Weeks 5–6: building your own routine so the calm lasts beyond our sessions.
+• Weeks 5–6: building your own routine so you can keep returning to calm beyond our sessions.
 
 The [TRACK_NAME] is {% if contact.MARKET == "UK" %}£350{% else %}$450, or $75 a session{% endif %}.
 [CTA: See the programme]

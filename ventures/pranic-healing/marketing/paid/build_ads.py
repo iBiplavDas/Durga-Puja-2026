@@ -96,11 +96,11 @@ def rsa_pranic(m: str) -> dict:
     return {
         "Pranic Healing": dict(
             path=("pranic-healing", "online"),
-            h=["Pranic Healing Online", "Book a Pranic Healing Session", "Free 15-Min Discovery Call",
+            h=["Online pranic healing", "Book a pranic healing session", "Free 15-Min Discovery Call",
                f"Intro Session {intro}, 30 Min", "Sessions by Video, From Home", "Book in Your Time Zone",
                "For Calm & Emotional Wellbeing", "Same Healer Every Session", f"6-Week {progs} from {prog}",
                "No-Touch, Distance Sessions", "Support Alongside Medical Care", pay,
-               "Gentle Pranic Healing Sessions", "Healer Based in India", "Make Space for Calm"],
+               "Gentle pranic healing sessions", "Healer Based in India", "Make Space for Calm"],
             d=[f"Online pranic healing for stress, calm and emotional wellbeing. Book a free call.",
                f"Try a 30-min intro session for {intro} or a 60-min session for {sess}, by video.",
                "A gentle, no-touch practice that supports wellbeing alongside medical care.",
@@ -108,7 +108,7 @@ def rsa_pranic(m: str) -> dict:
         ),
         "Distance Pranic": dict(
             path=("distance", "sessions"),
-            h=["Distance Pranic Healing", "Remote Sessions by Video", "Pranic Healer, Online",
+            h=["Distance pranic healing", "Remote Sessions by Video", "Pranic healer, online",
                "Free 15-Min Discovery Call", f"Intro Session {intro}, 30 Min", "Book Online in Minutes",
                when, "Same Healer Every Session", f"6-Week {progs} from {prog}",
                "Calm & Emotional Wellbeing", "Support Alongside Medical Care", pay,

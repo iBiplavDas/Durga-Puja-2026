@@ -41,7 +41,7 @@ Broadly, UK options fall into four groups:
 - **Teaching centres.** These run courses and community meditations. They are a good place to learn the method yourself, but they rarely sell one-to-one sessions with clear prices.
 - **Volunteer clinics and meet-ups.** Group sessions, often by donation, sometimes on video. A lovely entry point, though the healer may change from week to week.
 - **Independent practitioners.** Some offer in-person work in a local therapy room; prices and experience vary widely.
-- **Online practitioners.** Sessions on video or at a distance, booked through a website. This is the group that has grown fastest, because it removes travel and location from the decision.
+- **Online practitioners.** Sessions on video or at a distance, booked through a website. This option removes travel and location from the decision.
 
 If you are in London, Manchester or Birmingham, you may find something local. Elsewhere, online is usually the realistic option — and many people end up preferring it even when a local choice exists.
 
@@ -59,7 +59,7 @@ If you would like to understand the distance part in more depth, our guide to [h
 
 ## Why many UK clients choose an online practitioner
 
-Working online is not just a fallback for people far from a centre. Clients often tell practitioners they prefer it for practical reasons. There is no travel, so a session fits into a lunch break or the end of a long day. You stay in a space where you already feel safe and comfortable. You can choose a practitioner for their training, approach and continuity, rather than simply whoever happens to be closest. And because the session is no-touch, nothing important is lost by working through a screen. For people from South Asian families, an online practitioner can also offer sessions in a familiar language and with a shared cultural understanding that a local option may not.
+Working online is not just a fallback for people far from a centre. Clients often tell practitioners they prefer it for practical reasons. There is no travel, so a session fits into a lunch break or the end of a long day. You stay in a space where you already feel safe and comfortable. You can choose a practitioner for their training, approach and continuity, rather than simply whoever happens to be closest. And because the session is no-touch, it adapts naturally to a screen. For people from South Asian families, an online practitioner can also offer sessions in a familiar language and with a shared cultural understanding that a local option may not.
 
 ## What it costs in pounds
 

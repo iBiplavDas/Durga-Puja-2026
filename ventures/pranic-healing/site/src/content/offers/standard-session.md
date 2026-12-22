@@ -12,7 +12,7 @@ includes:
   - "A short self-care practice to take away"
 outcomes:
   - "Time set aside to slow down and rest"
-  - "Feel lighter and clearer after the session"
+  - "Space to feel lighter and clearer"
   - "A practice to keep the calm going between sessions"
 who_for: "People who have had an intro session or know pranic healing already and want a full session, one at a time."
 cta_label: "Book a 60-min session"

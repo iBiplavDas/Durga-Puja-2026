@@ -13,7 +13,7 @@ image_alt: "Dim, peaceful bedroom scene in soft evening tones"
 cta: get_audio
 faq:
   - q: "How long does it take for a wind-down routine to work?"
-    a: "Most people notice they settle a little more easily within a week or two of doing a routine most nights. The key is repetition: the same few steps, at roughly the same time, teach your body that the day is over. Start small and keep it simple."
+    a: "Give it a week or two of most nights before you judge it. Repetition is what helps: the same few steps, at roughly the same time, tell your body the day is over. Start small and keep it simple."
   - q: "Should I do this in bed or before getting into bed?"
     a: "Either works. Many people do the breathing and worry list sitting on the edge of the bed or in a chair, then lie down for the body scan. If you tend to fall asleep halfway through, that is perfectly fine."
   - q: "What if my mind still races?"

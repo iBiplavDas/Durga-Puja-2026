@@ -4,21 +4,49 @@ Owner: paid-growth-analyst. Implements `docs/05-tracking-contract.md` **without 
 
 IDs (founder inputs, `01` §7): GTM container `{{GTM_ID}}` goes in `site/src/config/analytics.ts`; GA4 measurement ID `{{GA4_ID}}`, Ads ID `{{ADS_ID}}` and the six conversion labels `{{ADS_LABEL_*}}` live only inside GTM as Constant variables.
 
-## 1. Consent behaviour (Consent Mode v2, advanced)
+## 1. Consent Mode v2: basic in GB/EEA/CH, advanced elsewhere
 
-The site sets `gtag('consent','default',…)` inline before GTM (`05` §1): denied for GB, EEA, CH; granted elsewhere; `wait_for_update: 500`. The banner calls `gtag('consent','update',…)` and then pushes `consent_update`. GTM does **not** run its own banner or consent-default tag.
+Decision (PM, after compliance finding I-1 in `pm/reviews/compliance-01.md`): no Google tag sends anything, cookieless pings included, from a GB, EEA or CH visitor until that visitor grants the matching consent (PECR reg. 6, ePrivacy Art. 5(3)). Elsewhere the defaults are `granted`, so tags fire on load and stop only if the visitor rejects. The modelled-conversion benefit of advanced mode in the UK is close to zero at this spend (Google needs about 700 ad clicks per 7 days per country; the UK gets about 200 a month).
 
-| Tag (type) | Consent requirement | Behaviour when denied |
-| --- | --- | --- |
-| GA4 – Google tag (Google tag) | Built-in: `analytics_storage` | Loads; sends cookieless pings (no `_ga` cookie); GA4 models the gap |
-| GA4 – Event – * (GA4 event) | Built-in: `analytics_storage` | Same as above |
-| Ads – Conversion Linker | Built-in: `ad_storage` | Does not write `_gcl_*` cookies; reads `gclid` from URL only |
-| Ads – * conversion tags (Google Ads Conversion Tracking) | Built-in: `ad_storage`, `ad_user_data` | Cookieless conversion ping; Google Ads models it |
-| Microsoft Clarity | **Not in GTM** — the site loads it only if Analytics consent and `FEATURES.clarity` (`05` §1) | — |
-| Meta Pixel | **Not in GTM at launch** (`FEATURES.metaPixel=false`). When added (month 4+): "Require additional consent: `ad_storage`" and fire only after Marketing consent | Never loads |
+The site sets the consent defaults inline before GTM (`05` §1). The banner calls `gtag('consent','update',…)` and then pushes `consent_update`. GTM does **not** run its own banner or consent-default tag. The GTM loader itself still runs before consent so it can read consent state; that is on the legal-review list.
 
-No tag in this container uses `ad_personalization`: there are no audiences (see `marketing/paid/ads-policy-notes.md` §1).
-Basic-mode switch (if the legal review prefers that nothing loads before consent in the UK/EEA): on every Google tag set *Additional consent checks → Require `analytics_storage`* (GA4) or *`ad_storage`* (Ads). Cost: no modelled conversions for UK visitors who decline.
+| Tag (type) | Consent setting in GTM | GB/EEA/CH before or without consent | Elsewhere |
+| --- | --- | --- | --- |
+| GA4 – Google tag (Google tag) | Built-in checks **+ Additional consent checks: require `analytics_storage`** | Does not fire, no request, no `_ga` cookie | Fires on load (default granted) |
+| GA4 – Event – * (GA4 event) | **Require `analytics_storage`** | Does not fire | Fires |
+| Ads – Conversion Linker | **Require `ad_storage`** | Does not fire, no `_gcl_*` cookie | Fires |
+| Ads – * conversion tags (Google Ads Conversion Tracking) | **Require `ad_storage`** (built-in also checks `ad_user_data`) | Does not fire, no `googleads` or `doubleclick` request | Fires |
+| Microsoft Clarity | **Not in GTM**: the site loads it only with Analytics consent and `FEATURES.clarity` (`05` §1) | Never loads | Loads only with consent |
+| Meta Pixel | **Not in GTM at launch** (`FEATURES.metaPixel=false`). When added (month 4+): require `ad_storage`, fire only after Marketing consent | Never loads | Never loads without consent |
+
+Firing after an "Accept" on the first page: the GA4 Google tag gets a second trigger, `CE – consent_update – analytics` (event `consent_update` AND `DLV – analytics` equals `true`), with tag firing option *Once per page*, so the first page view is recorded once the visitor accepts. Ads conversion events that happened before consent are not replayed: those conversions are lost by design.
+
+No tag uses `ad_personalization`: there are no audiences (`marketing/paid/ads-policy-notes.md` §1).
+
+### 1.1 What the site must emit (QA checks this in `dist`, `<head>`, before the GTM snippet)
+
+```html
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+// 1) GB + EEA (30) + CH: everything off until the visitor chooses
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',
+  ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',
+  region:['GB','AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT',
+          'LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','CH'],
+  wait_for_update:500});
+// 2) Everywhere else: measurement on by default; personalisation stays off (finding I-4)
+gtag('consent','default',{analytics_storage:'granted',ad_storage:'granted',ad_user_data:'granted',
+  ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted'});
+// 3) Redact ad identifiers while ad_storage is denied; never pass gclid/consent state through URLs
+gtag('set','ads_data_redaction',true);
+gtag('set','url_passthrough',false);
+// 4) Re-apply a stored choice (localStorage.ph_consent) here with gtag('consent','update',…)
+</script>
+<!-- then the GTM snippet; no GTM <noscript> iframe (finding I-2) -->
+```
+
+QA pass conditions: the region block lists exactly 32 codes (GB, the 27 EU states, IS, LI, NO, CH); the region-less default comes **after** the region default; `ads_data_redaction` is `true`; `url_passthrough` is `false`; `ad_personalization` is `denied` in both blocks and is granted only by an explicit Marketing opt-in. The current `Layout.astro:36` already emits block 1; blocks 2–3 and the I-4 change belong to web-developer.
 
 ## 2. GTM variables
 
@@ -50,7 +78,7 @@ Every trigger is a **Custom Event** trigger on the exact event name (no click or
 | `contact_click` | `CE – contact_click` | `contact_click` (`method`) | no | — |
 | `currency_change` | `CE – currency_change` | `currency_change` (`from`, `to`) | no | — |
 | `consent_update` | `CE – consent_update` | `consent_update` (`analytics`, `marketing`) | no | — |
-| page views | `Initialization – All Pages` | `GA4 – Google tag` (enhanced measurement on, incl. `file_download`) | — | `Ads – Conversion Linker` on the same trigger |
+| page views | `Initialization – All Pages` + `CE – consent_update – analytics` (once per page, §1) | `GA4 – Google tag` (enhanced measurement on, incl. `file_download`) | — | `Ads – Conversion Linker` on the same trigger |
 
 De-duplication: the site dedupes thank-you events in `sessionStorage` (`05` §2); Ads de-duplicates again on order id. Do not add "Once per page" tag firing as a substitute — it would not stop a reload.
 
@@ -86,8 +114,8 @@ Enhanced conversions: **off** at launch (thank-you pages hold no email; turning 
 
 ## 6. QA script (GTM Preview + Tag Assistant, before launch)
 
-1. Fresh UK session (VPN or `?gtm_debug` with a GB region override): before banner choice the consent state shows `ad_storage=denied`, `analytics_storage=denied`; GA4 hits carry `gcs=G100`. Accept all → `consent_update` fires with `analytics:true, marketing:true`; next hits `gcs=G111`. Reject all → stays G100, Conversion Linker writes no cookie.
-2. US session: defaults granted; `_ga` and `_gcl_aw` (with `?gclid=TEST`) cookies set.
+1. Fresh UK session (GB VPN), no choice made: no `_ga` or `_gcl_*` cookies, and no `collect`, `googleads` or `doubleclick` requests (basic mode). Reject all: still none. Accept all: `consent_update` fires with `analytics:true, marketing:true`, the GA4 page view fires once, cookies are set, hits carry `gcs=G111`.
+2. US session: defaults granted; `_ga` and `_gcl_aw` (with `?gclid=TEST`) cookies set on load and the banner still shows. Reject all: further tags stop firing.
 3. Click a hero CTA → `cta_click` with `cta_id` from CTA_IDS and `cta_location=hero`.
 4. Open `/thank-you/booking/?offer=discovery-call&uid=test1` → GA4 `booking_complete` + Ads **Book – Discovery call** (value 40, currency USD, order id `test1`). Reload → nothing fires (site dedupe). Repeat with `offer=intro-session` → **Book – Paid session** only.
 5. `/thank-you/purchase/?offer=programme-calm-sleep&tx=T1` → `purchase` + **Purchase – Programme / Membership**, value 450.

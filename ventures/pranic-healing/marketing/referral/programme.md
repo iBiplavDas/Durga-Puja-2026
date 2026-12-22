@@ -19,7 +19,7 @@ When **two** people you referred become **paying clients**, you get **one free 6
 
 1. **The code.** Make M1 Route C gives every client a code the first time a paid session ends: first name in capitals (up to 8 letters) + the last 4 digits of their Brevo contact id, e.g. `PRIYA4821`. Stored in `REFERRER_CODE`. Members who never had a session get one from the healer when they ask (create it the same way).
 2. **Sharing.** The client passes on the link `https://{{DOMAIN}}/book/?utm_source=referral&utm_medium=referral&utm_campaign=2027-01-referral` and their code (W-share text in §7). The practice never contacts the friend directly.
-3. **Booking question.** Cal.com asks every booker (discovery, intro, standard): "Referral code or the name of the person who referred you (optional)" (identifier `referral_code`). Make writes the answer into `REFERRED_BY` on the new contact and sets `LEAD_SOURCE = referral` if the contact is new.
+3. **Booking question.** Cal.com asks every booker (discovery, intro, standard): "Referral code or the name of the person who referred you (optional). If you add one, we'll let them know only that a referral has qualified, never any details about you or your sessions." (identifier `referral_code`). Make writes the answer into `REFERRED_BY` on the new contact and sets `LEAD_SOURCE = referral` if the contact is new.
 4. **Name instead of code.** If someone typed a name, the healer finds the referrer in Brevo during the weekly routine and replaces `REFERRED_BY` with the right code. If the referral is only mentioned on a call, the healer sets `REFERRED_BY` by hand.
 5. **Qualifying.** When the referred person's first paid session ends (M1 Route C) or they buy a programme or membership (M2 Routes P, S), Make sets `REFERRAL_QUALIFIED = true` on them and adds a row to the Google Sheet **Referral ledger**.
 
@@ -64,14 +64,14 @@ A pivot tab counts clear, unrewarded referrals per referrer code. Weekly routine
 | Delay | Within 7 days of the second referral qualifying |
 | Audience filter | The referrer |
 | Subject | A thank-you: your free session |
-| Preview text | Two friends you referred have started. Thank you. |
+| Preview text | Two of your referrals have qualified. Thank you. |
 | CTA | About sessions → `https://{{DOMAIN}}/sessions/?utm_source=email&utm_medium=email&utm_campaign=2027-01-referral&utm_content=r1` |
 | Exit | Single email |
 
 ```
 Hi {{ contact.FIRSTNAME | default : "there" }},
 
-Two people you referred have now begun their sessions with me. Thank you. Recommendations from clients mean a great deal to a small practice.
+Two of your referrals have now qualified. Thank you. Recommendations mean a great deal to a small practice.
 
 Your free 60-minute session is ready to book with this private link (no payment needed):
 [CAL_THANK_YOU_SESSION_LINK]
@@ -127,6 +127,7 @@ If you book, put my code [CODE] in the referral box. (Full disclosure: I get a f
 
 ## 8. Compliance notes
 
+- **Referee privacy (compliance G-2):** the referrer is told only that a referral has qualified, never who booked, when, or anything about their sessions. Brand-copywriter adds to `privacy.md` §2: "**Referrals:** if you give a referral code, we tell the referrer only that a referral has qualified for their thank-you session."
 - **Privacy / PECR / CAN-SPAM:** the practice never emails or messages a referred person until they book or sign up themselves. No "enter your friend's email" form.
 - **Endorsements (UK CAP Code, US FTC Endorsement Guides):** referrers who post publicly about the practice while using a code have a material connection and should say so; R2 and W-share ask them to. Referrers must not describe results or health outcomes; the healer does not repost referral content that does.
 - **Wellbeing only:** no message in this programme describes what a session will achieve.

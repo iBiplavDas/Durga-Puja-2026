@@ -208,6 +208,8 @@ Syntax `{{UPPER_SNAKE}}`. Allowed in any string field and in markdown bodies. Va
 | `{{MCKS_ATTRIBUTION}}` | IIS-approved method description | "pranic healing, as taught by Master Choa Kok Sui" (pending IIS) | What-is page, about |
 | `{{TWIN_HEARTS_NAME}}` | Approved name of the monthly meditation | "Meditation on Twin Hearts" (pending IIS) | Membership, free meditation |
 | `{{AUDIO_TITLE}}` | Title of the guided audio | "10-minute calm breathing" | Free-meditation page, emails |
+| `{{UK_REP_NAME}}` `{{UK_REP_ADDRESS}}` `{{UK_REP_EMAIL}}` | UK GDPR Art. 27 representative (compliance-01 H-2) | founder appoints; legal review | `privacy.md` §1 |
+| `{{MN_OUCAHCP_ADDRESS}}` `{{MN_OUCAHCP_PHONE}}` | Minnesota Office of Unlicensed Complementary and Alternative Health Care Practice contact (compliance-01 H-3) | legal reviewer confirms | `disclaimer.md` US statement |
 | `{{PRICE:<offer-id>}}` / `{{PRICE:<offer-id>:per_session}}` | System: price from `commerce.ts` in active currency | "$45" / "£35"; "from $500" for workshop; "$25 a month" | Any copy |
 | `{{NEXT_MEDITATION}}` | System: next scheduled `free-meditation` event, visitor's time zone | "Sun 10 Jan, 7:30 pm GMT" or "next date coming soon" | Hero, CTA blocks |
 | `{{YEAR}}` | System: current year | "2027" | Footer |
@@ -308,3 +310,4 @@ founder_confirm: ["Date and time placeholder — founder to set monthly schedule
 | --- | --- | --- |
 | 2026-12-22 | Offers are keyed by filename, not frontmatter `slug` (Astro's glob loader uses `slug` as the entry id). Schema text unchanged. | web-developer |
 | 2026-12-22 | Forms send hidden `lead_market`; thank-you redirects append `form` and `lid` so `generate_lead` dedupes. | web-developer |
+| 2026-12-22 | Added founder tokens `UK_REP_NAME`, `UK_REP_ADDRESS`, `UK_REP_EMAIL`, `MN_OUCAHCP_ADDRESS`, `MN_OUCAHCP_PHONE` (§5, `site/src/config/founder.json`) for compliance-01 H-2/H-3. | qa-integrator (PM request) |

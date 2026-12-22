@@ -67,11 +67,11 @@ For some people, touch is part of what makes reiki comforting. For others, being
 
 ## What you are asked to do between sessions
 
-This is one of the less obvious differences, and it matters if you want results that build over time.
+This is one of the less obvious differences, and it matters if you want a practice that builds over time.
 
 Reiki is often received rather than practised, unless you train in it yourself. Pranic healing tends to come with simple homework: a short breathing exercise, a meditation, or reflection prompts between sessions. The idea is that sessions and self-practice work together. If you like structure, that is a point in its favour. If you just want an hour to switch off, reiki may feel lighter.
 
-This is also why our [6-week programmes](/programmes/) pair weekly sessions with a ten-minute daily practice, rather than selling single sessions on their own. The [calm and sleep reset](/programmes/calm-and-sleep/) is the most popular starting point for people who come from reiki.
+This is also why our [6-week programmes](/programmes/) pair weekly sessions with a ten-minute daily practice, rather than selling single sessions on their own. The [calm and sleep reset](/programmes/calm-and-sleep/) is a natural starting point if you are coming from reiki.
 
 ## What the evidence says — honestly
 

@@ -79,9 +79,9 @@ Pranic healing is a complementary wellbeing practice. It supports, and never rep
 ```
 Hi {{ contact.FIRSTNAME | default : "there" }},
 
-Most of us aren't short of advice about stress. What's harder is the hum that won't switch off: the day replaying at 11 pm, a heaviness in the chest after a hard conversation.
+Most of us aren't short of advice about stress. What's harder is the hum that won't switch off: the day replaying at 11 pm, the tension that lingers after a hard conversation.
 
-In pranic healing we see that as energy that's been stirred up and not yet settled. Sessions focus on clearing and calming it, and the daily practice keeps it from building up again.
+In pranic healing this is described as energy that has been stirred up and not yet settled. Sessions aim to help it settle, and the daily practice gives you a simple way to keep coming back to calm.
 
 A 60-second reset for tonight: place a hand on your chest, breathe out longer than you breathe in, and with each out-breath picture the day's noise draining down into the ground. Six breaths.
 

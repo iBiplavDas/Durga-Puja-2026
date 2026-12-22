@@ -11,6 +11,7 @@ updated: 2026-12-22
 founder_confirm:
   - "US written-disclosure wording (Minnesota 146A.11, Colorado 6-1-724) needs the one-time legal review before launch"
   - "Insert training details for the disclosure via tokens once confirmed"
+  - "Minnesota statement and OUCAHCP contact ({{MN_OUCAHCP_ADDRESS}}, {{MN_OUCAHCP_PHONE}}) — legal reviewer to confirm exact statutory text (compliance H-3)"
 ---
 ## Sessions complement, never replace, medical care
 
@@ -45,6 +46,9 @@ This written statement is provided to every US client, whatever state you live i
 - **Nature of the services:** Pranic healing is a no-touch energy healing practice delivered by video or at a distance, intended to support relaxation and emotional wellbeing. The approach is based on the idea of prana, or life energy, and the belief that working with a person's energy field can support a sense of calm and balance. This approach is not based on medical science.
 - **Training:** {{CERT_LEVEL}}, certified by {{CERT_BODY}}; {{YEARS_PRACTICE}} years of practice.
 - **Your rights:** You may ask questions about the services at any time, refuse or stop a session at any time, receive a copy of this statement, and ask us to keep your information confidential except where the law requires otherwise. You may file a complaint with the consumer protection or health licensing authority in your state; Minnesota residents may contact the Office of Unlicensed Complementary and Alternative Health Care Practice.
+- **Fees:** current prices are shown at /sessions/ and /programmes/ before you book; you will be told the fee before any service.
+- **Records:** you may request a copy of your intake form and session notes.
+- **Minnesota:** THE STATE OF MINNESOTA HAS NOT ADOPTED ANY EDUCATIONAL AND TRAINING STANDARDS FOR UNLICENSED COMPLEMENTARY AND ALTERNATIVE HEALTH CARE PRACTITIONERS. THIS STATEMENT OF CREDENTIALS IS FOR INFORMATION PURPOSES ONLY. Complaints: Office of Unlicensed Complementary and Alternative Health Care Practice, {{MN_OUCAHCP_ADDRESS}}, {{MN_OUCAHCP_PHONE}}.
 - **Medical care:** You are encouraged to consult a licensed physician about any health concern. The practitioner will not provide a medical diagnosis or recommend changes to prescribed treatment.
 
 ## Clients in the UK, Canada, Australia and elsewhere

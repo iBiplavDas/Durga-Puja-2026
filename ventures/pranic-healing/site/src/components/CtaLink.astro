@@ -5,7 +5,8 @@ import { rh, rt, type TokenCtx } from '../lib/tokens';
 export type Cta = { label: string; href: string; cta_id: CtaId; offer_id?: OfferId };
 interface Props { cta: Cta; location: 'hero' | 'block' | 'header' | 'footer' | 'sticky'; variant?: 'primary' | 'ghost'; size?: 'sm'; ctx?: TokenCtx }
 const { cta, location, variant = 'primary', size, ctx = {} } = Astro.props;
-const href = rt(cta.href, ctx);
+// wa.me needs the number as digits only (no '+', spaces or brackets).
+const href = rt(cta.href, ctx).replace(/^(https:\/\/wa\.me\/)([^?#]*)/, (_m, base: string, num: string) => base + num.replace(/\D/g, ''));
 const external = href.startsWith('https://');
 const checkout = /^https:\/\/(app\.)?cal\.com\//.test(href) ? 'cal' : /paypal\.com\//.test(href) ? 'paypal' : undefined;
 const cls = ['btn', variant === 'ghost' && 'btn-ghost', size === 'sm' && 'btn-sm'].filter(Boolean).join(' ');

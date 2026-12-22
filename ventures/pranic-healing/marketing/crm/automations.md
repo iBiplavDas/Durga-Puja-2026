@@ -59,15 +59,17 @@ Brevo Free allows automations for up to 2,000 contacts/day, enough for launch. C
 
 Note: Cal.com takes one currency per event type. If UK clients should pay £35/£65, create `intro-session-gbp` and `standard-session-gbp` event types (same webhooks) and have `site/src/config/commerce.ts` point GBP visitors to them — hand-off to web-developer. Make maps `*-gbp` slugs to the same offer id.
 
-2. **Booking questions** on discovery, intro and standard (Event type → Advanced → Booking questions). Identifiers are exact; Make maps them.
+2. **Booking questions** on discovery, intro, standard (and `early_start` also on programme-session) (Event type → Advanced → Booking questions). Identifiers are exact; Make maps them.
 
 | Identifier | Label | Type | Required | Maps to |
 | --- | --- | --- | --- | --- |
 | `track_interest` | What would you most like support with? | Select: Calm and sleep / Relationships and forgiveness / Clarity and direction / Meditation and spiritual practice / Not sure yet | yes | `TRACK_INTEREST` (`calm-sleep`, `relationships`, `clarity`, `meditation`, blank) |
-| `referral_code` | Referral code or the name of the person who referred you (optional) | Short text | no | `REFERRED_BY` |
+| `referral_code` | Referral code or the name of the person who referred you (optional). If you add one, we'll let them know only that a referral has qualified, never any details about you or your sessions. | Short text | no | `REFERRED_BY` |
 | `email_optin` | Email me occasional calm practices, meditation dates and session news (unsubscribe any time) | Checkbox, unticked | no | Brevo DOI → `MARKETING_OPTIN` |
 | `medical_ack` | I understand pranic healing supports, and does not replace, care from my doctor | Checkbox | yes (paid types) | stored in Cal.com only |
+| `early_start` | I ask for my session to take place within the 14-day cancellation period and understand I lose the right to cancel once it has been delivered. | Checkbox, unticked | yes (`intro-session`, `standard-session`, `programme-session`, `*-gbp`) | stored in Cal.com only (compliance H-4; legal reviewer may replace it if the leisure-services exemption applies) |
 
+2b. **Intake form**: the Cal.com confirmation for paid event types links to the Tally intake form specified in `intake-form.md` (health consent, disclaimer and US-disclosure acknowledgements). Tally is **not** connected to Make or Brevo; no intake data enters this automation map.
 3. **Confirmation**: Event type → Advanced → "Redirect on booking" → `https://{{DOMAIN}}/thank-you/booking/?offer=<offer-id>` (the site fires `booking_complete`; `docs/05` §2).
 4. **Reminders (BK3)**: Cal.com → Workflows → "Before event starts, 24 hours, send email to attendee", copy from `../email/post-discovery.md` BK3. Cal.com renders `{EVENT_TIME}` in the attendee's own time zone. If Workflows are not on the free plan for the account, the Google Calendar invite's own reminder covers it; note this in the weekly check.
 5. **Webhook**: Settings → Developer → Webhooks → New → Subscriber URL = Make M1 webhook URL; payload format default; set it **per event type** (Event type → Webhooks) with the triggers in the table above, not account-wide, so programme sessions do not consume operations.
@@ -77,7 +79,8 @@ Note: Cal.com takes one currency per event type. If UK clients should pay £35/�
 1. Programme buttons (PayPal → Pay & Get Paid → PayPal buttons): one button per track, item name = offer id (`programme-calm-sleep`, `programme-relationships`, `programme-clarity`, `programme-meditation`), price $450 (and a GBP button at £350). Return URL `https://{{DOMAIN}}/thank-you/purchase/?offer=<offer-id>`.
 2. Membership: PayPal Subscriptions → Product `membership` → Plans `membership-usd` ($25/month) and `membership-gbp` (£20/month). Return URL `https://{{DOMAIN}}/thank-you/purchase/?offer=membership`.
 3. Developer dashboard (developer.paypal.com) → Apps & Credentials → Create app `crm-make` → Webhooks → Add webhook → URL = Make M2 webhook URL → events: `PAYMENT.CAPTURE.COMPLETED`, `BILLING.SUBSCRIPTION.ACTIVATED`, `BILLING.SUBSCRIPTION.CANCELLED`, `BILLING.SUBSCRIPTION.SUSPENDED`, `BILLING.SUBSCRIPTION.EXPIRED`. Do **not** subscribe to `PAYMENT.SALE.COMPLETED` (monthly renewals) — it would use ~1 op per member per month for nothing.
-4. Test everything in the PayPal **sandbox** first; confirm in Make's history which fields the capture event carries for button payments (step M2-3 handles the case where the item name is missing).
+4. **14-day early-start request (compliance H-4):** PayPal buttons cannot carry a required checkbox, so the same wording must sit, unticked and required, directly above each programme and membership PayPal button on the site: "I ask for my session to take place within the 14-day cancellation period and understand I lose the right to cancel once it has been delivered." Hand-off to web-developer (button stays disabled until ticked). Programme sessions also ask it via the `early_start` question on `programme-session`.
+5. Test everything in the PayPal **sandbox** first; confirm in Make's history which fields the capture event carries for button payments (step M2-3 handles the case where the item name is missing).
 
 ## 5. Make.com scenarios (step by step)
 

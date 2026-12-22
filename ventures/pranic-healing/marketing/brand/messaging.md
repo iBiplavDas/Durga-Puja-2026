@@ -12,7 +12,7 @@ For busy people in the US and UK who want to feel calmer, rest better and think 
 | --- | --- |
 | Tagline | Calm, clarity and better rest — from wherever you are |
 | Short description (≤ 155 chars) | Online pranic healing sessions and 6-week programmes with {{HEALER_NAME}}, booked in your time zone and paid in your currency. |
-| Elevator pitch (spoken, 20 s) | "I offer gentle, no-touch energy healing sessions online. People come to me when stress, worry or old hurts are getting in the way of rest and relationships. We start with a free 15-minute call, and most people go on to a six-week programme with a short daily practice." |
+| Elevator pitch (spoken, 20 s) | "I offer gentle, no-touch energy healing sessions online. People come to me when stress, worry or old hurts are getting in the way of rest and relationships. We start with a free 15-minute call, and if it suits you, a six-week programme with a short daily practice." |
 
 ## 3. Message pillars
 

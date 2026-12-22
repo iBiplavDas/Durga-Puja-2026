@@ -83,7 +83,8 @@ export function validateLead(raw: Record<string, unknown>): { lead?: Lead; error
   return { lead };
 }
 
-/** Brevo contact attributes (docs/05 §6). LEAD_SOURCE and first-touch UTMs only for new contacts. */
+/** Brevo contact attributes (docs/05 §6). LEAD_SOURCE and first-touch UTMs only for new contacts.
+ *  Never writes STAGE or OFFER_LAST (Make.com owns them), so a form fill can never downgrade a client. */
 export function brevoAttributes(lead: Lead, isNew: boolean, nowIso: string): Record<string, string | number | boolean> {
   const a: Record<string, string | number | boolean> = {
     FIRSTNAME: lead.first_name, LAST_FORM: lead.form_id, CONSENT_TS: nowIso.slice(0, 10),
@@ -168,7 +169,7 @@ export async function handleLead(request: Request, env: LeadEnv, opts: LeadOptio
     try {
       const existing = await doFetch(`${BREVO}/contacts/${encodeURIComponent(lead.email)}`, { headers });
       isNew = existing.status === 404;
-    } catch { isNew = true; }
+    } catch { isNew = false; } // lookup failed: treat as existing so LEAD_SOURCE / MARKETING_OPTIN / first-touch UTMs are never overwritten
     const listId = Number(env[LIST_ENV[lead.form_id]]);
     const res = await doFetch(`${BREVO}/contacts`, { method: 'POST', headers, body: JSON.stringify({
       email: lead.email, attributes: brevoAttributes(lead, isNew, nowIso), updateEnabled: true,
@@ -183,7 +184,8 @@ export async function handleLead(request: Request, env: LeadEnv, opts: LeadOptio
     try {
       await doFetch(`${BREVO}/contacts/doubleOptinConfirmation`, { method: 'POST', headers, body: JSON.stringify({
         email: lead.email, includeListIds: [Number(env.BREVO_LIST_NEWSLETTER)], templateId: Number(env.BREVO_DOI_TEMPLATE_ID),
-        redirectionUrl: env.BREVO_DOI_REDIRECT_URL || url.origin + '/', attributes: { FIRSTNAME: lead.first_name } }) });
+        redirectionUrl: new URL(env.BREVO_DOI_REDIRECT_URL || '/free-meditation/', url.origin).toString(),
+        attributes: { FIRSTNAME: lead.first_name, MARKETING_OPTIN: true } }) }); // applied by Brevo only after the contact confirms
     } catch (err) { log('[lead] DOI error', err); }
   }
   if ((lead.form_id === 'contact' || lead.form_id === 'workshop_enquiry') && env.LEAD_NOTIFY_EMAIL) {

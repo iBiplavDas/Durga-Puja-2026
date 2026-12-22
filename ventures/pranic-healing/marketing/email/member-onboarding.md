@@ -27,7 +27,7 @@ Welcome. I'm so glad you're here.
 Weekly group healing: [WEEKLY_DAY_TIME]
 Your link (the same every week, please keep it private): [MEMBER_MEET_LINK]
 
-How it works: join a few minutes early, sit or lie comfortably, cameras optional. I guide a short settling practice, then work for the group in silence. You can also simply be "present at a distance": if you can't join live, sit quietly at the same time and the healing is still sent to all members.
+How it works: join a few minutes early, sit or lie comfortably, cameras optional. I guide a short settling practice, then work for the group in silence. You can also simply be "present at a distance": if you can't join live, sit quietly at the same time; in this tradition the group healing is offered to all members, whether or not you join live.
 
 Monthly group meditation: the date comes to your inbox each month with times for your zone.
 
@@ -123,7 +123,7 @@ Hi {{ contact.FIRSTNAME | default : "there" }},
 
 You've had a month of weekly group healing. Thank you for being part of it.
 
-Group sessions are wonderful for rhythm. Sometimes, though, there's one thing (a relationship, a decision, sleep that won't settle) that needs focused attention. That's what the 6-week programmes are for: six one-to-one sessions and a daily practice, {% if contact.MARKET == "UK" %}£350{% else %}$450 ($75 a session){% endif %}, in one of four tracks:
+Group sessions are wonderful for rhythm. Sometimes, though, there's one thing (a relationship, a decision, evenings that won't settle) that needs focused attention. That's what the 6-week programmes are for: six one-to-one sessions and a daily practice, {% if contact.MARKET == "UK" %}£350{% else %}$450 ($75 a session){% endif %}, in one of four tracks:
 • Calm and sleep reset
 • Relationships and forgiveness
 • Clarity and prosperity

@@ -14,7 +14,7 @@ hero:
 blocks:
   - type: text
     heading: "Pranic healing in plain English"
-    body: "Prana is the Sanskrit word for life energy. Pranic healing is a no-touch practice in which a trained healer works with the energy field around your body, sometimes called the aura, to help you feel calmer, lighter and more balanced. The healer never touches you, so sessions can happen in the same room or at a distance, over video. What we offer is {{MCKS_ATTRIBUTION}}."
+    body: "Prana is the Sanskrit word for life energy. In pranic healing, a trained healer aims to work with the energy field around your body, sometimes called the aura, to help you feel calmer, lighter and more balanced. The healer never touches you, so sessions can happen in the same room or at a distance, over video. What we offer is {{MCKS_ATTRIBUTION}}."
   - type: steps
     heading: "What a session feels like"
     items:
@@ -47,7 +47,7 @@ Pranic healing draws on older ideas about life energy found in many traditions, 
 
 ## How it differs from other energy practices
 
-Like reiki, pranic healing is gentle and calming. The main differences are that it is completely no-touch, and that healers follow a set sequence: they first sense areas of the energy field that feel congested or depleted, then cleanse and re-energise them. Many people also find the meditation side of the tradition helpful between sessions.
+Like reiki, pranic healing is gentle and calming. The main differences are that it is completely no-touch, and that healers follow a set sequence: in the tradition, they first sense areas of the energy field described as congested or depleted, then cleanse and re-energise them. Many people also find the meditation side of the tradition helpful between sessions.
 
 ## What it is not
 

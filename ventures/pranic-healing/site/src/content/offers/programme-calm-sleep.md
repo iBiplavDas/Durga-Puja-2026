@@ -31,7 +31,7 @@ founder_confirm:
 ---
 ## Who this programme is for
 
-You might lie awake replaying the day. You might feel switched on from morning to night, or tired in a way a weekend doesn't fix. This programme gives you six weeks of steady support to slow down, with the same healer every week and a short practice to use at home.
+You might lie awake replaying the day. You might feel switched on from morning to night, or worn out by the end of a busy week. This programme gives you six weeks of steady support to slow down, with the same healer every week and a short practice to use at home.
 
 It suits people who have tried apps, podcasts or the odd massage and want something more personal and structured. You don't need any experience of energy healing or meditation.
 

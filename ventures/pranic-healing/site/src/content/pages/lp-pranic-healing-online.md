@@ -1,13 +1,13 @@
 ---
 template: landing
 seo:
-  title: "Pranic healing online with a certified healer"
+  title: "Pranic healing online with a named healer"
   description: "Online pranic healing sessions with {{HEALER_NAME}}, {{CERT_LEVEL}}. Book a free 15-minute call in your time zone. Sessions in {{LANGUAGES}}."
   noindex: true
   og_image: healer-portrait
 hero:
   eyebrow: "Free 15-minute call"
-  h1: "Pranic healing online, with a certified healer you can trust"
+  h1: "Pranic healing online, with a named healer in your time zone"
   subhead: "Sessions with {{HEALER_NAME}}, {{CERT_LEVEL}}, on Google Meet at times that suit the US and UK. Start with a free 15-minute call."
   image: healer-portrait
   primary_cta: { label: "Book a free 15-min call", href: "#book", cta_id: book_discovery, offer_id: discovery-call }
@@ -44,5 +44,5 @@ blocks:
     cta: { label: "Book a free 15-min call", href: "#book", cta_id: book_discovery, offer_id: discovery-call }
   - type: disclaimer_note
 founder_confirm:
-  - "H1 says 'certified healer' and hero names certification level — confirm with IIS"
+  - "Hero subhead names certification level — confirm with IIS; H1 may say 'certified healer' only after founder confirms certification (compliance A-6)"
 ---

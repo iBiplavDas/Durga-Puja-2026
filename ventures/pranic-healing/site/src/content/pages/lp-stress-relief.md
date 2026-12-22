@@ -24,7 +24,7 @@ blocks:
     items:
       - { title: "Pick a time", body: "Choose a slot below. Every time is shown in your own time zone." }
       - { title: "Pay securely", body: "Pay {{PRICE:intro-session}} by PayPal or card. We never see your card details." }
-      - { title: "Relax at home", body: "Join on Google Meet, sit or lie down, and let the session do the work. No touch, no travel." }
+      - { title: "Relax at home", body: "Join on Google Meet, sit or lie down and simply rest. No touch, no travel." }
   - type: cta
     heading: "Ready for a calmer week?"
     body: "Book your 30-minute intro session now. Reschedule free up to 24 hours before."

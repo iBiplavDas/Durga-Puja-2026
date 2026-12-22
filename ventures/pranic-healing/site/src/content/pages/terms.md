@@ -56,7 +56,7 @@ Workshop scope, date, price and cancellation terms are set out in the written pr
 
 ## 9. Your right to cancel (UK and EU customers)
 
-If you are a consumer in the UK or EU, you have 14 days from purchase to cancel a service bought online. If you ask us to start a session within those 14 days and then cancel, we may deduct the value of the sessions already delivered. Once a service has been fully delivered, the right to cancel ends. This does not affect your other legal rights.
+If you are a consumer in the UK or EU, you can cancel within 14 days of buying for a full refund of any sessions not yet delivered. If you book a session to take place within those 14 days, you ask us to provide it early; once it has been delivered you lose the right to cancel that session, and for a programme we deduct the sessions already delivered. This does not affect your other legal rights.
 
 ## 10. Referral thank-you
 
@@ -73,7 +73,7 @@ If you are a consumer in the UK or EU, you have 14 days from purchase to cancel 
 
 ## 11. Conduct and recordings
 
-Please join from a private, safe place (not while driving). Sessions are not recorded unless we both agree in writing. We may end a session if we have concerns for your safety, and we will suggest you contact a doctor or emergency services where appropriate.
+Please join from a private, safe place (not while driving). One-to-one sessions are not recorded unless we both agree in writing. In group sessions we may record only the healer's guided meditation; participants' video and audio are never recorded. We may end a session if we have concerns for your safety, and we will suggest you contact a doctor or emergency services where appropriate.
 
 ## 12. Our responsibility to you
 

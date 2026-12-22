@@ -18,10 +18,20 @@ const disclaimer = site.pages.get('disclaimer')?.data.summary ??
   'Pranic healing is a complementary wellbeing practice. It does not replace medical care; please keep seeing your doctor and taking any prescribed medication.';
 const next = ctx.nextMeditation;
 const paras = (text: string) => text.split(/\n\s*\n/);
+// Stable in-page anchors the copy and ads link to (#book #prices #join #how-it-works #faq); first block of each type only.
+const anchorFor = (b: (typeof blocks)[number]): string | undefined => {
+  if (b.type === 'booking_embed') return 'book';
+  if (b.type === 'offers') return b.offer_ids.length === 1 && b.offer_ids[0] === 'membership' ? 'join' : 'prices';
+  if (b.type === 'steps') return 'how-it-works';
+  if (b.type === 'faq') return 'faq';
+  return undefined;
+};
+const seen = new Set<string>();
+const sectionIds = blocks.map((b) => { const a = anchorFor(b); if (!a || seen.has(a)) return undefined; seen.add(a); return a; });
 const icons: Record<string, string> = { calm: '〰', sleep: '☾', heart: '♡', clarity: '◇', spirit: '✦', shield: '◯' };
 ---
-{blocks.map((b) => (
-  <section class="section">
+{blocks.map((b, idx) => (
+  <section class="section" id={sectionIds[idx]}>
     <div class="wrap">
       {b.type === 'text' && (
         <div class="prose">

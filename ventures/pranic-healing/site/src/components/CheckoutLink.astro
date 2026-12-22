@@ -12,13 +12,24 @@ const links = CURRENCIES.map((c) => {
 });
 const same = links.every((l) => l.href === links[0].href);
 const cls = variant === 'ghost' ? 'btn btn-ghost' : 'btn';
+// Compliance-01 H-4 / CRM `early_start`: programmes and membership need an express early-start request before payment.
+// The box has no name, so the choice is never submitted or pushed to the dataLayer; JS keeps the button disabled until ticked.
+const gated = offer.startsWith('programme-') || offer === 'membership';
+const boxId = `early-start-${offer}-${location}-${variant}`;
+const EARLY_START = 'I ask for my session to take place within the 14-day cancellation period and understand I lose the right to cancel once it has been delivered.';
 ---
+{gated && (
+  <div class="early-start" data-early-start>
+    <label class="check small" for={boxId}><input id={boxId} type="checkbox" required data-early-start-box /> <span>{EARLY_START}</span></label>
+    <noscript><p class="small">By continuing to payment you confirm the statement above.</p></noscript>
+  </div>
+)}
 {same ? (
-  <a href={links[0].href} class={cls} data-cta-id={ctaId} data-cta-location={location} data-offer-id={offer} data-checkout={links[0].checkout}
+  <a href={links[0].href} class={cls} data-cta-id={ctaId} data-cta-location={location} data-offer-id={offer} data-checkout={links[0].checkout} data-early-start-gated={gated ? boxId : undefined}
     rel={links[0].href.startsWith('https://') ? 'noopener' : undefined} set:html={rh(label)} />
 ) : (
   links.map((l) => (
-    <a href={l.href} class={cls} data-cur={l.c} data-cta-id={ctaId} data-cta-location={location} data-offer-id={offer} data-checkout={l.checkout}
+    <a href={l.href} class={cls} data-cur={l.c} data-cta-id={ctaId} data-cta-location={location} data-offer-id={offer} data-checkout={l.checkout} data-early-start-gated={gated ? boxId : undefined}
       rel={l.href.startsWith('https://') ? 'noopener' : undefined} set:html={rh(label)} />
   ))
 )}

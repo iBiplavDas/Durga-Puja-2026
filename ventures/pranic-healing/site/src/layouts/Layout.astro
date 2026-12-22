@@ -32,9 +32,12 @@ const ld = [organization(), website(), ...jsonld];
 const gtm = ANALYTICS.GTM_ID;
 
 // Consent Mode v2 defaults + stored choice + currency, inline and BEFORE the GTM snippet (docs/05 §1, §3).
+// Compliance-01 I-1: basic in GB/EEA/CH (all denied by region default; GTM tags require analytics_storage / ad_storage
+// as Additional consent checks, see marketing/analytics/tracking-plan.md), advanced elsewhere. Redact ads data, no URL passthrough.
 const headScript = `(function(){var w=window,d=document;d.documentElement.classList.add('js');w.dataLayer=w.dataLayer||[];function gtag(){w.dataLayer.push(arguments);}w.gtag=gtag;
 gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',region:${JSON.stringify(ANALYTICS.CONSENT_DENIED_REGIONS)},wait_for_update:500});
-gtag('consent','default',{analytics_storage:'granted',ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+gtag('consent','default',{analytics_storage:'granted',ad_storage:'granted',ad_user_data:'granted',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted'});
+gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',false);
 try{var c=JSON.parse(localStorage.getItem('ph_consent')||'null');if(c&&c.v===${ANALYTICS.CONSENT_VERSION}&&Date.now()-Date.parse(c.ts)<${ANALYTICS.CONSENT_MAX_AGE_DAYS}*864e5){var a=c.analytics?'granted':'denied',m=c.marketing?'granted':'denied';gtag('consent','update',{analytics_storage:a,ad_storage:m,ad_user_data:m,ad_personalization:m});}}catch(e){}
 try{var p=(new URLSearchParams(location.search).get('cur')||'').toUpperCase(),cur=p;if(cur==='USD'||cur==='GBP'){localStorage.setItem('ph_currency',cur);}else{cur=localStorage.getItem('ph_currency');}
 if(cur!=='USD'&&cur!=='GBP'){var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';cur=/^Europe\\/(London|Dublin|Belfast)$/.test(tz)?'GBP':'USD';}d.documentElement.setAttribute('data-currency',cur);}catch(e){}})();`;
@@ -80,7 +83,6 @@ const isCurrent = (href: string) => (path.startsWith(href) ? 'page' : undefined)
     {ld.map((j) => <script type="application/ld+json" set:html={ldString(j)} />)}
   </head>
   <body data-page-type={pageType} data-template={template}>
-    {gtm && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtm}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>}
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap bar">

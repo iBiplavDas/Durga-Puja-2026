@@ -12,7 +12,7 @@ includes:
   - "Live Q&A at the end"
   - "Scheduled to suit your team's time zone"
 outcomes:
-  - "Your team leaves calmer and more focused"
+  - "Designed to help your team leave calmer and more focused"
   - "Simple practices people can use at their desks"
 who_for: "HR and wellbeing leads, team managers and community groups who want a calm, non-clinical session for staff or members."
 cta_label: "Ask about a workshop"
