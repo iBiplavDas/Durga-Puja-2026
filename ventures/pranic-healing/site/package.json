@@ -3,12 +3,15 @@
   "private": true,
   "type": "module",
   "version": "0.1.0",
-  "engines": { "node": ">=22.12" },
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
     "dev": "astro dev",
     "dev:fixtures": "CONTENT_SOURCE=fixtures astro dev",
     "build": "astro check && astro build",
     "build:fixtures": "CONTENT_SOURCE=fixtures astro check && CONTENT_SOURCE=fixtures astro build",
+    "build:pages": "DEPLOY_TARGET=pages astro check && DEPLOY_TARGET=pages astro build && node scripts/rewrite-base.mjs dist-pages /healing https://pujoparikramaguide.in",
     "placeholders": "node scripts/placeholders.mjs",
     "test": "node --test --experimental-strip-types --no-warnings tests/*.test.ts",
     "preview": "astro preview"

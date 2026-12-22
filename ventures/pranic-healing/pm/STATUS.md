@@ -49,3 +49,10 @@
 2. Founder clears Gate 0: IIS written OK, UK Art. 27 rep, legal review (terms, disclaimer, US disclosure, privacy; GTM-loader-before-consent question).
 3. Create accounts per `docs/02` (Cloudflare Pages, Cal.com, PayPal, Brevo, Tally, Make, GTM/GA4/Ads), publish a test GTM container, then compliance round 2 + QA consent checks 3–4.
 4. Deploy with `STRICT_PLACEHOLDERS=1`; import `marketing/paid/google-ads-editor.csv` with campaigns Paused; enable after round 2 passes.
+
+## Hosting (interim)
+
+| Date | Decision | Detail |
+| --- | --- | --- |
+| 2026-12-22 | Founder: host on the Durga domain subfolder for now | `https://pujoparikramaguide.in/healing/`, built by the Durga deploy workflow (`npm run build:pages` → `app/healing/`), only from the default branch. Preview mode: noindex on every page, banner, forms closed, no tracking. Durga service worker bypasses `/healing/` (v62) so it never caches or replaces the app shell. |
+| 2026-12-22 | Private claude.ai preview | https://claude.ai/artifact/LoBaFy2oainYV3ydAxwRem (owner-only) |

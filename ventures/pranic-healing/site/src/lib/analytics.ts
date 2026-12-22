@@ -53,7 +53,7 @@ function loadScript(src: string) {
   const s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s);
 }
 function loadGated(c: Consent | null) {
-  if (!c) return;
+  if (!c || document.body?.dataset.preview) return; // preview builds never load third-party tags
   // Compliance-01 I-5: withdrawing analytics consent stops a Clarity session that is already running.
   if (!c.analytics && typeof window.clarity === 'function') (window.clarity as (...a: unknown[]) => void)('consent', false);
   if (FEATURES.clarity && c.analytics && ANALYTICS.CLARITY_ID && !window.clarity) loadScript(`https://www.clarity.ms/tag/${ANALYTICS.CLARITY_ID}`);
@@ -149,6 +149,11 @@ function initForms(attr: Attr) {
     }
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (form.dataset.preview) { // preview: forms are switched off
+        const s = form.querySelector<HTMLElement>('[data-form-status]');
+        if (s) s.textContent = 'Preview — sign-ups and bookings are not open yet.';
+        return;
+      }
       set('lead_market', leadMarket());
       const status = form.querySelector<HTMLElement>('[data-form-status]');
       form.querySelectorAll<HTMLElement>('[data-error-for]').forEach((el) => { el.textContent = ''; });

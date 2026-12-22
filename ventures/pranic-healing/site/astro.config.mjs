@@ -8,7 +8,9 @@ import { pageRoute, isForcedNoindex } from './src/lib/routes.ts';
 
 // Single canonical origin: SITE_URL env, else https://<DOMAIN from founder.json>, else example.com (blocked by STRICT_PLACEHOLDERS).
 const founder = JSON.parse(fs.readFileSync(new URL('./src/config/founder.json', import.meta.url), 'utf8'));
-const site = (process.env.SITE_URL || (founder.DOMAIN ? `https://${founder.DOMAIN}` : 'https://example.com')).replace(/\/$/, '');
+// DEPLOY_TARGET=pages: preview on GitHub Pages under https://pujoparikramaguide.in/healing/ (no sitemap, see README).
+const pages = process.env.DEPLOY_TARGET === 'pages';
+const site = pages ? (process.env.PAGES_SITE_URL || 'https://pujoparikramaguide.in').replace(/\/$/, '') : (process.env.SITE_URL || (founder.DOMAIN ? `https://${founder.DOMAIN}` : 'https://example.com')).replace(/\/$/, '');
 
 // Pages whose frontmatter sets `noindex: true` are left out of the sitemap too.
 const root = process.env.CONTENT_SOURCE === 'fixtures' ? './fixtures/content' : './src/content';
@@ -24,10 +26,11 @@ const noindexPaths = new Set(
 
 export default defineConfig({
   site,
+  ...(pages ? { base: '/healing', outDir: './dist-pages' } : {}),
   output: 'static',
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'auto' },
-  integrations: [
+  integrations: pages ? [] : [
     sitemap({ filter: (page) => { const p = new URL(page).pathname; return !isForcedNoindex(p) && !noindexPaths.has(p); } }),
   ],
   // Cast: @tailwindcss/vite types resolve against a newer top-level vite than the one astro bundles.

@@ -105,6 +105,17 @@ jobs:
       - name: Team dashboard (/kit/dashboard/)
         # Live numbers behind a private key (supabase/migrations/*_dashboard.sql, docs/product/ANALYTICS.md).
         run: mkdir -p app/kit/dashboard && cp marketing/dashboard/index.html marketing/dashboard/dashboard.js app/kit/dashboard/
+      - name: Healing practice preview (/healing/)
+        # A separate static site (ventures/pranic-healing/site, Astro) served from a subfolder until it gets its own
+        # domain. Preview mode: every page is noindex and forms are closed. Never blocks the app deploy.
+        continue-on-error: true
+        working-directory: ventures/pranic-healing/site
+        run: |
+          npm ci
+          npm run build:pages
+          rm -rf "$GITHUB_WORKSPACE/app/healing"
+          cp -r dist-pages "$GITHUB_WORKSPACE/app/healing"
+          echo "healing preview: $(find "$GITHUB_WORKSPACE/app/healing" -name index.html | wc -l) pages"
       - name: Daily reels and footage catalogue (/kit/reels/)
         # Rendered by reels-factory / footage-scan (marketing/footage/). Yesterday to 6 days ahead are kept (review ahead); a newer
         # render of a date replaces the older one. Never blocks the app deploy.

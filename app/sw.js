@@ -3,7 +3,7 @@
  * - App shell: stale-while-revalidate.
  * - Map tiles and community thumbnails/photos: cache-first, size-capped. This also saves backend egress.
  * - Community API calls (auth, REST, uploads) are never cached. */
-const VERSION = 'pp-2026-v61';
+const VERSION = 'pp-2026-v62';
 const SHELL = ['./', 'index.html', 'styles.css', 'fonts/inter-latin-wght.woff2', 'fonts/fraunces-latin-wght.woff2', 'fonts/tiro-bangla-bengali-400.woff2', 'app.js', 'core.js', 'i18n.js', 'config.js', 'state.js', 'ui.js',
   'community.js', 'media.js', 'actions.js', 'sheets.js', 'filters.js', 'pickers.js', 'growth.js', 'radio.js', 'radioCard.js', 'i18n_hi.js', 'data/music.json', 'img/hero-1.jpg', 'footfall.js', 'foodinfo.js', 'analytics.js', 'errors.js', 'livecount.js', 'photos.js', 'celebrate.js', 'badges.js', 'car.js', 'credits.js', 'sync.js', 'offers.js', 'passes.js', 'suggest.js', 'reels.js', 'sfx.js', 'img/tiles/dhak-icon.jpg', 'audio/dhak_hit.mp3', 'audio/shankh.mp3', 'views/home.js', 'views/explore.js', 'views/plan.js',
   'views/moments.js', 'views/me.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'data/guide.json'];
@@ -67,6 +67,7 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== location.origin) return isTile(url) ? cacheFirst(e, TILE_CACHE, TILE_MAX) : undefined;
 
   if (url.pathname.includes('/kit/')) return;   // the team's content kit: always from the network
+  if (url.pathname.includes('/healing/')) return;   // a separate site in a subfolder: never cached, never stored as the app shell
   if (url.pathname.includes('/audio/') && req.headers.has('range')) return;   // <audio> streams in byte ranges; the Cache API can't store 206s
   const fresh = url.pathname.match(/\/data\/(guide|reels)\.json$/);   // the guide and the Pujo Reels feed change during the festival
   if (fresh) {

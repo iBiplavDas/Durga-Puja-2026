@@ -2,10 +2,11 @@
 // Cal.com booking. Loads the calendar only on user interaction (functional; docs/05 §1). Link fallback works without JS.
 import { CHECKOUT, CURRENCIES, isConfigured } from '../config/commerce';
 import type { OfferId } from '../config/ids';
+import { PREVIEW } from '../lib/site';
 interface Props { offer: Extract<OfferId, 'discovery-call' | 'intro-session' | 'standard-session'> }
 const { offer } = Astro.props;
 const links = CURRENCIES.map((c) => ({ c, url: CHECKOUT[offer][c]?.url ?? '' }));
-const configured = links.every((l) => isConfigured(l.url));
+const configured = !PREVIEW && links.every((l) => isConfigured(l.url));
 const cta = offer === 'discovery-call' ? 'book_discovery' : offer === 'intro-session' ? 'book_intro' : 'book_standard';
 ---
 <div class="panel" data-booking data-offer-id={offer} id="booking">
@@ -21,10 +22,16 @@ const cta = offer === 'discovery-call' ? 'book_discovery' : offer === 'intro-ses
         </div>
       </>
     ) : (
+      PREVIEW ? (
+      <div class="notice" role="note" id="preview-note">
+        <p><strong>Preview — opening soon. Bookings are not open yet.</strong> This site is a preview; calls, sessions and payments open shortly. Please check back soon.</p>
+      </div>
+      ) : (
       <div class="notice" role="note">
         <p><strong>Online booking is being set up.</strong> In the meantime, please <a href="/contact/" data-cta-id="contact_submit" data-cta-location="block">send a message</a> and we will offer you a time in your time zone.</p>
         <p class="small">SETUP: add the Cal.com event link for “{offer}” in <code>src/config/commerce.ts</code>.</p>
       </div>
+      )
     )}
   </div>
 </div>

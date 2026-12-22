@@ -3,11 +3,14 @@
 import { CHECKOUT, CURRENCIES, checkoutHref, isConfigured } from '../config/commerce';
 import type { CtaId, OfferId } from '../config/ids';
 import { rh } from '../lib/tokens';
+import { PREVIEW } from '../lib/site';
 interface Props { offer: OfferId; label: string; ctaId: CtaId; location: 'hero' | 'block' | 'sticky'; variant?: 'primary' | 'ghost' }
 const { offer, label, ctaId, location, variant = 'primary' } = Astro.props;
 const links = CURRENCIES.map((c) => {
   const co = CHECKOUT[offer][c];
   const configured = !!co && isConfigured(co.url);
+  // Preview: no live checkout; every pay/book link goes to /book/, which explains bookings are not open yet.
+  if (PREVIEW && co?.provider !== 'form') return { c, href: '/book/', checkout: undefined };
   return { c, href: checkoutHref(offer, c), checkout: configured && co.provider !== 'form' ? co.provider : undefined };
 });
 const same = links.every((l) => l.href === links[0].href);

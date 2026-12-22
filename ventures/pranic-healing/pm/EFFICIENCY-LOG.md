@@ -32,3 +32,4 @@ Kept by the project manager. One row per agent run. Score = criteria met ÷ crit
 | Tool calls vs budget | 230 of 530 budgeted across the 7 specialist packages (43%); 276 in all incl. scope and follow-ups |
 
 What worked: contracts (`04`, `05`) written before parallel work meant zero integration conflicts between copy, code, ads and CRM; resuming agents with context instead of new runs made fixes cheap. What to improve next round: send hand-offs to the copywriter before it starts (the SEO titles arrived mid-run), and give compliance a test GTM container so consent checks 3–4 can run.
+| 6b | web-developer (resume) | hosting | 3m 48s | cached | 14 | 4 / 4 | 0 | 0 | 100 | `/healing/` subfolder build with preview mode. PM re-ran the deploy step: 31 pages, all noindex, no GTM; crawl under `/healing/` found 0 errors and 0 requests outside the subfolder. |

@@ -3,6 +3,7 @@
 // Field names follow docs/05 §4–5 exactly.
 import type { FormId } from '../config/ids';
 import { rh, type TokenCtx } from '../lib/tokens';
+import { PREVIEW } from '../lib/site';
 interface Props { formId: FormId; heading: string; body?: string; submitLabel: string; eventId?: string; ctx: TokenCtx }
 const { formId, heading, body, submitLabel, eventId, ctx } = Astro.props;
 const anchor: Record<FormId, string> = { meditation_signup: 'register', audio_download: 'audio', contact: 'contact-form', workshop_enquiry: 'enquiry' };
@@ -18,7 +19,9 @@ const countries: [string, string][] = [['US', 'United States'], ['GB', 'United K
 <div class="panel" id={anchor[formId]}>
   <h2 set:html={rh(heading, ctx)} />
   {body && <p class="lead-in" set:html={rh(body, ctx)} />}
-  <form class="form" method="post" action="/api/lead" data-lead-form={formId} novalidate>
+  {PREVIEW && <p class="notice" role="note" id={p('preview-note')}><strong>Preview — opening soon.</strong> Sign-ups and bookings are not open yet, so this form is switched off.</p>}
+  {/* Preview (static GitHub Pages, no /api/lead): submit disabled; action points at a real static page so nothing can 404/405. */}
+  <form class="form" method={PREVIEW ? 'get' : 'post'} action={PREVIEW ? '/book/' : '/api/lead'} data-lead-form={formId} data-preview={PREVIEW ? '1' : undefined} novalidate>
     <input type="hidden" name="form_id" value={formId} />
     {eventId && <input type="hidden" name="event_id" value={eventId} />}
     {hidden.map((h) => <input type="hidden" name={h} value="" />)}
@@ -77,7 +80,7 @@ const countries: [string, string][] = [['US', 'United States'], ['GB', 'United K
     )}
     <label class="check" for={p('marketing_optin')}><input id={p('marketing_optin')} type="checkbox" name="marketing_optin" value="true" /> <span>Email me occasional news and meditation invitations (optional — you can unsubscribe at any time).</span></label>
     <p class="small">We use your details only to send what you asked for. See our <a href="/privacy/">privacy policy</a>. Please do not share medical details here.</p>
-    <div><button type="submit" class="btn" data-cta-id={ctaId} data-cta-location="block" set:html={rh(submitLabel, ctx)} /></div>
+    <div><button type="submit" class="btn" data-cta-id={ctaId} data-cta-location="block" disabled={PREVIEW} aria-describedby={PREVIEW ? p('preview-note') : undefined} set:html={rh(submitLabel, ctx)} /></div>
     <p class="small" data-form-status role="status" aria-live="polite"></p>
   </form>
 </div>

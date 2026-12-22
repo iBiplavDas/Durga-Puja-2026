@@ -2,7 +2,7 @@
 import { CURRENCIES, PRICES } from '../config/commerce.ts';
 import type { OfferId } from '../config/ids.ts';
 import { rt } from './tokens.ts';
-import { SITE_URL, absolute } from './site.ts';
+import { SITE_ROOT as SITE_URL, absolute } from './site.ts';
 
 type Json = Record<string, unknown>;
 const orgId = `${SITE_URL}/#organization`;
