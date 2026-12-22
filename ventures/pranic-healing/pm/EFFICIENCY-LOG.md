@@ -29,6 +29,6 @@ Kept by the project manager. One row per agent run. Score = criteria met ÷ crit
 | Compliance findings | 40 raised (3 blocker, 9 major, 28 minor); all owner-fixable ones closed in one parallel round; 1 blocker open on founder (UK Art. 27 rep) |
 | Rework loops | 0 full reruns; follow-ups were targeted resumes averaging ~1 min and ≤ 7 tool calls |
 | Charter violations | 0 (no git use, no writes outside ownership except QA's logged integration edits) |
-| Tool calls vs budget | 246 used of 590 budgeted (42%) |
+| Tool calls vs budget | 230 of 530 budgeted across the 7 specialist packages (43%); 276 in all incl. scope and follow-ups |
 
 What worked: contracts (`04`, `05`) written before parallel work meant zero integration conflicts between copy, code, ads and CRM; resuming agents with context instead of new runs made fixes cheap. What to improve next round: send hand-offs to the copywriter before it starts (the SEO titles arrived mid-run), and give compliance a test GTM container so consent checks 3–4 can run.
