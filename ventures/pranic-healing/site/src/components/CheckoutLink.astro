@@ -4,8 +4,8 @@ import { CHECKOUT, CURRENCIES, checkoutHref, isConfigured } from '../config/comm
 import type { CtaId, OfferId } from '../config/ids';
 import { rh } from '../lib/tokens';
 import { PREVIEW } from '../lib/site';
-interface Props { offer: OfferId; label: string; ctaId: CtaId; location: 'hero' | 'block' | 'sticky'; variant?: 'primary' | 'ghost' }
-const { offer, label, ctaId, location, variant = 'primary' } = Astro.props;
+interface Props { offer: OfferId; label: string; ctaId: CtaId; location: 'hero' | 'block' | 'sticky'; variant?: 'primary' | 'ghost'; block?: boolean }
+const { offer, label, ctaId, location, variant = 'primary', block = false } = Astro.props;
 const links = CURRENCIES.map((c) => {
   const co = CHECKOUT[offer][c];
   const configured = !!co && isConfigured(co.url);
@@ -14,7 +14,7 @@ const links = CURRENCIES.map((c) => {
   return { c, href: checkoutHref(offer, c), checkout: configured && co.provider !== 'form' ? co.provider : undefined };
 });
 const same = links.every((l) => l.href === links[0].href);
-const cls = variant === 'ghost' ? 'btn btn-ghost' : 'btn';
+const cls = ['btn', variant === 'ghost' && 'btn-ghost', block && 'btn-block', 'btn-arrow'].filter(Boolean).join(' ');
 // Compliance-01 H-4 / CRM `early_start`: programmes and membership need an express early-start request before payment.
 // The box has no name, so the choice is never submitted or pushed to the dataLayer; JS keeps the button disabled until ticked.
 const gated = offer.startsWith('programme-') || offer === 'membership';

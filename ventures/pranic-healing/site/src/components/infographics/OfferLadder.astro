@@ -1,0 +1,48 @@
+---
+// Infographic: offer ladder (blueprint §2, new request 1). Free call → intro → 6-week programme → membership.
+// Names, prices and one-line summaries come from offers content + config/commerce. Rungs rise left to right on desktop.
+import type { Offer } from '../../lib/content';
+import type { OfferId } from '../../config/ids';
+import { programmeRoute } from '../../lib/routes';
+import { rh, type TokenCtx } from '../../lib/tokens';
+import Price from '../Price.astro';
+import Icon, { type IconName } from '../ui/Icon.astro';
+interface Props { offers: Offer[]; ctx?: TokenCtx }
+const { offers, ctx = {} } = Astro.props;
+const ICON: Record<string, IconName> = { call: 'message', session: 'sofa', programme: 'calendar', membership: 'repeat' };
+const href = (o: Offer) => o.data.kind === 'programme' && o.data.slug ? '/programmes/' : o.id === 'discovery-call' ? '/book/' : o.id === 'membership' ? '/membership/' : '/sessions/';
+---
+<figure class="ig-ladder" aria-label="Ways to work together, from a free call to membership">
+  <ol style={`--n:${offers.length}`}>
+    {offers.map((o, i) => (
+      <li class="reveal" style={`--i:${i}`}>
+        <span class="step">Step {i + 1}</span>
+        <span class="ic"><Icon name={ICON[o.data.kind] ?? 'sparkle'} size={22} /></span>
+        <h3><a href={href(o)} data-cta-id="read_more" data-cta-location="block" data-offer-id={o.id} set:html={rh(o.data.kind === 'programme' ? '6-week programme' : o.data.name, ctx)} /></h3>
+        <p class="pr"><Price offer={o.id as OfferId} />{o.data.kind === 'programme' && <span class="u"> for 6 sessions</span>}</p>
+        <p class="ds" set:html={rh(o.data.summary, ctx)} />
+      </li>
+    ))}
+  </ol>
+</figure>
+<style>
+  .ig-ladder { margin: 0; }
+  ol { list-style: none; padding: 0; display: grid; gap: 1rem; }
+  li { position: relative; background: #fff; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 1.4rem; box-shadow: var(--shadow-sm);
+    border-top: 4px solid color-mix(in srgb, var(--ember-500) calc(25% + var(--i) * 25%), var(--marigold-300)); transition: box-shadow var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out); }
+  li:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .step { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-text); }
+  .ic { float: right; width: 2.5rem; height: 2.5rem; border-radius: var(--radius-md); background: var(--dawn-100); color: var(--ember-500); display: grid; place-items: center; }
+  h3 { font-size: 1.125rem; margin: .35rem 0 .5rem; }
+  h3 a { color: var(--text-strong); text-decoration: none; }
+  h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  h3 a:hover { color: var(--accent-text); }
+  .pr { font-family: var(--font-display); font-size: 1.75rem; font-weight: 600; letter-spacing: -0.02em; color: var(--text-strong); line-height: 1.1; }
+  .u { font-family: var(--font-text); font-size: .875rem; font-weight: 500; color: var(--text-muted); letter-spacing: 0; }
+  .ds { margin-top: .5rem; font-size: .875rem; color: var(--text-muted); line-height: 1.5; }
+  @media (min-width: 1000px) {
+    ol { grid-template-columns: repeat(var(--n, 4), 1fr); align-items: end; gap: 1.25rem; }
+    li { margin-top: calc((var(--n, 4) - 1 - var(--i)) * 1.75rem); }
+    li:not(:last-child)::before { content: ""; position: absolute; right: -1.05rem; top: 2.2rem; width: .8rem; height: .8rem; border-top: 2px solid var(--border-strong); border-right: 2px solid var(--border-strong); transform: rotate(45deg); }
+  }
+</style>

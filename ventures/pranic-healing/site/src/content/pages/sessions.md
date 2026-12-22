@@ -1,38 +1,82 @@
 ---
 template: standard
 seo:
-  title: "Distance healing sessions online, in your time zone"
-  description: "Free discovery call, 30-minute intro and 60-minute distance healing sessions on video, priced in USD or GBP and booked in your time zone."
+  title: Distance healing sessions online, in your time zone
+  description: Free discovery call, 30-minute intro and 60-minute distance healing sessions on video, priced in USD or GBP and booked in your time zone.
   og_image: og-default
 hero:
-  eyebrow: "One-to-one sessions"
-  h1: "Distance healing sessions, online"
+  eyebrow: One-to-one sessions
+  h1: Distance healing sessions, online
   subhead: "Gentle, no-touch pranic healing on Google Meet with {{HEALER_NAME}}. Try a 30-minute intro session for {{PRICE:intro-session}}, booked in your time zone."
-  image: hero-calm
-  primary_cta: { label: "Book your intro session", href: "#book", cta_id: book_intro, offer_id: intro-session }
-  secondary_cta: { label: "Book a free 15-min call", href: "/book/", cta_id: book_discovery, offer_id: discovery-call }
-  trust_line: "Same healer every session · Prices in your currency · Free call first if you like"
-blocks:
-  - type: offers
-    heading: "Choose your session"
-    intro: "All sessions run online. Prices show in your currency and you'll see every slot in your own time zone."
-    offer_ids: [discovery-call, intro-session, standard-session]
-  - type: steps
-    heading: "How booking works"
-    items:
-      - { title: "Pick a time", body: "Choose a slot that suits you. Times show in your own time zone." }
-      - { title: "Pay securely", body: "Pay by PayPal or card as a guest. We never see your card details." }
-      - { title: "Fill in a short form", body: "A quick intake form about how you're feeling and your current medical care." }
-      - { title: "Join on Google Meet", body: "Your link arrives by email, with a reminder before the session." }
-  - type: booking_embed
+  image: session-setup
+  primary_cta:
+    label: Book your intro session
+    href: "#book"
+    cta_id: book_intro
     offer_id: intro-session
-  - type: text
-    heading: "Want regular sessions?"
-    body: "If you'd like to meet weekly, a six-week programme gives you six full sessions at a lower price per session, plus a short daily practice between them. See the four programmes at /programmes/ or talk it through on a free call."
-  - type: faq
-    heading: "Questions about sessions"
-    category: sessions
-  - type: disclaimer_note
+  trust_line: Same healer every session · Prices in your currency · Free call first if you like
+  secondary_link:
+    label: Or start with a free 15-min call
+    href: /book/
+    cta_id: book_discovery
+    offer_id: discovery-call
+blocks:
+- type: offers
+  heading: Choose your session
+  intro: All sessions run online. Prices show in your currency and you'll see every slot in your own time zone.
+  offer_ids:
+  - discovery-call
+  - intro-session
+  - standard-session
+  offer_ctas:
+  - label: Book a free 15-min call
+    href: /book/
+    cta_id: book_discovery
+    offer_id: discovery-call
+  - label: Book your intro session
+    href: "#book"
+    cta_id: book_intro
+    offer_id: intro-session
+  - label: Book a 60-min session
+    href: "#book"
+    cta_id: book_standard
+    offer_id: standard-session
+- type: infographic
+  key: session-steps
+  heading: How a session works
+- type: booking_embed
+  offer_id: intro-session
+  offer_ids:
+  - intro-session
+  - standard-session
+  - discovery-call
+- type: infographic
+  key: after-you-book
+  heading: After you book
+- type: infographic
+  key: programme-value
+  heading: Want regular sessions?
+  caption: A six-week programme works out cheaper per session than booking single sessions, and adds a daily practice and email check-ins.
+  cta:
+    label: Compare programmes
+    href: /programmes/
+    cta_id: read_more
+- type: infographic
+  key: time-zones
+  heading: Sessions at times that suit the US and UK
+  variant: compact
+- type: faq
+  heading: Questions about sessions
+  category: sessions
+- type: cta
+  heading: Your first 30 minutes
+  body: A gentle, no-touch intro session on Google Meet, booked in your time zone. Reschedule free up to 24 hours before.
+  cta:
+    label: Book your intro session
+    href: "#book"
+    cta_id: book_intro
+    offer_id: intro-session
+- type: disclaimer_note
 founder_confirm: []
 ---
 ## Video or distance: which is right for you?

@@ -1,7 +1,7 @@
 // Implemented verbatim from docs/04-content-contract.md §3. Do not edit without a PM-approved contract change.
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { PAGE_IDS, OFFER_IDS, CTA_IDS, FORM_IDS, IMAGE_KEYS, FAQ_CATEGORIES } from './config/ids';
+import { OFFER_IDS, CTA_IDS, FORM_IDS, IMAGE_KEYS, FAQ_CATEGORIES, INFOGRAPHIC_KEYS, TRUST_VARIANTS } from './config/ids';
 
 const ROOT = process.env.CONTENT_SOURCE === 'fixtures' ? './fixtures/content' : './src/content';
 const md = (dir: string) => glob({ pattern: '**/[^_]*.md', base: `${ROOT}/${dir}` });
@@ -12,21 +12,36 @@ const cta = z.object({
   cta_id: z.enum(CTA_IDS),
   offer_id: z.enum(OFFER_IDS).optional(),
 });
+// design-02: text links (hero secondary_link, split/offers/infographic links) allow longer labels than buttons.
+const link = cta.extend({ label: z.string().max(60) });
 const item = z.object({ title: z.string().max(40), body: z.string().max(220) });
 
 const block = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('text'), heading: z.string().max(70).optional(), body: z.string().max(2000) }),
+  z.object({ type: z.literal('text'), heading: z.string().max(70).optional(), body: z.string().max(2000),
+    bullets: z.array(z.string().max(120)).max(6).optional(), cta: cta.optional() }),          // design-02: bullets, cta
   z.object({ type: z.literal('outcomes'), heading: z.string().max(70),
-    items: z.array(item.extend({ icon: z.enum(['calm','sleep','heart','clarity','spirit','shield']).optional() })).min(2).max(6) }),
+    items: z.array(item.extend({ icon: z.enum(['calm','sleep','heart','clarity','spirit','shield']).optional() })).min(2).max(6),
+    variant: z.enum(['cards','grid4','four']).optional() }),                                   // design-02: P7 grid4, four-outcomes
   z.object({ type: z.literal('steps'), heading: z.string().max(70), items: z.array(item).min(2).max(5) }),
   z.object({ type: z.literal('offers'), heading: z.string().max(70), intro: z.string().max(240).optional(),
-    offer_ids: z.array(z.enum(OFFER_IDS)).min(1) }),
+    offer_ids: z.array(z.enum(OFFER_IDS)).min(1),
+    variant: z.enum(['cards','compact']).optional(),                                          // design-02: compact = pricing table
+    offer_ctas: z.array(cta).max(6).optional(), link: link.optional() }),                     // per-offer CTA (matched by offer_id), text link under
   z.object({ type: z.literal('faq'), heading: z.string().max(70),
     category: z.enum(FAQ_CATEGORIES).optional(), faq_ids: z.array(z.string()).optional() }),   // neither = all
   z.object({ type: z.literal('lead_form'), form_id: z.enum(FORM_IDS), heading: z.string().max(70),
     body: z.string().max(300).optional(), submit_label: z.string().max(28) }),
   z.object({ type: z.literal('next_event'), heading: z.string().max(70), body: z.string().max(300).optional() }),
-  z.object({ type: z.literal('booking_embed'), offer_id: z.enum(['discovery-call','intro-session','standard-session']) }),
+  z.object({ type: z.literal('booking_embed'), offer_id: z.enum(['discovery-call','intro-session','standard-session']),
+    offer_ids: z.array(z.enum(['discovery-call','intro-session','standard-session'])).max(3).optional(),   // design-02: tabs (first = default)
+    aside_heading: z.string().max(70).optional(), aside_bullets: z.array(z.string().max(120)).max(6).optional(),
+    aside_meta: z.string().max(80).optional() }),
+  z.object({ type: z.literal('trust_strip'), variant: z.enum(TRUST_VARIANTS).default('default') }),         // design-02 P2
+  z.object({ type: z.literal('infographic'), key: z.enum(INFOGRAPHIC_KEYS), heading: z.string().max(70),    // design-02 P3
+    caption: z.string().max(240).optional(), variant: z.enum(['full','compact','programme']).optional(), cta: link.optional() }),
+  z.object({ type: z.literal('split'), heading: z.string().max(70), body: z.string().max(600).optional(),    // design-02 P4
+    bullets: z.array(z.string().max(120)).max(5).default([]), image: z.enum(IMAGE_KEYS), side: z.enum(['left','right']).default('right'),
+    cta: cta.optional(), link: link.optional() }),
   z.object({ type: z.literal('healer'), heading: z.string().max(70), body: z.string().max(1200) }),
   z.object({ type: z.literal('testimonials'), heading: z.string().max(70) }),      // renders nothing unless features.testimonials
   z.object({ type: z.literal('cta'), heading: z.string().max(70), body: z.string().max(300).optional(), cta }),
@@ -49,6 +64,8 @@ const pages = defineCollection({ loader: md('pages'), schema: z.object({
     primary_cta: cta.optional(),
     secondary_cta: cta.optional(),
     trust_line: z.string().max(120).optional(),
+    risk_line: z.string().max(120).optional(),                                                // design-02 P1
+    secondary_link: link.optional(),                                                           // design-02 P1: text link
   }),
   blocks: z.array(block).default([]),                       // rendered in order, then the markdown body
   summary: z.string().max(300).optional(),                 // disclaimer page: text reused by `disclaimer_note`
@@ -70,6 +87,7 @@ const offers = defineCollection({ loader: md('offers'), schema: z.object({
   cta_label: z.string().max(32),
   order: z.number().int(),
   featured: z.boolean().default(false),
+  tag: z.string().max(24).optional(),                                                     // design-02 P5: "Best first step", "Free"
   visible: z.boolean().default(true),
   image: z.enum(IMAGE_KEYS).optional(),
   seo: z.object({ title: z.string().min(20).max(60), description: z.string().min(70).max(155) }).optional(),

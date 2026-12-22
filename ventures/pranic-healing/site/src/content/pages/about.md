@@ -21,7 +21,7 @@ blocks:
       - { title: "The same healer, every time", body: "You'll always work with me. I keep notes so each session builds on the last.", icon: heart }
       - { title: "Clear and honest", body: "Prices up front, in your currency. No pressure to buy more than you need.", icon: clarity }
       - { title: "Safe practice", body: "An intake form before your first session, and sessions that always sit alongside medical care.", icon: shield }
-      - { title: "Your time zone", body: "UK afternoons and evenings, US mornings and evenings, all shown in your local time.", icon: calm }
+      - { title: "Your time zone", body: "UK afternoons, and US mornings and evenings, all shown in your local time.", icon: calm }
   - type: text
     heading: "What I won't do"
     body: "I won't ask you to stop any medicine or skip a doctor's appointment. I won't promise outcomes I can't stand behind. And I won't share anything you tell me without your permission. Pranic healing is a wellbeing practice, and I'm proud to offer it that way."

@@ -16,6 +16,7 @@ who_for: "Anyone curious about pranic healing who would like to meet {{HEALER_FI
 cta_label: "Book a free 15-min call"
 order: 1
 featured: false
+tag: "Free"
 founder_confirm: []
 ---
 The discovery call is a short, friendly conversation. You tell {{HEALER_FIRST_NAME}} what's been weighing on you, and you hear how a session works, what it feels like and what it costs. There is no healing on this call and nothing to prepare.

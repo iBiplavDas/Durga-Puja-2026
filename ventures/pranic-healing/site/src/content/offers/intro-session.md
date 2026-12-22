@@ -16,6 +16,7 @@ who_for: "First-timers who want to try a session before choosing a programme. Id
 cta_label: "Book your intro session"
 order: 2
 featured: true
+tag: "Best first step"
 founder_confirm: []
 ---
 Your intro session costs {{PRICE:intro-session}} and runs on Google Meet. Keep your camera on for the check-in, then sit or lie down somewhere quiet while {{HEALER_FIRST_NAME}} works. Most people simply feel relaxed. Some notice warmth, tingling or a sense of lightness.

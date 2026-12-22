@@ -1,0 +1,79 @@
+---
+// Infographic: the 6-week programme journey. Expects the programmes page steps block (5 items:
+// free call · sign up · six weekly sessions · daily practice · plan for after). Weeks render as a 6-cell band
+// with the daily practice running underneath. Falls back to a plain stepper for any other item count.
+import Icon from '../ui/Icon.astro';
+import Steps from '../ui/Steps.astro';
+import { rh, type TokenCtx } from '../../lib/tokens';
+interface Props { items?: { title: string; body: string }[]; weeks?: string[]; ctx?: TokenCtx }
+const { items = [], weeks, ctx = {} } = Astro.props;
+const ok = items.length === 5;
+const wk = weeks?.length ? weeks.slice(0, 6) : !ok ? ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6'] : undefined;
+const [call, signup, weekly, daily, after] = items;
+---
+{wk ? (
+  <figure class="ig-weeks" aria-label="Your six weeks">
+    <ol class="path">{wk.map((w, i) => <li class="reveal"><span class="wn">Week {i + 1}</span><span class="wt" set:html={rh(w, ctx)} /></li>)}</ol>
+    <div class="rails">
+      <p class="rail rail-daily"><Icon name="sun" size={18} /> Daily 10-min practice</p>
+      <p class="rail rail-email"><Icon name="mail" size={18} /> Email check-in between sessions</p>
+    </div>
+  </figure>
+) : ok ? (
+  <figure class="ig-journey" aria-label="The six-week programme journey">
+    <ol class="phases">
+      <li class="phase pre reveal"><span class="pin"><Icon name="message" size={22} /></span><span class="tag">Before</span><h3 set:html={rh(call.title, ctx)} /><p set:html={rh(call.body, ctx)} /></li>
+      <li class="phase pre reveal"><span class="pin"><Icon name="calendar" size={22} /></span><span class="tag">Before</span><h3 set:html={rh(signup.title, ctx)} /><p set:html={rh(signup.body, ctx)} /></li>
+      <li class="phase core reveal">
+        <span class="tag">Weeks 1–6</span>
+        <h3 set:html={rh(weekly.title, ctx)} /><p set:html={rh(weekly.body, ctx)} />
+        <div class="weeks" aria-hidden="true">{[1, 2, 3, 4, 5, 6].map((w) => <span class="wk"><b>W{w}</b><Icon name="video" size={16} /></span>)}</div>
+        <div class="daily"><span class="daily-bar" aria-hidden="true"></span><div><h4 set:html={rh(daily.title, ctx)} /><p set:html={rh(daily.body, ctx)} /></div></div>
+      </li>
+      <li class="phase post reveal"><span class="pin"><Icon name="sunrise" size={22} /></span><span class="tag">After</span><h3 set:html={rh(after.title, ctx)} /><p set:html={rh(after.body, ctx)} /></li>
+    </ol>
+  </figure>
+) : <Steps items={items} ctx={ctx} />}
+<style>
+  .ig-weeks { margin: 0; }
+  .path { list-style: none; padding: 0; display: grid; gap: .75rem; position: relative; }
+  .path li { position: relative; background: #fff; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 1rem 1.1rem 1rem 3.75rem; box-shadow: var(--shadow-sm); min-height: 4rem; display: grid; align-content: center; }
+  .path li::before { content: ""; position: absolute; left: 1.1rem; top: 50%; width: 1.6rem; height: 1.6rem; transform: translateY(-50%); border-radius: 50%; background: var(--midnight-900); box-shadow: inset 0 0 0 5px var(--marigold-400); }
+  .path li:last-child::before { background: var(--ember-500); }
+  .wn { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-text); }
+  .wt { font-family: var(--font-display); font-weight: 600; font-size: 1.0625rem; color: var(--text-strong); line-height: 1.25; }
+  .rails { display: grid; gap: .6rem; margin-top: 1rem; }
+  .rail { display: flex; align-items: center; gap: .6rem; margin: 0; padding: .7rem 1rem; border-radius: var(--radius-md); font-size: .9375rem; font-weight: 650; }
+  .rail.rail-daily { background: var(--dawn-100); color: var(--ember-700); }
+  .rail.rail-email { background: var(--surface-tint); color: var(--indigo-700); }
+  @media (min-width: 900px) {
+    .path { grid-template-columns: repeat(6, 1fr); gap: 0; }
+    .path::before { content: ""; position: absolute; left: 8%; right: 8%; top: 1.5rem; height: 3px; background: linear-gradient(90deg, var(--marigold-400), var(--ember-500)); border-radius: 3px; }
+    .path li { background: none; border: 0; box-shadow: none; padding: 3.25rem .5rem 0; text-align: center; align-content: start; }
+    .path li::before { left: 50%; top: 1.5rem; transform: translate(-50%, -50%); }
+  }
+  .ig-journey { margin: 0; }
+  .phases { list-style: none; padding: 0; display: grid; gap: 1rem; }
+  .phase { position: relative; background: #fff; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow-sm); }
+  .pin { width: 2.75rem; height: 2.75rem; border-radius: var(--radius-md); background: var(--surface-tint); color: var(--indigo-600); display: grid; place-items: center; margin-bottom: .85rem; }
+  .tag { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-text); margin-bottom: .35rem; }
+  h3 { font-size: 1.125rem; margin-bottom: .3rem; }
+  h4 { font-size: 1rem; margin-bottom: .2rem; color: #fff; }
+  p { color: var(--text-muted); font-size: .9375rem; }
+  .core { background: var(--midnight-900); border-color: var(--midnight-900); color: var(--text-on-dark); }
+  .core h3 { color: #fff; }
+  .core p { color: var(--text-on-dark); }
+  .core .tag { color: var(--marigold-300); }
+  .weeks { display: grid; grid-template-columns: repeat(6, 1fr); gap: .4rem; margin-top: 1.25rem; }
+  .wk { display: grid; justify-items: center; gap: .25rem; padding: .6rem 0; border-radius: var(--radius-sm); background: rgb(255 255 255 / .08); color: var(--marigold-300); font-size: .8125rem; }
+  .wk b { color: #fff; font-weight: 700; }
+  .daily { display: grid; gap: .75rem; margin-top: 1rem; }
+  .daily-bar { height: 6px; border-radius: 6px; background: repeating-linear-gradient(90deg, var(--marigold-400) 0 10px, transparent 10px 16px); }
+  .post { background: var(--surface-dawn); border-color: transparent; }
+  .post .pin { background: #fff; color: var(--ember-500); }
+  @media (min-width: 1000px) {
+    .phases { grid-template-columns: 1fr 1fr 2.4fr 1fr; align-items: stretch; }
+    .phase:not(:last-child)::after { content: ""; position: absolute; right: -.85rem; top: 50%; width: .7rem; height: .7rem; border-top: 2px solid var(--border-strong);
+      border-right: 2px solid var(--border-strong); transform: translateY(-50%) rotate(45deg); }
+  }
+</style>

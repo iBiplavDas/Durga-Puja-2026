@@ -10,7 +10,11 @@ export const CTA_IDS = ['book_discovery','book_intro','book_standard','join_medi
   'join_membership','buy_programme','workshop_enquiry','contact_submit','whatsapp','read_more'] as const;
 export const FORM_IDS = ['meditation_signup','audio_download','contact','workshop_enquiry'] as const;
 export const IMAGE_KEYS = ['healer-portrait','hero-calm','meditation-group','workshop-team','programme-calm-sleep',
-  'programme-relationships','programme-clarity','programme-meditation','og-default'] as const;
+  'programme-relationships','programme-clarity','programme-meditation','og-default',
+  'lp-stress-hero','diaspora-call','session-setup'] as const;   // design-02: last three added (CRO blueprint G1)
+// design-02: infographic block keys (CRO blueprint §2)
+export const INFOGRAPHIC_KEYS = ['session-steps','programme-journey','four-outcomes','time-zones','after-you-book','offer-ladder','programme-value'] as const;
+export const TRUST_VARIANTS = ['default','diaspora','programme'] as const;
 export const FAQ_CATEGORIES = ['general','sessions','booking-payment','programmes','membership','safety','workshops'] as const;
 
 export type PageId = (typeof PAGE_IDS)[number];
@@ -18,4 +22,5 @@ export type OfferId = (typeof OFFER_IDS)[number];
 export type CtaId = (typeof CTA_IDS)[number];
 export type FormId = (typeof FORM_IDS)[number];
 export type ImageKey = (typeof IMAGE_KEYS)[number];
+export type InfographicKey = (typeof INFOGRAPHIC_KEYS)[number];
 export type FaqCategory = (typeof FAQ_CATEGORIES)[number];

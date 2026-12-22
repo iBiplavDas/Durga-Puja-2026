@@ -1,0 +1,16 @@
+---
+// Button / link-button. Variants: primary (ember CTA) · secondary (midnight) · ghost (outline) · link · inverse (marigold, on dark).
+// Sizes: sm (44px) · md (48px) · lg (56px). `arrow` adds the trailing arrow; `icon` puts a leading icon.
+import Icon, { type IconName } from './Icon.astro';
+interface Props {
+  href?: string; type?: 'button' | 'submit'; variant?: 'primary' | 'secondary' | 'ghost' | 'link' | 'inverse'; size?: 'sm' | 'md' | 'lg';
+  arrow?: boolean; icon?: IconName; block?: boolean; disabled?: boolean; class?: string; [key: string]: unknown;
+}
+const { href, type = 'button', variant = 'primary', size = 'md', arrow = false, icon, block = false, disabled = false, class: extra, ...rest } = Astro.props;
+const cls = ['btn', variant !== 'primary' && `btn-${variant}`, size !== 'md' && `btn-${size}`, arrow && 'btn-arrow', block && 'btn-block', extra].filter(Boolean).join(' ');
+---
+{href ? (
+  <a href={disabled ? undefined : href} class={cls} aria-disabled={disabled ? 'true' : undefined} {...rest}>{icon && <Icon name={icon} />}<slot /></a>
+) : (
+  <button type={type} class={cls} disabled={disabled} {...rest}>{icon && <Icon name={icon} />}<slot /></button>
+)}

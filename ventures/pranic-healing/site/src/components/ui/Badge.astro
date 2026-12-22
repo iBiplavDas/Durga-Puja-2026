@@ -1,0 +1,7 @@
+---
+// Badge: neutral (indigo tint) · accent (marigold) · dark · success · outline. Never use for popularity claims.
+import Icon, { type IconName } from './Icon.astro';
+interface Props { tone?: 'neutral' | 'accent' | 'dark' | 'success' | 'outline'; icon?: IconName; class?: string }
+const { tone = 'neutral', icon, class: extra } = Astro.props;
+---
+<span class:list={['badge', tone !== 'neutral' && `badge-${tone}`, extra]}>{icon && <Icon name={icon} />}<slot /></span>

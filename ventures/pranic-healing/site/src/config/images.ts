@@ -22,4 +22,8 @@ export const IMAGES: Record<ImageKey, { src: ImageMetadata; alt: string }> = {
   'programme-clarity': { src: clarity, alt: 'Abstract morning tones in pale gold and green' },
   'programme-meditation': { src: meditation, alt: 'Abstract quiet tones in lavender and sage' },
   'og-default': { src: ogDefault, alt: 'Deep green and sand abstract background' },
+  // design-02: new keys are served by src/assets/photos (photoForKey); these placeholders are a type-safe fallback only.
+  'lp-stress-hero': { src: heroCalm, alt: 'Soft abstract background' },
+  'diaspora-call': { src: heroCalm, alt: 'Soft abstract background' },
+  'session-setup': { src: heroCalm, alt: 'Soft abstract background' },
 };

@@ -1,0 +1,15 @@
+---
+// G3 sticky mobile CTA bar (≤ 768px): 1-line context + the page's primary CTA. Appears once the hero CTA leaves the
+// viewport, hides while the page's booking panel / form is in view and while the cookie banner is open (CSS).
+import CtaLink, { type Cta } from '../CtaLink.astro';
+import { rh, type TokenCtx } from '../../lib/tokens';
+interface Props { cta: Cta; note?: string; ctx?: TokenCtx }
+const { cta, note, ctx = {} } = Astro.props;
+---
+<div class="sticky-cta" data-hidden="true">{note && <span class="sticky-note" set:html={rh(note, ctx)} />}<CtaLink cta={cta} location="sticky" arrow ctx={ctx} /></div>
+<script is:inline>(function(){var bar=document.querySelector('.sticky-cta');if(!bar||!('IntersectionObserver' in window)){if(bar)bar.dataset.hidden='false';return;}
+var hero=document.querySelector('[data-hero-cta]'),heroOut=!hero,inZone=0;
+function set(){bar.dataset.hidden=(heroOut&&inZone===0)?'false':'true';}
+if(hero)new IntersectionObserver(function(e){heroOut=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;set();}).observe(hero);
+var vis=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)vis.add(x.target);else vis.delete(x.target);});inZone=vis.size;set();});
+document.querySelectorAll('#booking, .lead-form, #join').forEach(function(z){io.observe(z);});set();})();</script>

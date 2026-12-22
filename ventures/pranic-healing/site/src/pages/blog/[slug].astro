@@ -3,7 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import { Image, getImage } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import { getSiteContent, type Post } from '../../lib/content';
-import { IMAGES } from '../../config/images';
+import { photoForKey } from '../../assets/photos';
 import { blogRoute } from '../../lib/routes';
 import { rh, rt, rhHtml } from '../../lib/tokens';
 import { absolute } from '../../lib/site';
@@ -18,7 +18,7 @@ const { post } = Astro.props as { post: Post };
 const { ctx } = await getSiteContent();
 const d = post.data;
 const path = blogRoute(post.id);
-const img = d.image ? IMAGES[d.image] : undefined;
+const img = d.image ? photoForKey(d.image) : undefined;
 const imgUrl = img ? absolute((await getImage({ src: img.src, width: 1200, format: 'jpg' })).src) : undefined;
 const CTAS = {
   book_discovery: { label: 'Book a free discovery call', href: '/book/', text: 'A relaxed 15-minute call to talk through what you would like support with.' },

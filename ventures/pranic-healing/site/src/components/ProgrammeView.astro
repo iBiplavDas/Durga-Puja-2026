@@ -1,10 +1,19 @@
 ---
-// /programmes/<slug>/ — a programme offer rendered as a track page.
+// /programmes/<slug>/ — programme track template (CRO blueprint §3 "Programme track template").
+// The markdown body is split by its `##` sections: "Week by week" → disclosure under the journey graphic (week titles feed
+// the graphic), "Important" → the disclaimer note, duplicate "Who this programme is for" / "How sessions work" are replaced
+// by the cards and the session-steps graphic; any other section renders as prose.
 import Layout from '../layouts/Layout.astro';
 import Hero from './Hero.astro';
 import Price from './Price.astro';
 import CheckoutLink from './CheckoutLink.astro';
 import FaqList from './FaqList.astro';
+import Icon from './ui/Icon.astro';
+import TrustStrip from './ui/TrustStrip.astro';
+import ProgrammeJourney from './infographics/ProgrammeJourney.astro';
+import SessionSteps from './infographics/SessionSteps.astro';
+import ProgrammeValue from './infographics/ProgrammeValue.astro';
+import AfterYouBook from './infographics/AfterYouBook.astro';
 import { getSiteContent, type Offer } from '../lib/content';
 import type { OfferId } from '../config/ids';
 import { rh, rt, rhHtml } from '../lib/tokens';
@@ -22,33 +31,83 @@ const seo = d.seo!;
 const jsonld = [service({ id, name: d.name, summary: d.summary, url: path }),
   breadcrumbs([{ name: 'Home', url: '/' }, { name: 'Programmes', url: '/programmes/' }, { name: d.name, url: path }])];
 const body = offer.rendered?.html ? rhHtml(offer.rendered.html, ctx) : '';
+// Split body into { heading, html } sections at <h2>.
+const parts = body.split(/(?=<h2[\s>])/).map((chunk) => {
+  const m = chunk.match(/^<h2[^>]*>(.*?)<\/h2>/s);
+  return { heading: m ? m[1].replace(/<[^>]+>/g, '').trim() : '', html: m ? chunk.slice(m[0].length) : chunk };
+}).filter((p) => p.html.trim() || p.heading);
+const find = (re: RegExp) => parts.find((p) => re.test(p.heading));
+const weekSec = find(/^week by week/i);
+const importantSec = find(/^important/i);
+const priceSec = find(/^price and booking/i);
+const DROP = [/^who this programme is for/i, /^how sessions work/i, /^week by week/i, /^important/i, /^price and booking/i];
+const other = parts.filter((p) => !DROP.some((re) => re.test(p.heading)));
+const weeks = weekSec ? [...weekSec.html.matchAll(/<h3[^>]*>(.*?)<\/h3>/gs)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/^Week\s*\d+\s*[:–-]\s*/i, '').trim()).slice(0, 6) : [];
 const disclaimer = site.pages.get('disclaimer')?.data.summary ??
   'Pranic healing is a complementary wellbeing practice. It does not replace medical care; please keep seeing your doctor and taking any prescribed medication.';
-const faqs = site.faqs.filter((f) => f.data.category === 'programmes');
+const faqs = site.faqs.filter((f) => f.data.category === 'programmes').slice(0, 6);
 ---
 <Layout title={rt(seo.title, ctx)} description={rt(seo.description, ctx)} path={path} pageType="programme" jsonld={jsonld} ogImage={d.image}>
   <Hero ctx={ctx} hero={{ eyebrow: '6-week programme', h1: d.name, subhead: d.summary, image: d.image,
-    primary_cta: { label: d.cta_label, href: '/book/', cta_id: 'book_discovery', offer_id: 'discovery-call' } }}>
+    primary_cta: { label: 'Book a free 15-min call', href: '/book/', cta_id: 'book_discovery', offer_id: id },
+    secondary_link: { label: 'Ready to start? Go to booking', href: '#start', cta_id: 'read_more', offer_id: id } }}>
     <p class="trust"><strong><Price offer={id} /></strong> for the programme · <Price offer={id} variant="per_session" /> per session · <span set:html={rh(d.duration, ctx)} /></p>
   </Hero>
-  <section class="section"><div class="wrap grid-cards">
-    <div class="card"><h2 style="font-size:1.35rem">What's included</h2><ul>{d.includes.map((i) => <li set:html={rh(i, ctx)} />)}</ul></div>
+  <TrustStrip variant="programme" ctx={ctx} />
+  <section class="section section--tint"><div class="wrap grid-cards">
+    <div class="card"><span class="icon"><Icon name="check-circle" /></span><h2 style="font-size:1.5rem">What's included</h2><ul class="checklist">{d.includes.map((i) => <li set:html={rh(i, ctx)} />)}</ul></div>
     <div class="card">
-      <h2 style="font-size:1.35rem">Who it's for</h2><p set:html={rh(d.who_for, ctx)} />
-      {d.outcomes.length > 0 && <><h3>What people hope to feel</h3><ul>{d.outcomes.map((o) => <li set:html={rh(o, ctx)} />)}</ul></>}
+      <span class="icon indigo"><Icon name="user" /></span><h2 style="font-size:1.5rem">Who it's for</h2><p set:html={rh(d.who_for, ctx)} />
+      {d.outcomes.length > 0 && <><h3 style="margin-top:.75rem">What people hope for</h3><ul class="checklist">{d.outcomes.map((o) => <li set:html={rh(o, ctx)} />)}</ul></>}
     </div>
   </div></section>
-  {body && <section class="section"><div class="wrap"><div class="prose" set:html={body} /></div></section>}
-  <section class="section"><div class="wrap"><div class="cta-panel">
-    <h2>Not sure yet? Start with a free call</h2>
-    <p style="margin-top:.5rem">A relaxed 15-minute conversation to see whether this programme suits you. Ready already? You can pay for the programme below.</p>
-    <div class="cta-row" style="justify-content:center">
-      <a class="btn" href="/book/" data-cta-id="book_discovery" data-cta-location="block" data-offer-id="discovery-call">Book a free call</a>
-      <CheckoutLink offer={id} label="Pay for the programme" ctaId="buy_programme" location="block" variant="ghost" />
-    </div>
-  </div></div></section>
-  <section class="section"><div class="wrap">
-    <p class="notice" role="note"><strong>Please note:</strong>{' '}<span set:html={rh(disclaimer, ctx)} />{' '}<a href="/disclaimer/">Read the full disclaimer</a>.</p>
+  <section class="section" id="how-it-works"><div class="wrap">
+    <div class="section-head center"><p class="eyebrow">Weeks 1–6</p><h2>Your six weeks</h2></div>
+    <ProgrammeJourney weeks={weeks} ctx={ctx} />
+    {weekSec && <details class="week-detail"><summary>Read the week-by-week detail</summary><div class="prose" set:html={weekSec.html} /></details>}
   </div></section>
-  {faqs.length > 0 && <section class="section"><div class="wrap narrow"><h2>Programme questions</h2><FaqList faqs={faqs} ctx={ctx} /></div></section>}
+  <section class="section section--dawn"><div class="wrap">
+    <div class="section-head center"><p class="eyebrow">Inside a session</p><h2>How each session works</h2></div>
+    <SessionSteps compact durations={false} ctx={ctx} />
+  </div></section>
+  <section class="section section--tint"><div class="wrap">
+    <div class="section-head center"><p class="eyebrow">Value</p><h2>What the programme costs</h2></div>
+    <div class="narrow" style="margin-inline:auto"><ProgrammeValue programme={id} /></div>
+  </div></section>
+  {other.map((p) => <section class="section"><div class="wrap">{p.heading ? <div class="editorial"><div><h2 set:html={p.heading} /></div><div class="prose" set:html={p.html} /></div> : <div class="prose" set:html={p.html} />}</div></section>)}
+  <section class="section" id="start"><div class="wrap">
+    <div class="start-panel">
+      <div class="start-main">
+        <p class="eyebrow">Start your programme</p>
+        <h2 set:html={rh(d.name, ctx)} />
+        <p class="price-line" style="margin-top:1rem"><Price offer={id} /> <span class="price-unit">for 6 sessions · <Price offer={id} variant="per_session" /> a session</span></p>
+        <ul class="checklist" style="margin-top:1.25rem">{d.includes.slice(0, 5).map((i) => <li set:html={rh(i, ctx)} />)}</ul>
+        {priceSec && <div class="prose small" style="margin-top:1rem" set:html={priceSec.html} />}
+        <div class="start-pay"><CheckoutLink offer={id} label="Start your programme" ctaId="buy_programme" location="block" block /></div>
+      </div>
+      <div class="start-talk">
+        <span class="icon indigo"><Icon name="message" /></span>
+        <h3>Prefer to talk first?</h3>
+        <p class="meta">A relaxed 15-minute call to check this track suits you.</p>
+        <a class="btn btn-ghost btn-block btn-arrow" href="/book/" data-cta-id="book_discovery" data-cta-location="block" data-offer-id={id}>Book a free 15-min call</a>
+      </div>
+    </div>
+    <div style="margin-top:3rem"><AfterYouBook variant="programme" ctx={ctx} /></div>
+  </div></section>
+  {faqs.length > 0 && <section class="section section--tint" id="faq"><div class="wrap editorial"><div><p class="eyebrow">FAQ</p><h2>Programme questions</h2>
+    <p class="lead-in">Still have a question?</p><div class="cta-row" style="margin-top:1rem"><a class="btn btn-ghost btn-arrow" href="/book/" data-cta-id="book_discovery" data-cta-location="block" data-offer-id="discovery-call">Book a free call</a></div></div>
+    <FaqList faqs={faqs} ctx={ctx} /></div></section>}
+  <section class="section section--tight"><div class="wrap">
+    {importantSec ? <div class="notice" role="note"><strong>Important:</strong><div class="prose" style="margin-top:.35rem" set:html={importantSec.html} /> <a href="/disclaimer/">Read the full disclaimer</a>.</div>
+      : <p class="notice" role="note"><strong>Please note:</strong>{' '}<span set:html={rh(disclaimer, ctx)} />{' '}<a href="/disclaimer/">Read the full disclaimer</a>.</p>}
+  </div></section>
 </Layout>
+<style>
+  .week-detail { margin-top: 2rem; max-width: 48rem; margin-inline: auto; border-top: 1px solid var(--border-subtle); padding-top: 1rem; }
+  .week-detail summary { cursor: pointer; font-weight: 650; color: var(--text-link); min-height: 44px; display: inline-flex; align-items: center; }
+  .start-panel { display: grid; gap: 1.5rem; background: #fff; border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: clamp(1.5rem, 4vw, 2.75rem); box-shadow: var(--shadow-md); }
+  @media (min-width: 900px) { .start-panel { grid-template-columns: 1.5fr 1fr; gap: 3rem; } }
+  .start-pay { margin-top: 1.5rem; max-width: 26rem; }
+  .start-talk { background: var(--surface-tint); border-radius: var(--radius-lg); padding: 1.5rem; display: grid; gap: .75rem; align-content: start; }
+  .start-talk h3 { font-size: 1.25rem; }
+</style>

@@ -4,7 +4,7 @@ PAGE_IDS=['home','what-is-pranic-healing','sessions','programmes','membership','
 OFFER_IDS=['discovery-call','intro-session','standard-session','programme-calm-sleep','programme-relationships','programme-clarity','programme-meditation','membership','workshop']
 CTA_IDS=['book_discovery','book_intro','book_standard','join_meditation','get_audio','join_membership','buy_programme','workshop_enquiry','contact_submit','whatsapp','read_more']
 FORM_IDS=['meditation_signup','audio_download','contact','workshop_enquiry']
-IMAGE_KEYS=['healer-portrait','hero-calm','meditation-group','workshop-team','programme-calm-sleep','programme-relationships','programme-clarity','programme-meditation','og-default']
+IMAGE_KEYS=['healer-portrait','hero-calm','meditation-group','workshop-team','programme-calm-sleep','programme-relationships','programme-clarity','programme-meditation','og-default','lp-stress-hero','diaspora-call','session-setup']
 FAQ_CATS=['general','sessions','booking-payment','programmes','membership','safety','workshops']
 import json as _j
 TOKENS={'HEALER_NAME','HEALER_FIRST_NAME','PRACTICE_NAME','HEALER_PHOTO','CERT_LEVEL','CERT_BODY','YEARS_PRACTICE','LANGUAGES','BASE_CITY','BUSINESS_LEGAL_NAME','BUSINESS_ADDRESS','CONTACT_EMAIL','WHATSAPP_NUMBER','DOMAIN','MCKS_ATTRIBUTION','TWIN_HEARTS_NAME','AUDIO_TITLE','NEXT_MEDITATION','YEAR'}
@@ -32,9 +32,9 @@ def enum(f,d,k,vals,req=True,path=''):
         if req: E(f,f'missing {path}{k}')
         return
     if v not in vals: E(f,f'{path}{k}={v} not in enum')
-def cta(f,c,path):
+def cta(f,c,path,mx=32):
     if not isinstance(c,dict): E(f,f'{path} not object'); return
-    S(f,c,'label',32,path=path+'.'); S(f,c,'href',path=path+'.')
+    S(f,c,'label',mx,path=path+'.'); S(f,c,'href',path=path+'.')
     if not re.match(r'^(/|#|https://)',c.get('href','')): E(f,f'{path}.href bad')
     enum(f,c,'cta_id',CTA_IDS,path=path+'.'); enum(f,c,'offer_id',OFFER_IDS,False,path+'.')
     h=c.get('href','')
@@ -80,6 +80,16 @@ def block(f,b,i):
     elif t=='testimonials': S(f,b,'heading',70,path=p)
     elif t=='cta': S(f,b,'heading',70,path=p); S(f,b,'body',300,req=False,path=p); cta(f,b.get('cta'),p+'cta')
     elif t=='disclaimer_note': pass
+    elif t=='trust_strip': enum(f,b,'variant',['default','diaspora','programme'],False,p)
+    elif t=='infographic':
+        enum(f,b,'key',['session-steps','programme-journey','four-outcomes','time-zones','after-you-book','offer-ladder','programme-value'],path=p)
+        S(f,b,'heading',70,path=p); S(f,b,'caption',240,req=False,path=p); enum(f,b,'variant',['full','compact','programme'],False,p)
+        if 'cta' in b: cta(f,b['cta'],p+'cta',60)
+    elif t=='split':
+        S(f,b,'heading',70,path=p); S(f,b,'body',600,req=False,path=p); enum(f,b,'image',IMAGE_KEYS,path=p); enum(f,b,'side',['left','right'],False,p)
+        if len(b.get('bullets',[]) or [])>5: E(f,p+'bullets count')
+        if 'cta' in b: cta(f,b['cta'],p+'cta')
+        if 'link' in b: cta(f,b['link'],p+'link',60)
     else: E(f,p+f'unknown type {t}')
 # pages
 files=sorted(glob.glob(f'{ROOT}/pages/*.md')); ids=[os.path.basename(x)[:-3] for x in files]
@@ -90,8 +100,9 @@ for f in files:
     s=d.get('seo',{}); S(f,s,'title',60,20,path='seo.'); S(f,s,'description',155,70,path='seo.'); enum(f,s,'og_image',IMAGE_KEYS,False,'seo.')
     h=d.get('hero',{}); S(f,h,'eyebrow',40,req=False,path='hero.'); S(f,h,'h1',70,path='hero.'); S(f,h,'subhead',240,path='hero.')
     enum(f,h,'image',IMAGE_KEYS,False,'hero.'); S(f,h,'trust_line',120,req=False,path='hero.')
-    for k in ('primary_cta','secondary_cta'):
-        if k in h: cta(f,h[k],'hero.'+k)
+    S(f,h,'risk_line',120,req=False,path='hero.')
+    for k in ('primary_cta','secondary_cta','secondary_link'):
+        if k in h: cta(f,h[k],'hero.'+k,60 if k=='secondary_link' else 32)
     for i,b in enumerate(d.get('blocks',[])): block(f,b,i)
     S(f,d,'summary',300,req=False)
     if d.get('template')=='legal' and not d.get('updated'): E(f,'legal without updated')

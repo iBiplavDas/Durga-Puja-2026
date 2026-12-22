@@ -1,0 +1,79 @@
+---
+// Infographic: the four programme tracks (outcome areas). Names, summaries and images come from the offers content.
+// The wheel is decorative (aria-hidden); the ordered list is the text equivalent.
+import { Image } from 'astro:assets';
+import type { Offer } from '../../lib/content';
+import type { ImageKey } from '../../config/ids';
+import { photoForKey } from '../../assets/photos';
+import { programmeRoute } from '../../lib/routes';
+import { rh, type TokenCtx } from '../../lib/tokens';
+import Icon, { type IconName } from '../ui/Icon.astro';
+export type Track = { id: string; title: string; body: string; href: string; image?: ImageKey };
+interface Props { tracks?: Track[]; offers?: Offer[]; ctx?: TokenCtx }
+const { offers = [], ctx = {} } = Astro.props;
+const LOOK: Record<string, { icon: IconName; color: string }> = {
+  'programme-calm-sleep': { icon: 'moon', color: '#3442A0' },
+  'programme-relationships': { icon: 'heart', color: '#B8461B' },
+  'programme-clarity': { icon: 'compass', color: '#E39A1E' },
+  'programme-meditation': { icon: 'sun', color: '#141B34' },
+};
+const src: Track[] = Astro.props.tracks ?? offers.map((o) => ({ id: o.id, title: o.data.name, body: o.data.summary, href: o.data.slug ? programmeRoute(o.data.slug) : '/programmes/', image: o.data.image }));
+const tracks = src.slice(0, 4).map((t) => ({ t, ...(LOOK[t.id] ?? { icon: 'sparkle' as IconName, color: '#3442A0' }) }));
+// Donut geometry: r=80, circumference ≈ 502.65; each quarter minus a small gap.
+const C = 2 * Math.PI * 80, seg = C / 4, gap = 10;
+const iconPos = [[150, 42], [258, 150], [150, 258], [42, 150]];
+---
+<figure class="ig-four" aria-label="Four programme tracks">
+  <div class="wheel" aria-hidden="true">
+    <svg viewBox="0 0 300 300" width="300" height="300">
+      <circle cx="150" cy="150" r="118" fill="var(--surface-dawn)" />
+      {tracks.map((t, i) => (
+        <circle cx="150" cy="150" r="80" fill="none" stroke={t.color} stroke-width="34" stroke-linecap="butt"
+          stroke-dasharray={`${seg - gap} ${C - seg + gap}`} stroke-dashoffset={-(i * seg) + seg / 2 - gap / 2} transform="rotate(-90 150 150)" />
+      ))}
+      <circle cx="150" cy="150" r="58" fill="#fff" />
+      <text x="150" y="146" text-anchor="middle" font-family="var(--font-display)" font-size="30" font-weight="600" fill="#1A2138">6</text>
+      <text x="150" y="168" text-anchor="middle" font-family="var(--font-text)" font-size="12" font-weight="700" letter-spacing="1.5" fill="#545C74">WEEKS</text>
+      {tracks.map((t, i) => (
+        <g transform={`translate(${iconPos[i][0] - 17} ${iconPos[i][1] - 17})`}><circle cx="17" cy="17" r="17" fill="#fff" stroke={t.color} stroke-width="2" /></g>
+      ))}
+    </svg>
+    {tracks.map((t, i) => <span class="wheel-ic" style={`left:${(iconPos[i][0] / 300) * 100}%;top:${(iconPos[i][1] / 300) * 100}%;color:${t.color}`}><Icon name={t.icon} size={18} strokeWidth={2} /></span>)}
+  </div>
+  <ol class="tracks">
+    {tracks.map(({ t, icon, color }, i) => {
+      const img = t.image ? photoForKey(t.image) : undefined;
+      return (
+        <li class="track reveal" style={`--c:${color}`}>
+          {img && <Image src={img.src} alt="" widths={[200, 400]} sizes="96px" class="thumb" style={'position' in img && img.position ? `object-position:${img.position}` : undefined} />}
+          <div>
+            <span class="k"><Icon name={icon} size={16} strokeWidth={2} /> Track {i + 1}</span>
+            <h3><a href={t.href} data-cta-id="read_more" data-cta-location="block" data-offer-id={t.id} set:html={rh(t.title, ctx)} /></h3>
+            <p set:html={rh(t.body, ctx)} />
+          </div>
+        </li>
+      );
+    })}
+  </ol>
+</figure>
+<style>
+  .ig-four { margin: 0; display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 1000px) { .ig-four { grid-template-columns: 22rem 1fr; gap: 4rem; } }
+  .wheel { position: relative; width: min(100%, 20rem); margin-inline: auto; aspect-ratio: 1; }
+  .wheel svg { width: 100%; height: 100%; }
+  .wheel-ic { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; }
+  .tracks { list-style: none; padding: 0; display: grid; gap: 1rem; }
+  @media (min-width: 720px) { .tracks { grid-template-columns: 1fr 1fr; } }
+  .track { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; align-items: start; background: #fff; border: 1px solid var(--border-subtle);
+    border-top: 3px solid var(--c); border-radius: var(--radius-lg); padding: 1.1rem; box-shadow: var(--shadow-sm); position: relative;
+    transition: box-shadow var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out); }
+  .track:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .thumb { width: 5.5rem; height: 5.5rem; border-radius: var(--radius-md); object-fit: cover; }
+  .k { display: inline-flex; align-items: center; gap: .35rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
+  .track:nth-child(3) .k { color: #8A5A0B; }
+  h3 { font-size: 1.0625rem; margin: .25rem 0; }
+  h3 a { color: var(--text-strong); text-decoration: none; }
+  h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  h3 a:hover { color: var(--accent-text); }
+  p { font-size: .875rem; color: var(--text-muted); line-height: 1.5; }
+</style>

@@ -1,0 +1,89 @@
+---
+// Infographic: session windows across India (healer), UK, US Eastern and US Pacific on a 24-hour ribbon.
+// WINDOWS are EXAMPLES in UTC (UK winter time) — founder to confirm the real schedule (see design-system.md HAND-OFFS).
+// The table below the ribbons is the text equivalent; the ribbons are aria-hidden.
+interface Props { note?: string; compact?: boolean }
+const { note = 'Exact slots show in your own time zone when you book.', compact = false } = Astro.props;
+// Blueprint §2 windows (founder_confirm against Cal.com availability). UTC, winter time.
+const WINDOWS = [
+  { label: 'Session block 1', startUtc: 12.5, endUtc: 17.5 },
+  { label: 'Session block 2', startUtc: 0, endUtc: 3 },
+];
+const ZONES = [
+  { name: 'United Kingdom', sub: 'GMT', offset: 0, skip: [1] },
+  { name: 'US Eastern', sub: 'EST', offset: -5, skip: [] as number[] },
+  { name: 'US Pacific', sub: 'PST', offset: -8, skip: [] as number[] },
+  { name: 'India', sub: 'IST · your healer', offset: 5.5, home: true, skip: [] as number[] },
+];
+const norm = (h: number) => ((h % 24) + 24) % 24;
+const fmt = (h: number) => {
+  const n = norm(h), hh = Math.floor(n), mm = Math.round((n - hh) * 60);
+  const ap = hh < 12 ? 'am' : 'pm', h12 = hh % 12 === 0 ? 12 : hh % 12;
+  return `${h12}${mm ? ':' + String(mm).padStart(2, '0') : ''}${ap}`;
+};
+// Split a window into ribbon segments (percent of a 24h day), wrapping past midnight.
+const segs = (s: number, e: number) => {
+  const a = norm(s), len = e - s, b = a + len;
+  return b <= 24 ? [[a, len]] : [[a, 24 - a], [0, b - 24]];
+};
+---
+<figure class="ig-tz" aria-label="Example session times across time zones">
+  <div class="ribbons" aria-hidden="true">
+    <div class="scale"><span></span><span>12am</span><span>6am</span><span>Noon</span><span>6pm</span></div>
+    {ZONES.map((z) => (
+      <div class:list={['row', { home: z.home }]}>
+        <div class="zone"><b>{z.name}</b><small>{z.sub}</small></div>
+        <div class="bar">
+          <span class="night" style="left:0;width:25%"></span><span class="night" style="left:87.5%;width:12.5%"></span>
+          {WINDOWS.map((w, wi) => z.skip.includes(wi) ? null : segs(w.startUtc + z.offset, w.endUtc + z.offset).map(([a, l]) => (
+            <span class:list={['win', `w${wi}`]} style={`left:${(a / 24) * 100}%;width:${(l / 24) * 100}%`}></span>
+          )))}
+        </div>
+      </div>
+    ))}
+    {compact && <p class="cap">{note}</p>}
+    <div class="legend">{WINDOWS.map((w, wi) => <span><i class:list={['sw', `w${wi}`]}></i>{w.label}</span>)}<span><i class="sw night-sw"></i>Night</span></div>
+  </div>
+  <table class:list={['tz-table', { 'sr-only': compact }]}>
+    <caption>{note}</caption>
+    <thead><tr><th scope="col">Where you are</th>{WINDOWS.map((w) => <th scope="col">{w.label}</th>)}</tr></thead>
+    <tbody>{ZONES.map((z) => <tr><th scope="row">{z.name} <span>({z.sub})</span></th>{WINDOWS.map((w, wi) => <td class="tnum">{z.skip.includes(wi) ? '—' : `${fmt(w.startUtc + z.offset)} – ${fmt(w.endUtc + z.offset)}`}</td>)}</tr>)}</tbody>
+  </table>
+</figure>
+<style>
+  .ig-tz { margin: 0; display: grid; gap: 2rem; }
+  .cap { font-size: .8125rem; color: var(--text-muted); padding-left: 9.5rem; }
+  @media (max-width: 640px) { .cap { padding-left: 0; } }
+  .ribbons { background: #fff; border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: 1.5rem; box-shadow: var(--shadow-sm); display: grid; gap: .9rem; }
+  .scale, .row { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; align-items: center; }
+  .scale { font-size: .75rem; color: var(--text-muted); font-weight: 600; }
+  .scale { grid-template-columns: 8.5rem repeat(4, 1fr) 0; }
+  .scale span:first-child { grid-column: 1; }
+  .scale span:nth-child(n+3) { transform: translateX(-50%); }
+  .zone { display: grid; line-height: 1.2; }
+  .zone b { font-size: .9375rem; color: var(--text-strong); }
+  .zone small { font-size: .75rem; color: var(--text-muted); }
+  .home .zone b { color: var(--accent-text); }
+  .bar { position: relative; height: 2.25rem; border-radius: 999px; background: var(--dawn-50); overflow: hidden; border: 1px solid var(--border-subtle);
+    background-image: linear-gradient(90deg, transparent calc(25% - .5px), var(--border-subtle) 25%, transparent calc(25% + .5px), transparent calc(50% - .5px), var(--border-subtle) 50%, transparent calc(50% + .5px), transparent calc(75% - .5px), var(--border-subtle) 75%, transparent calc(75% + .5px)); }
+  .night { position: absolute; top: 0; bottom: 0; background: var(--mist-100); }
+  .win { position: absolute; top: 4px; bottom: 4px; border-radius: 999px; }
+  .w0 { background: var(--ember-500); }
+  .w1 { background: var(--indigo-600); }
+  .legend { display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: .8125rem; color: var(--text-muted); padding-left: 9.5rem; }
+  .legend span { display: inline-flex; align-items: center; gap: .4rem; }
+  .sw { width: 1.25rem; height: .6rem; border-radius: 999px; display: inline-block; }
+  .night-sw { background: var(--mist-100); border: 1px solid var(--border-subtle); }
+  @media (max-width: 640px) {
+    .scale, .row { grid-template-columns: 1fr; gap: .35rem; }
+    .scale { grid-template-columns: repeat(4, 1fr) 0; } .scale span:first-child { display: none; }
+    .legend { padding-left: 0; }
+    .ribbons { padding: 1.1rem; }
+  }
+  .tz-table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+  .tz-table caption { caption-side: bottom; text-align: left; font-size: .8125rem; color: var(--text-muted); padding-top: .75rem; }
+  .tz-table th, .tz-table td { text-align: left; padding: .7rem .5rem; border-bottom: 1px solid var(--border-subtle); }
+  .tz-table thead th { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); }
+  .tz-table tbody th { font-weight: 650; color: var(--text-strong); }
+  .tz-table tbody th span { font-weight: 450; color: var(--text-muted); font-size: .8125rem; }
+</style>

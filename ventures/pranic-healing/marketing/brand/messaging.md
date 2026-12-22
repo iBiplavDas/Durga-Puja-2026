@@ -21,7 +21,7 @@ For busy people in the US and UK who want to feel calmer, rest better and think 
 | 1. Feel calmer | Space to slow down, unwind and rest | How a session works; the calm-and-sleep programme; the free guided audio | `/programmes/calm-and-sleep/`, `/free-meditation/` |
 | 2. A healer you can name and trust | The same certified healer every session, notes kept between sessions | {{HEALER_NAME}}, {{CERT_LEVEL}}, {{CERT_BODY}}, {{YEARS_PRACTICE}} years, {{LANGUAGES}} | `/about/` |
 | 3. Programmes, not one-offs | Six weekly sessions plus a 10-minute daily practice, built around one outcome | Four tracks; week-by-week outline; per-session price inside a programme | `/programmes/` |
-| 4. Easy from anywhere | Online, no touch, no travel; your time zone, your currency | Cal.com booking, USD/GBP prices, evening (UK) and morning (US) slots | `/book/`, `/sessions/` |
+| 4. Easy from anywhere | Online, no touch, no travel; your time zone, your currency | Cal.com booking, USD/GBP prices, UK afternoon slots, US East Coast morning and evening slots (early-morning IST) | `/book/`, `/sessions/` |
 | 5. Honest and safe | Wellbeing support alongside medical care, in writing | Disclaimer page, intake form, US written disclosure | `/disclaimer/`, `/faq/` |
 
 ## 4. By segment
@@ -40,7 +40,7 @@ For busy people in the US and UK who want to feel calmer, rest better and think 
 | "Does distance healing even work?" | "It's a relaxing, no-touch practice. Try it for yourself with a free call or a 30-minute intro." | FAQ `does-distance-work`, `/what-is-pranic-healing/` |
 | "Is it safe?" | "It's gentle and no-touch, and it never replaces your doctor." | FAQ safety set, `/disclaimer/` |
 | "Is it religious?" | "No belief is needed. Diaspora clients may enjoy the familiar terms; others don't need them." | FAQ `is-it-religious` |
-| "The healer is in India — what about time zones?" | "Slots run in UK evenings and US mornings and evenings, shown in your time zone." | FAQ `time-zones` |
+| "The healer is in India — what about time zones?" | "Slots run in UK afternoons and US mornings and evenings, shown in your time zone." | FAQ `time-zones` |
 | "Why not a cheaper freelancer?" | "Same healer every time, structured programmes, written safeguards, local-currency checkout." | `/about/`, `/programmes/` |
 | "Why not a local pranic group?" | "Bookable online in two minutes, priced in your currency, at a time that suits you." | `/sessions/` |
 

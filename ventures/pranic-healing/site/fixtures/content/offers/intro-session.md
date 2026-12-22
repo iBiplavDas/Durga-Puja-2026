@@ -14,5 +14,6 @@ includes:
 who_for: "First-time clients."
 cta_label: "Book an intro session"
 order: 2
+tag: "Fixture tag"
 featured: true
 ---

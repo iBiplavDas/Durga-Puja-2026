@@ -1,16 +1,33 @@
 ---
+// Renders a page's blocks (docs/04 §3 + design-02 additions: trust_strip, infographic, split, offers compact/tags/CTAs,
+// text bullets, booking tabs/aside). Section backgrounds alternate per type (CRO blueprint G2).
+import { Image } from 'astro:assets';
 import { getSiteContent, type Page, type Offer } from '../lib/content';
 import { FEATURES } from '../config/features';
 import type { OfferId } from '../config/ids';
+import { PHOTOS, photoForKey } from '../assets/photos';
+import { programmeRoute } from '../lib/routes';
 import { rh, eventLabel, type TokenCtx } from '../lib/tokens';
 import OfferCard from './OfferCard.astro';
 import FaqList from './FaqList.astro';
 import LeadForm from './LeadForm.astro';
 import BookingEmbed from './BookingEmbed.astro';
 import CtaLink from './CtaLink.astro';
+import Icon, { type IconName } from './ui/Icon.astro';
+import Steps from './ui/Steps.astro';
+import TrustStrip from './ui/TrustStrip.astro';
+import PricingTable from './ui/PricingTable.astro';
+import Monogram from './ui/Monogram.astro';
+import SessionSteps from './infographics/SessionSteps.astro';
+import ProgrammeJourney from './infographics/ProgrammeJourney.astro';
+import AfterYouBook from './infographics/AfterYouBook.astro';
+import FourOutcomes, { type Track } from './infographics/FourOutcomes.astro';
+import TimeZones from './infographics/TimeZones.astro';
+import OfferLadder from './infographics/OfferLadder.astro';
+import ProgrammeValue from './infographics/ProgrammeValue.astro';
 
-interface Props { blocks: Page['data']['blocks']; ctx: TokenCtx }
-const { blocks: all, ctx } = Astro.props;
+interface Props { blocks: Page['data']['blocks']; ctx: TokenCtx; page?: string }
+const { blocks: all, ctx, page = '' } = Astro.props;
 const site = await getSiteContent();
 const blocks = all.filter((b) => b.type !== 'testimonials' || (FEATURES.testimonials && site.testimonials.length > 0));
 const offersFor = (ids: OfferId[]): Offer[] => ids.map((id) => site.offers.get(id)).filter((o): o is Offer => !!o && o.data.visible);
@@ -18,92 +35,203 @@ const disclaimer = site.pages.get('disclaimer')?.data.summary ??
   'Pranic healing is a complementary wellbeing practice. It does not replace medical care; please keep seeing your doctor and taking any prescribed medication.';
 const next = ctx.nextMeditation;
 const paras = (text: string) => text.split(/\n\s*\n/);
-// Stable in-page anchors the copy and ads link to (#book #prices #join #how-it-works #faq); first block of each type only.
-const anchorFor = (b: (typeof blocks)[number]): string | undefined => {
+type B = (typeof blocks)[number];
+// Stable in-page anchors (#book #prices #join #how-it-works #faq #tracks); first block of each kind only.
+const anchorFor = (b: B): string | undefined => {
   if (b.type === 'booking_embed') return 'book';
   if (b.type === 'offers') return b.offer_ids.length === 1 && b.offer_ids[0] === 'membership' ? 'join' : 'prices';
   if (b.type === 'steps') return 'how-it-works';
+  if (b.type === 'infographic' && b.key === 'session-steps') return 'how-it-works';
+  if (b.type === 'infographic' && b.key === 'four-outcomes') return 'tracks';
   if (b.type === 'faq') return 'faq';
   return undefined;
 };
 const seen = new Set<string>();
 const sectionIds = blocks.map((b) => { const a = anchorFor(b); if (!a || seen.has(a)) return undefined; seen.add(a); return a; });
-const icons: Record<string, string> = { calm: '〰', sleep: '☾', heart: '♡', clarity: '◇', spirit: '✦', shield: '◯' };
+
+// Alternating backgrounds (G2): plain → tint → dawn → dark band. Max two card-grid sections in a row.
+const bgFor = (b: B, i: number): string | undefined => {
+  if (b.type === 'offers') return 'section--tint';
+  if (b.type === 'infographic') return b.key === 'time-zones' || b.key === 'programme-value' ? 'section--tint' : b.key === 'four-outcomes' ? 'section--dawn' : undefined;
+  if (b.type === 'healer') return 'section--dawn';
+  if (b.type === 'next_event') return 'section--dark';
+  if (b.type === 'cta') return 'section--photo';
+  if (b.type === 'booking_embed') return 'section--tint';
+  if (b.type === 'trust_strip') return 'section--flush';
+  if (b.type === 'disclaimer_note') return 'section--tight';
+  if (b.type === 'outcomes' && i > 0 && blocks[i - 1]?.type !== 'outcomes') return undefined;
+  return undefined;
+};
+const EYEBROW: Partial<Record<string, string>> = { outcomes: 'Why people come', steps: 'How it works', offers: 'Prices', faq: 'FAQ', healer: 'Your healer',
+  next_event: 'Free · online', 'session-steps': 'Inside a session', 'programme-journey': 'Your six weeks', 'four-outcomes': 'Four tracks',
+  'time-zones': 'Your time zone', 'after-you-book': 'After you book', 'offer-ladder': 'Ways to work together', 'programme-value': 'Value' };
+const icons: Record<string, IconName> = { calm: 'wave', sleep: 'moon', heart: 'heart', clarity: 'compass', spirit: 'sparkle', shield: 'shield' };
+const programmeOffers = offersFor(['programme-calm-sleep', 'programme-relationships', 'programme-clarity', 'programme-meditation']);
+const ladderOffers = offersFor(['discovery-call', 'intro-session', 'programme-calm-sleep', 'membership']);
+const ctaPhoto = PHOTOS['window-light'];
+// Home outcomes rendered as the four-outcomes infographic: outcome item (by icon) → programme track.
+const TRACK_BY_ICON: Record<string, OfferId> = { sleep: 'programme-calm-sleep', calm: 'programme-calm-sleep', heart: 'programme-relationships', clarity: 'programme-clarity', spirit: 'programme-meditation' };
+const tracksFromItems = (items: { title: string; body: string; icon?: string }[]): Track[] => items.map((it) => {
+  const o = site.offers.get(TRACK_BY_ICON[it.icon ?? ''] ?? 'programme-calm-sleep');
+  return { id: o?.id ?? 'programme-calm-sleep', title: it.title, body: it.body, href: o?.data.slug ? programmeRoute(o.data.slug) : '/programmes/', image: o?.data.image };
+});
+const ctaFor = (b: Extract<B, { type: 'offers' }>, id: string) => b.offer_ctas?.find((c) => c.offer_id === id);
+const healerChips = ['{{CERT_LEVEL}}', '{{CERT_BODY}}', '{{YEARS_PRACTICE}} years', '{{LANGUAGES}}', '{{BASE_CITY}}'];
+const dateParts = (iso: string) => { const d = new Date(iso); return { m: d.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' }), d: d.getUTCDate() }; };
+const head = (eyebrow: string | undefined, heading: string, intro?: string, center = false) => ({ eyebrow, heading, intro, center });
 ---
 {blocks.map((b, idx) => (
-  <section class="section" id={sectionIds[idx]}>
+  b.type === 'trust_strip' ? <TrustStrip variant={b.variant} ctx={ctx} /> : (
+  <section class:list={['section', bgFor(b, idx)]} id={sectionIds[idx]}>
+    {b.type === 'cta' && <Image src={ctaPhoto.src} alt="" widths={[800, 1400, 2000]} sizes="100vw" class="section-bg" loading="lazy" />}
     <div class="wrap">
       {b.type === 'text' && (
-        <div class="prose">
-          {b.heading && <h2 set:html={rh(b.heading, ctx)} />}
-          {paras(b.body).map((para) => <p set:html={rh(para, ctx)} />)}
-        </div>
+        b.heading ? (
+          <div class="editorial">
+            <div><p class="eyebrow">Good to know</p><h2 set:html={rh(b.heading, ctx)} /></div>
+            <div class="prose">
+              {paras(b.body).map((para) => <p set:html={rh(para, ctx)} />)}
+              {b.bullets && <ul>{b.bullets.map((x) => <li set:html={rh(x, ctx)} />)}</ul>}
+              {b.cta && <p><CtaLink cta={b.cta} location="block" variant="ghost" arrow ctx={ctx} /></p>}
+            </div>
+          </div>
+        ) : <div class="prose">{paras(b.body).map((para) => <p set:html={rh(para, ctx)} />)}{b.bullets && <ul>{b.bullets.map((x) => <li set:html={rh(x, ctx)} />)}</ul>}</div>
       )}
       {b.type === 'outcomes' && (
-        <>
-          <h2 set:html={rh(b.heading, ctx)} />
-          <div class="grid-cards three">
-            {b.items.map((i) => (
-              <div class="card">
-                {i.icon && <span class="icon" aria-hidden="true">{icons[i.icon]}</span>}
-                <h3 set:html={rh(i.title, ctx)} />
-                <p class="meta" set:html={rh(i.body, ctx)} />
-              </div>
-            ))}
-          </div>
-        </>
+        b.variant === 'four' ? (
+          <>
+            <div class="section-head"><p class="eyebrow">{EYEBROW.outcomes}</p><h2 set:html={rh(b.heading, ctx)} /></div>
+            <FourOutcomes tracks={tracksFromItems(b.items)} ctx={ctx} />
+          </>
+        ) : (
+          <>
+            <div class="section-head center"><p class="eyebrow">{b.variant === 'grid4' ? 'Why us' : EYEBROW.outcomes}</p><h2 set:html={rh(b.heading, ctx)} /></div>
+            <div class:list={['grid-cards', b.items.length === 4 ? 'four' : 'three', 'trust-grid']}>
+              {b.items.map((i) => (
+                <div class="card reveal">
+                  {i.icon && <span class="icon"><Icon name={icons[i.icon] ?? 'sparkle'} /></span>}
+                  <h3 set:html={rh(i.title, ctx)} />
+                  <p class="meta" set:html={rh(i.body, ctx)} />
+                </div>
+              ))}
+            </div>
+          </>
+        )
       )}
       {b.type === 'steps' && (
         <>
-          <h2 set:html={rh(b.heading, ctx)} />
-          <ol class="steps">{b.items.map((i) => <li><h3 set:html={rh(i.title, ctx)} /><p class="meta" set:html={rh(i.body, ctx)} /></li>)}</ol>
+          <div class="section-head center"><p class="eyebrow">{EYEBROW.steps}</p><h2 set:html={rh(b.heading, ctx)} /></div>
+          {page === 'programmes' ? <ProgrammeJourney items={b.items} ctx={ctx} /> : page === 'book' ? <AfterYouBook items={b.items} ctx={ctx} /> : <Steps items={b.items} ctx={ctx} />}
         </>
       )}
+      {b.type === 'infographic' && (
+        b.key === 'time-zones' ? (
+          <div class="split">
+            <div class="section-head" style="margin-bottom:0"><p class="eyebrow">{EYEBROW[b.key]}</p><h2 set:html={rh(b.heading, ctx)} />{b.caption && <p set:html={rh(b.caption, ctx)} />}
+              {b.cta && <div class="cta-row"><CtaLink cta={b.cta} location="block" variant="link" ctx={ctx} /></div>}</div>
+            <TimeZones compact={b.variant === 'compact'} />
+          </div>
+        ) : (
+          <>
+            <div class:list={['section-head', b.key !== 'four-outcomes' && 'center']}><p class="eyebrow">{EYEBROW[b.key]}</p><h2 set:html={rh(b.heading, ctx)} />{b.caption && <p set:html={rh(b.caption, ctx)} />}</div>
+            {b.key === 'session-steps' && <SessionSteps ctx={ctx} compact={b.variant === 'compact'} />}
+            {b.key === 'programme-journey' && <ProgrammeJourney ctx={ctx} />}
+            {b.key === 'four-outcomes' && <FourOutcomes offers={programmeOffers} ctx={ctx} />}
+            {b.key === 'after-you-book' && <AfterYouBook variant={b.variant === 'programme' ? 'programme' : 'session'} ctx={ctx} />}
+            {b.key === 'offer-ladder' && <OfferLadder offers={ladderOffers} ctx={ctx} />}
+            {b.key === 'programme-value' && <div class="narrow" style="margin-inline:auto"><ProgrammeValue /></div>}
+            {b.cta && <div class="cta-row" style="justify-content:center"><CtaLink cta={b.cta} location="block" variant="link" ctx={ctx} /></div>}
+          </>
+        )
+      )}
+      {b.type === 'split' && (() => { const ph = photoForKey(b.image); return (
+        <div class:list={['split', 'photo-split', b.side === 'left' && 'img-left']}>
+          <div>
+            <h2 set:html={rh(b.heading, ctx)} />
+            {b.body && <p class="lead-in" set:html={rh(b.body, ctx)} />}
+            {b.bullets.length > 0 && <ul class="checklist" style="margin-top:1.5rem">{b.bullets.map((x) => <li set:html={rh(x, ctx)} />)}</ul>}
+            {(b.cta || b.link) && <div class="cta-row">{b.cta && <CtaLink cta={b.cta} location="block" arrow ctx={ctx} />}{b.link && <CtaLink cta={b.link} location="block" variant="link" ctx={ctx} />}</div>}
+          </div>
+          <div class="photo-frame reveal"><Image src={ph.src} alt={ph.alt} widths={[500, 800, 1200]} sizes="(min-width: 900px) 45vw, 100vw" style={'position' in ph && ph.position ? `object-position:${ph.position}` : undefined} /></div>
+        </div>
+      ); })()}
       {b.type === 'offers' && (
-        <>
-          <h2 set:html={rh(b.heading, ctx)} />
-          {b.intro && <p class="lead-in" set:html={rh(b.intro, ctx)} />}
-          <div class="grid-cards three">{offersFor(b.offer_ids).map((o) => <OfferCard offer={o} ctx={ctx} />)}</div>
-        </>
+        b.variant === 'compact' ? (
+          <div class="narrow" style="margin-inline:auto">
+            <div class="section-head center"><p class="eyebrow">{EYEBROW.offers}</p><h2 set:html={rh(b.heading, ctx)} />{b.intro && <p set:html={rh(b.intro, ctx)} />}</div>
+            <PricingTable offers={offersFor(b.offer_ids)} ctx={ctx} caption={b.heading} />
+            {b.link && <div class="cta-row" style="justify-content:center"><CtaLink cta={b.link} location="block" variant="link" ctx={ctx} /></div>}
+          </div>
+        ) : (
+          <>
+            <div class="section-head center"><p class="eyebrow">{EYEBROW.offers}</p><h2 set:html={rh(b.heading, ctx)} />{b.intro && <p set:html={rh(b.intro, ctx)} />}</div>
+            <div class:list={['grid-cards', offersFor(b.offer_ids).length === 3 && 'three', offersFor(b.offer_ids).length === 4 && 'four', offersFor(b.offer_ids).length === 1 && 'single']} style="padding-top:.75rem">
+              {offersFor(b.offer_ids).map((o, _i, arr) => <OfferCard offer={o} ctx={ctx} cta={ctaFor(b, o.id)}
+                featured={arr.length === 1 ? true : arr.find((x) => x.data.featured) === o} />)}
+            </div>
+            {b.link && <div class="cta-row" style="justify-content:center"><CtaLink cta={b.link} location="block" variant="link" ctx={ctx} /></div>}
+          </>
+        )
       )}
       {b.type === 'faq' && (
-        <div class="narrow">
-          <h2 set:html={rh(b.heading, ctx)} />
-          <FaqList ctx={ctx} faqs={site.faqs.filter((f) => (b.faq_ids ? b.faq_ids.includes(f.id) : b.category ? f.data.category === b.category : true))} />
+        <div class="editorial">
+          <div><p class="eyebrow">{EYEBROW.faq}</p><h2 set:html={rh(b.heading, ctx)} />
+            <p class="lead-in">Still have a question?</p>
+            <div class="cta-row" style="margin-top:1rem"><a class="btn btn-ghost btn-arrow" href={page.startsWith('lp-') ? '#book' : '/book/'} data-cta-id="book_discovery" data-cta-location="block" data-offer-id="discovery-call">Book a free call</a></div>
+          </div>
+          <FaqList ctx={ctx} faqs={site.faqs.filter((f) => (b.faq_ids ? b.faq_ids.includes(f.id) : b.category ? f.data.category === b.category : true)).slice(0, 6)} />
         </div>
       )}
       {b.type === 'lead_form' && (
-        <LeadForm formId={b.form_id} heading={b.heading} body={b.body} submitLabel={b.submit_label} ctx={ctx}
+        <LeadForm formId={b.form_id} heading={b.heading} body={b.body} submitLabel={b.submit_label} ctx={ctx} secondary={b.form_id === 'audio_download'}
           eventId={b.form_id === 'meditation_signup' ? next?.id : undefined} />
       )}
       {b.type === 'next_event' && (
-        <div class="panel">
-          <h2 set:html={rh(b.heading, ctx)} />
-          {next ? (
-            <p class="lead-in"><strong>{next.title}</strong> — <time datetime={next.start} data-local-time>{eventLabel(next.start)}</time> (shown in your time zone).</p>
-          ) : <p class="lead-in">The next date is coming soon.</p>}
-          {b.body && <p set:html={rh(b.body, ctx)} />}
-          <a class="btn" href="/free-meditation/#register" data-cta-id="join_meditation" data-cta-location="block">Save my place</a>
+        <div class="event-card">
+          {next ? <div class="date-tile" aria-hidden="true"><span class="m">{dateParts(next.start).m}</span><span class="d">{dateParts(next.start).d}</span></div>
+            : <div class="date-tile" aria-hidden="true"><span class="m">Soon</span><span class="d"><Icon name="calendar" size={32} /></span></div>}
+          <div>
+            <p class="eyebrow">{EYEBROW.next_event}</p>
+            <h2 set:html={rh(b.heading, ctx)} />
+            {next ? (
+              <p class="lead-in"><strong>{next.title}</strong> — <time datetime={next.start} data-local-time>{eventLabel(next.start)}</time> (shown in your time zone) · 45 min · Google Meet</p>
+            ) : <p class="lead-in">The next date is coming soon.</p>}
+            {b.body && <p style="margin-top:.5rem" set:html={rh(b.body, ctx)} />}
+          </div>
+          <a class="btn btn-ghost btn-lg btn-arrow" href="/free-meditation/#register" data-cta-id="join_meditation" data-cta-location="block">Save my free place</a>
         </div>
       )}
-      {b.type === 'booking_embed' && <BookingEmbed offer={b.offer_id} />}
+      {b.type === 'booking_embed' && (
+        <BookingEmbed offer={b.offer_id} offers={b.offer_ids} asideHeading={b.aside_heading} asideBullets={b.aside_bullets} asideMeta={b.aside_meta} ctx={ctx}>
+          {page === 'book' && <div style="margin-top:1.5rem"><TimeZones compact /></div>}
+        </BookingEmbed>
+      )}
       {b.type === 'healer' && (
-        <div class="panel">
-          <h2 set:html={rh(b.heading, ctx)} />
-          {paras(b.body).map((para) => <p style="margin-top:.75rem" set:html={rh(para, ctx)} />)}
+        <div class="healer">
+          <div class="healer-portrait"><Monogram size="lg" /></div>
+          <div>
+            <p class="eyebrow">{EYEBROW.healer}</p>
+            <h2 set:html={rh(b.heading, ctx)} />
+            <ul class="chips">{healerChips.map((c) => <li set:html={rh(c, ctx)} />)}</ul>
+            {paras(b.body).map((para) => <p style="margin-top:1rem;font-size:var(--text-lead);color:var(--text-body)" set:html={rh(para, ctx)} />)}
+            {!page.startsWith('lp-') && page !== 'about' && <div class="cta-row"><a class="btn btn-link" href="/about/" data-cta-id="read_more" data-cta-location="block" set:html={rh('More about {{HEALER_FIRST_NAME}}', ctx)} /></div>}
+          </div>
         </div>
       )}
       {b.type === 'testimonials' && (
         <>
-          <h2 set:html={rh(b.heading, ctx)} />
+          <div class="section-head"><h2 set:html={rh(b.heading, ctx)} /></div>
           <div class="grid-cards three">{site.testimonials.map((t) => <figure class="card"><blockquote>“{t.data.quote}”</blockquote><figcaption class="meta">— {t.data.attribution}</figcaption></figure>)}</div>
         </>
       )}
       {b.type === 'cta' && (
-        <div class="cta-panel">
-          <h2 set:html={rh(b.heading, ctx)} />
-          {b.body && <p style="margin-top:.5rem" set:html={rh(b.body, ctx)} />}
-          <div class="cta-row" style="justify-content:center"><CtaLink cta={b.cta} location="block" ctx={ctx} /></div>
+        <div class="split wide-left">
+          <div>
+            <p class="eyebrow">Next step</p>
+            <h2 set:html={rh(b.heading, ctx)} />
+            {b.body && <p style="margin-top:1rem;font-size:var(--text-lead);max-width:36rem" set:html={rh(b.body, ctx)} />}
+            <div class="cta-row"><CtaLink cta={b.cta} location="block" size="lg" arrow ctx={ctx} /></div>
+          </div>
         </div>
       )}
       {b.type === 'disclaimer_note' && (
@@ -111,4 +239,5 @@ const icons: Record<string, string> = { calm: '〰', sleep: '☾', heart: '♡',
       )}
     </div>
   </section>
+  )
 ))}

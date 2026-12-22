@@ -1,37 +1,70 @@
 ---
-// Cal.com booking. Loads the calendar only on user interaction (functional; docs/05 §1). Link fallback works without JS.
+// P11 booking panel (#book): Cal.com embed with optional offer tabs (CSS-only radios) + aside.
+// Calendar loads only on user interaction (functional; docs/05 §1). Link fallback works without JS.
+// G7: when a Cal.com link is missing (or in preview), show "Request a time" with a 3-field contact form — never developer text.
 import { CHECKOUT, CURRENCIES, isConfigured } from '../config/commerce';
 import type { OfferId } from '../config/ids';
 import { PREVIEW } from '../lib/site';
-interface Props { offer: Extract<OfferId, 'discovery-call' | 'intro-session' | 'standard-session'> }
-const { offer } = Astro.props;
-const links = CURRENCIES.map((c) => ({ c, url: CHECKOUT[offer][c]?.url ?? '' }));
-const configured = !PREVIEW && links.every((l) => isConfigured(l.url));
-const cta = offer === 'discovery-call' ? 'book_discovery' : offer === 'intro-session' ? 'book_intro' : 'book_standard';
+import { rh, type TokenCtx } from '../lib/tokens';
+import founder from '../config/founder.json';
+import LeadForm from './LeadForm.astro';
+import Icon from './ui/Icon.astro';
+import Monogram from './ui/Monogram.astro';
+type BookOffer = Extract<OfferId, 'discovery-call' | 'intro-session' | 'standard-session'>;
+interface Props { offer: BookOffer; offers?: BookOffer[]; asideHeading?: string; asideBullets?: string[]; asideMeta?: string; ctx?: TokenCtx }
+const { offer, offers, asideHeading, asideBullets = [], asideMeta, ctx = {} } = Astro.props;
+const tabs: BookOffer[] = offers?.length ? offers : [offer];
+const LABEL: Record<BookOffer, string> = { 'discovery-call': 'Free 15-min call', 'intro-session': 'Intro · 30 min', 'standard-session': '60-min session' };
+const CTA: Record<BookOffer, 'book_discovery' | 'book_intro' | 'book_standard'> = { 'discovery-call': 'book_discovery', 'intro-session': 'book_intro', 'standard-session': 'book_standard' };
+const linksFor = (o: BookOffer) => CURRENCIES.map((c) => ({ c, url: CHECKOUT[o][c]?.url ?? '' }));
+const ready = (o: BookOffer) => !PREVIEW && linksFor(o).every((l) => isConfigured(l.url));
+const allReady = tabs.every(ready);
+const missing = tabs.filter((o) => !ready(o)).join(' ');
+const wa = (founder as Record<string, string>).WHATSAPP_NUMBER?.replace(/\D/g, '');
+const hasAside = !!(asideHeading || asideBullets.length || asideMeta);
+const group = `bk-${tabs.join('-')}`;
 ---
-<div class="panel" data-booking data-offer-id={offer} id="booking">
-  <div data-booking-slot>
-    {configured ? (
+<div class:list={['booking', { 'has-aside': hasAside }]} id="booking" data-setup-missing={missing || undefined}>
+  <div class="booking-main panel">
+    {allReady ? (
       <>
-        <p>Choose a time that suits you — the calendar shows times in your own time zone.</p>
-        <div class="cta-row">
-          <button type="button" class="btn js-only" data-booking-open>Show the booking calendar</button>
-          {links.map((l) => (
-            <span data-cur={l.c}><a class="btn btn-ghost" href={l.url} rel="noopener" data-cta-id={cta} data-cta-location="block" data-offer-id={offer} data-checkout="cal">Open the booking page</a></span>
-          ))}
-        </div>
+        {tabs.length > 1 && (
+          <div class="tabs" role="radiogroup" aria-label="Choose what to book">
+            {tabs.map((o, i) => (
+              <label class="tab"><input type="radio" name={group} value={o} checked={i === 0} data-tab={o} /><span>{LABEL[o]}</span></label>
+            ))}
+          </div>
+        )}
+        {tabs.map((o) => (
+          <div class="tab-panel" data-panel={o} data-booking data-offer-id={o}>
+            <div data-booking-slot>
+              <p class="small" style="margin-bottom:1rem"><Icon name="globe" size={16} /> The calendar shows times in your own time zone.</p>
+              <div class="cta-row" style="margin-top:0">
+                <button type="button" class="btn btn-lg btn-arrow js-only" data-booking-open>Show the booking calendar</button>
+                {linksFor(o).map((l) => (
+                  <span data-cur={l.c}><a class="btn btn-ghost btn-lg" href={l.url} rel="noopener" data-cta-id={CTA[o]} data-cta-location="block" data-offer-id={o} data-checkout="cal">Open the booking page</a></span>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
       </>
     ) : (
-      PREVIEW ? (
-      <div class="notice" role="note" id="preview-note">
-        <p><strong>Preview — opening soon. Bookings are not open yet.</strong> This site is a preview; calls, sessions and payments open shortly. Please check back soon.</p>
+      <div class="request">
+        <h2 style="font-size:1.5rem">Request a time</h2>
+        <p class="lead-in" style="margin-top:.5rem" set:html={rh('Online booking opens soon. Send your details and {{HEALER_FIRST_NAME}} will offer you a time in your time zone.', ctx)} />
+        {wa && <p style="margin-top:1rem"><a class="btn btn-ghost" href={`https://wa.me/${wa}`} rel="noopener" data-cta-id="whatsapp" data-cta-location="block"><Icon name="message" /> Message on WhatsApp</a></p>}
+        <LeadForm formId="contact" heading="" bare messageLabel="Preferred days and times" submitLabel="Request a time" ctx={ctx} />
       </div>
-      ) : (
-      <div class="notice" role="note">
-        <p><strong>Online booking is being set up.</strong> In the meantime, please <a href="/contact/" data-cta-id="contact_submit" data-cta-location="block">send a message</a> and we will offer you a time in your time zone.</p>
-        <p class="small">SETUP: add the Cal.com event link for “{offer}” in <code>src/config/commerce.ts</code>.</p>
-      </div>
-      )
     )}
   </div>
+  {hasAside && (
+    <aside class="booking-aside">
+      {asideHeading && <h2 style="font-size:1.375rem" set:html={rh(asideHeading, ctx)} />}
+      {asideBullets.length > 0 && <ul class="checklist" style="margin-top:1rem">{asideBullets.map((b) => <li set:html={rh(b, ctx)} />)}</ul>}
+      {asideMeta && <p class="badge" style="margin-top:1.25rem"><Icon name="clock" /><span set:html={rh(asideMeta, ctx)} /></p>}
+      <div class="healer-mini"><Monogram size="sm" /><span><strong set:html={rh('{{HEALER_NAME}}', ctx)} /><small set:html={rh('{{CERT_LEVEL}}', ctx)} /></span></div>
+      <slot />
+    </aside>
+  )}
 </div>
